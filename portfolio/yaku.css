@@ -1,0 +1,60 @@
+/* Pulsar #38924 — YAKU-style theme layer (loads after styles.css).
+   Photo backgrounds per page, no grey glass panels, white type on cobalt, 8.4 pt floor. */
+
+@font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf") format("truetype"); }
+
+:root {
+  --ink-dark: #FFFFFF;
+  --ink-body: #F2F6FF;
+  --ink-soft: #D6E2FF;
+  --ice-divider: rgba(255, 255, 255, 0.28);
+  --accent: #9FE6FF;
+}
+
+/* ---------- page backgrounds: blurred cobalt photos, one per page */
+.interior { background-color: #0B2A8F; background-size: 100% 100%; background-position: 0 0; }
+#p01 { background-image: url("yaku/bg02.jpg"); }
+#p04 { background-image: url("yaku/bg05.jpg"); }
+#p05 { background-image: url("yaku/bg06.jpg"); }
+#p06 { background-image: url("yaku/bg07.jpg"); }
+#p07 { background-image: url("yaku/bg08.jpg"); }
+#p08 { background-image: url("yaku/bg09.jpg"); }
+#p09 { background-image: url("yaku/bg10.jpg"); }
+#p10 { background-image: url("yaku/bg11.jpg"); }
+#p11 { background-image: url("yaku/bg12.jpg"); }
+#p12 { background-image: url("yaku/bg13.jpg"); }
+#p13 { background-image: url("yaku/bg14.jpg"); }
+#p14 { background-image: url("yaku/bg15.jpg"); }
+#p15 { background-image: url("yaku/bg16.jpg"); }
+
+/* ---------- no grey panels: content sits on the photo */
+.glass, .stage { background: none !important; border: none !important; box-shadow: none !important; }
+.card { background: rgba(255, 255, 255, 0.12) !important; border: none !important; border-left: 2.2pt solid rgba(255, 255, 255, 0.85) !important; border-radius: 0 !important; box-shadow: none !important; }
+.glow { background: none; }
+.rlogo { box-shadow: none; }
+.math { background: rgba(255, 255, 255, 0.12); color: #fff; border-left: 2.2pt solid #fff; border-radius: 0; }
+
+/* ---------- type colours on cobalt */
+b, .ac { color: var(--accent); }
+strong { color: #fff; }
+.lab, table.tb th { color: var(--accent); }
+.state { background: #fff; color: #0B2A8F; }
+.state.o { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.bignum { color: #fff; }
+ul.dots li::before { background: var(--accent); }
+table.tb th { border-bottom-color: rgba(255, 255, 255, 0.5); }
+table.tb td { border-bottom-color: rgba(255, 255, 255, 0.16); }
+table.tb tr.tot td { border-top-color: rgba(255, 255, 255, 0.5); }
+.flow .pair { border-left-color: rgba(255, 255, 255, 0.4); }
+.cap, .cap-w { color: var(--ink-soft); }
+
+/* ---------- YAKU title block: white bar before every title */
+.ttl { display: flex; align-items: center; gap: 2.2mm; text-shadow: none; }
+.ttl::before { content: ""; flex: none; width: 3.2mm; height: 9.2mm; background: #fff; }
+
+/* ---------- readability floor (judge QA: no running text < 8.4 pt) */
+.kicker { font-size: 8.4pt; letter-spacing: 0.16em; }
+.lab { font-size: 8.4pt; letter-spacing: 0.12em; }
+table.tb th { font-size: 8.4pt; letter-spacing: 0.06em; }
+.state { font-size: 8.4pt; }
+.foot .tn small { font-size: 8.4pt; letter-spacing: 0.14em; }

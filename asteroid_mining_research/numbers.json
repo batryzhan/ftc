@@ -1,0 +1,64 @@
+{
+  "launch_decline_factor": 35.9,
+  "crf_10y_10pct": 0.1627,
+  "breakeven_t_per_yr_1B_vs_F9": 59.8,
+  "breakeven_t_per_yr_1B_vs_FH": 107.1,
+  "base_npv_bn": 0.107,
+  "tornado": [
+    [
+      "Operating life (8 vs 12 yrs)",
+      -0.051,
+      0.233
+    ],
+    [
+      "Operating opex share (±10 pp)",
+      -0.094,
+      0.308
+    ],
+    [
+      "Discount rate (±3 pp)",
+      -0.128,
+      0.411
+    ],
+    [
+      "Capex (±30%)",
+      -0.253,
+      0.467
+    ],
+    [
+      "Title contested (25% retained)",
+      -0.873,
+      0.107
+    ],
+    [
+      "Metal revenue (±40%)",
+      -0.416,
+      0.63
+    ]
+  ],
+  "mc": {
+    "Low certainty": {
+      "p_neg": 0.729,
+      "median": -0.57,
+      "p5": -1.348,
+      "p95": 1.108
+    },
+    "Medium certainty": {
+      "p_neg": 0.493,
+      "median": 0.014,
+      "p5": -1.144,
+      "p95": 1.374
+    },
+    "High certainty": {
+      "p_neg": 0.359,
+      "median": 0.242,
+      "p5": -0.82,
+      "p95": 1.478
+    }
+  },
+  "breakeven_rate_at_p": {
+    "0.40": 4.92,
+    "0.75": 10.22,
+    "0.95": 12.7
+  }
+}

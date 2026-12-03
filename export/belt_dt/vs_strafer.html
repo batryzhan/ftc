@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-400.ttf');font-weight:400}
+@font-face{font-family:M;src:url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-600.ttf');font-weight:600}
+@font-face{font-family:M;src:url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-800.ttf');font-weight:800}
+@page{size:A4;margin:0} body{margin:0;font-family:M;color:#10203f;font-size:10.5pt;line-height:1.4}
+.p{width:210mm;height:297mm;padding:14mm 14mm;position:relative;overflow:hidden}
+.band{position:absolute;left:0;top:0;width:100%;height:6mm;background:#1A5CE0}
+h1{font-weight:800;font-size:23pt;color:#1A5CE0;margin:6mm 0 1mm;line-height:1.1} h2{font-size:12pt;margin:6mm 0 2mm}
+.sub{color:#5b6b8c;font-size:9.5pt}
+table{width:100%;border-collapse:collapse;margin-top:4mm} th,td{padding:2.2mm 2.5mm;border-bottom:1px solid #d5dcec;text-align:left;vertical-align:top;font-size:9.5pt}
+thead th{background:#1A5CE0;color:#fff;font-weight:600} tbody th{width:30%;font-weight:600} i{color:#5b6b8c}
+.bar{display:flex;align-items:center;margin:1.5mm 0;font-size:9.5pt} .bar b{display:block;height:5mm;border-radius:1mm} .bar span{width:36mm} .bar em{margin-left:3mm;font-style:normal}
+ul{margin:2mm 0;padding-left:5mm} li{margin:1.2mm 0} .note{background:#fff4d6;border-radius:2mm;padding:2.5mm 3.5mm;font-size:9pt;margin-top:5mm}
+.foot{position:absolute;bottom:8mm;left:14mm;right:14mm;font-size:8pt;color:#5b6b8c}
+</style><div class=p><div class=band></div>
+<h1>Strafer V4 и наше ременное шасси</h1><div class=sub>Pulsar FTC #38924 · шасси V0.6 · сравнение по данным страницы goBILDA и нашего CAD</div>
+<table><thead><tr><th></th><th>goBILDA Strafer Chassis Kit V4</th><th>Наше шасси на ремнях V0.6</th></tr></thead><tbody><tr><th>Длина</th><td>433 мм (CAD goBILDA)</td><td>390 мм (CAD)</td></tr><tr><th>Ширина (по колёсам)</th><td>454 мм (CAD goBILDA; рама без колёс 360 мм)</td><td>450 мм (CAD)</td></tr><tr><th>Высота</th><td>97 мм (колесо Ø96)</td><td>112 мм (CAD)</td></tr><tr><th>Колёса</th><td>96 мм, mecanum</td><td>104 мм, mecanum</td></tr><tr><th>Моторы</th><td>4× Yellow Jacket 19.2:1, 312 об/мин</td><td>4× Yellow Jacket 13.7:1, 435 об/мин</td></tr><tr><th>Скорость (расчёт)</th><td>1.57 м/с</td><td>2.37 м/с</td></tr><tr><th>Передача на колесо</th><td>валы и 8 конических шестерён 30 зубов</td><td>ремень HTD 5 мм, 1:1</td></tr><tr><th>Каркас</th><td>2 U-канала 432 мм + 2 U-канала 264 мм</td><td>2 U-канала 264 мм, 2 борта из фанеры 6 мм, дека 6 мм</td></tr><tr><th>Масса</th><td>4966 г (со страницы goBILDA)</td><td>не считалась</td></tr><tr><th>Что докупать</th><td>цена не проверялась</td><td>157 972 ₸ (ещё 273 562 ₸ уточнить)</td></tr></tbody></table>
+<h2>Скорость и сила тяги (расчёт)</h2>
+<div class=bar><span>Скорость, м/с</span><b style="width:78mm;background:#9aa8c7"></b><em>Strafer 1.57</em></div>
+<div class=bar><span></span><b style="width:118mm;background:#1A5CE0"></b><em>наше 2.37 (+51%)</em></div>
+<div class=bar><span>Тяга, отн. ед.<br>(ред. / радиус)</span><b style="width:120mm;background:#9aa8c7"></b><em>Strafer 0.40</em></div>
+<div class=bar><span></span><b style="width:79mm;background:#1A5CE0"></b><em>наше 0.26 (-34%)</em></div>
+<h2>Выводы</h2><ul>
+<li><b>Быстрее:</b> у нас примерно на 51% выше расчётная скорость (больше колесо и 435 об/мин вместо 312).</li>
+<li><b>Слабее в толчке:</b> передаточное число делённое на радиус колеса у нас примерно на 34% меньше, чем у Strafer. Для борьбы с другими роботами это минус.</li>
+<li><b>Габарит:</b> мы короче на 43 мм, уже на 4 мм (колёса у Strafer выступают за раму) и выше на 15 мм. Ширину задаёт U-канал 264 мм с двумя моторами внутри.</li>
+<li><b>Передача:</b> ремни тише и проще, чем шестерни, но ремень нужно натягивать (шаг 9 инструкции).</li></ul>
+<div class=note><b>Как измерено.</b> Размеры Strafer сняты в Onshape с CAD goBILDA (3209-0001-0004, Strafer Chassis Kit V4), по силуэту рендера, ±1 мм. Скорость и тяга — расчёт, не замер. Массу нашего шасси не считали, цену Strafer не проверяли.</div>
+<div class=foot>Источник Strafer: gobilda.com/strafer-chassis-kit-v4 · Наши данные: Onshape, смета V0.4 (stemshop.kz, 14.12.2026)</div></div>

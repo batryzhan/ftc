@@ -207,6 +207,8 @@ export const pulsarV2Robot = defineFeature(function(context is Context, id is Id
         for (var i = 0; i < size(DATA.plates); i += 1)
         {
             const p = DATA.plates[i];
+            if (p.late == true)
+                continue;                       // built later by the feature "Pulsar V2 Intake Wings"
             try
             {
                 const b = buildPlate(context, id + ("pl" ~ i), p);
@@ -460,3 +462,29 @@ export const pulsarV2Section = defineFeature(function(context is Context, id is 
             }
         }
     }, { offset : 0 });
+
+annotation { "Feature Type Name" : "Pulsar V2 Intake Wings",
+        "Feature Type Description" : "Hinged 1.5 mm plywood funnel wings (folded start position) with printed clamps and hinge ears. Last feature, so the other part ids stay stable." }
+export const pulsarV2IntakeWings = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition
+    {
+    }
+    {
+        var prevBody = undefined;
+        for (var i = 0; i < size(DATA.plates); i += 1)
+        {
+            const p = DATA.plates[i];
+            if (p.late != true)
+                continue;
+            const b = buildPlate(context, id + ("pl" ~ i), p);
+            if (p.joinPrev == true && prevBody != undefined)
+            {
+                opBoolean(context, id + ("pj" ~ i), { "tools" : qUnion([prevBody, b]), "operationType" : BooleanOperationType.UNION });
+                prevBody = qUnion([prevBody, b]);
+            }
+            else
+            {
+                prevBody = b;
+            }
+        }
+    });

@@ -1,0 +1,325 @@
+{
+  "team": {
+    "number": "38924",
+    "name": "Pulsar",
+    "full_name": "Team Pulsar FTC #38924",
+    "school": "Kyzylorda Bilim-Innovation Lyceum for Gifted Boys (BIL / KTL)",
+    "city": "Kyzylorda, Kazakhstan",
+    "season": "FTC 2026–2027 BIOBUZZ™",
+    "ftc_season_type": "Rookie FTC Season (1st year in FTC, evolved from FLL team Bitly9)",
+    "target_events": {
+      "primary": "Aktobe Regional · 12 December 2026",
+      "upcoming_planned": "Tashkent Qualifier (planned)"
+    },
+    "fll_heritage": {
+      "former_name": "Bitly9",
+      "logo": "assets/logos/bitly9_logo.jpg",
+      "team_award_photo": "assets/outreach/team_bitly9_central_asia_award.jpg",
+      "achievements": [
+        "Champion's Award — Qyzylorda FLL Regional (2025–2026)",
+        "Qualified & competed — Ontustik FIRST Qualifier 2026",
+        "Programming Mastery Award — Central Asia FIRST Championship 2026"
+      ]
+    },
+    "member_count": 11,
+    "grade_breakdown": {
+      "11th_grade": 2,
+      "10th_grade": 6,
+      "9th_grade": 2,
+      "8th_grade": 1
+    },
+    "members": [
+      {
+        "name": "Amanbek Batyrzhan",
+        "grade": "11th",
+        "subteam": "Leadership & Software",
+        "role": "Team Captain & Coder",
+        "succession": "Mentors Myltykbaev Isa (9th) in FTC SDK Java & control loops"
+      },
+      {
+        "name": "Alisher Rashit",
+        "grade": "11th",
+        "subteam": "Outreach & Inspire",
+        "role": "Head of Inspire",
+        "succession": "Transitions outreach & regional event leadership to 10th-grade core"
+      },
+      {
+        "name": "Tampysh Yerasyl",
+        "grade": "10th",
+        "subteam": "CAD / CAM",
+        "role": "CAD Designer & PulSim Repo Maintainer",
+        "succession": "Continues in 2027–28 as Senior CAD & Engineering Lead"
+      },
+      {
+        "name": "Gali Nurislam",
+        "grade": "10th",
+        "subteam": "CAD / CAM",
+        "role": "CAD Designer",
+        "succession": "Continues in 2027–28 as Senior CAD & CNC/3D-Print Lead"
+      },
+      {
+        "name": "Kaldybek Bekmalik",
+        "grade": "10th",
+        "subteam": "Hardware",
+        "role": "Builder",
+        "succession": "Continues in 2027–28 as Senior Hardware Lead"
+      },
+      {
+        "name": "Sungatuly Adilet",
+        "grade": "10th",
+        "subteam": "Hardware",
+        "role": "Builder & Inter-Team Exchange Host",
+        "succession": "Continues in 2027–28 in Hardware & Leadership"
+      },
+      {
+        "name": "Kudaibergen Yerasyl",
+        "grade": "10th",
+        "subteam": "Hardware",
+        "role": "Builder",
+        "succession": "Continues in 2027–28 in Mechanical Assembly & Testing"
+      },
+      {
+        "name": "Zhubanysh Abay",
+        "grade": "10th",
+        "subteam": "Media & Brand",
+        "role": "Media Specialist",
+        "succession": "Continues in 2027–28 as Senior Media Lead (mentoring Kadir)"
+      },
+      {
+        "name": "Maratuly Kadir",
+        "grade": "9th",
+        "subteam": "Media & Brand",
+        "role": "Media Specialist",
+        "succession": "3 seasons of continuity ahead in Media & Documentation"
+      },
+      {
+        "name": "Myltykbaev Isa",
+        "grade": "9th",
+        "subteam": "Software",
+        "role": "Coder",
+        "succession": "Direct Lead Coder successor after Batyrzhan graduates (3 seasons ahead)"
+      },
+      {
+        "name": "Omirbay Arman",
+        "grade": "8th",
+        "subteam": "Hardware & Finance",
+        "role": "Builder & Finance Manager",
+        "succession": "4 seasons of continuity in BOM budgeting & mechanical build"
+      }
+    ],
+    "mentors": [
+      {
+        "name": "Zhumabek Yelaman",
+        "role": "Team Mentor (BIL)",
+        "contribution": "Connected the team with local CNC and fabrication specialists, guided workshop manufacturing and Qyzylorda Regional event organization."
+      },
+      {
+        "name": "Aitmaganbetova Almagul",
+        "role": "Team Mentor (BIL)",
+        "contribution": "Guided team management, school-alumni coordination, and connected us with craftsmen and external technical masters for robot finishing."
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kyzylorda Bilim-Innovation Lyceum for Gifted Boys (BIL)",
+        "logo": "assets/logos/bil_logo.png",
+        "contribution": "Dedicated robotics lab, Bambu Lab A1 3D printer, practice field, and core FTC hardware kit (1,952,257 KZT in existing COTS value)."
+      },
+      {
+        "name": "AKTEL Alumni (Kyzylorda KTL / BIL Graduates)",
+        "contribution": "Alumni sponsorship supporting fabrication materials (67,980 KZT outlay), mentorship network, and regional competition readiness."
+      }
+    ],
+    "links": {
+      "pulsim_github": "https://github.com/erasyltampysh01-blip/Fll-Simulator",
+      "instagram": "https://www.instagram.com/pulsar_ftc/",
+      "instagram_handle": "@pulsar_ftc",
+      "tiktok": "https://www.tiktok.com/@pulsar.ftc",
+      "tiktok_handle": "@pulsar.ftc"
+    }
+  },
+  "logos": {
+    "pulsar_white": "assets/logos/pulsar_logo.png",
+    "pulsar_blue": "assets/logos/pulsar_logo_blue.png",
+    "pulsar_navy": "assets/logos/pulsar_logo_navy.png",
+    "bil_white": "assets/logos/bil_logo.png",
+    "bil_blue": "assets/logos/bil_logo_blue.png",
+    "bil_navy": "assets/logos/bil_logo_navy.png",
+    "bitly9": "assets/logos/bitly9_logo.jpg",
+    "celestial": "assets/logos/celestial_logo.jpg",
+    "shyraq": "assets/logos/shyraq_logo.jpg",
+    "atlantix": "assets/logos/atlantix_logo.jpg",
+    "skylight": "assets/logos/skylight_logo.jpg",
+    "tolebi_daryn": "assets/logos/tolebi_daryn_logo.jpg",
+    "starfighter": "assets/logos/starfighter_logo.jpg"
+  },
+  "robot": {
+    "name": "Pulsar V2.9 (Turret Edition)",
+    "build_status": "Physically built and finished for Aktobe Regional (12 Dec 2026)",
+    "start_envelope_mm": "451.8 × 443.6 × 420.5",
+    "start_limit_mm": "457.2 × 457.2 × 457.2",
+    "deployed_garden_length_mm": 532.6,
+    "expansion_limit_mm": "457 × 610 × 736.5",
+    "turret_sweep_radius_mm": 183.0,
+    "turret_sweep_v20_mm": 192.5,
+    "actuators": "8 DC motors (limit 8) + 3 Smart Robot Servos V2 (limit 8)",
+    "calculated_mass_kg": 11.2,
+    "mass_breakdown_g": {
+      "gobilda_strafer_v5_complete": 4090,
+      "birch_plywood_4mm_v29_with_doublers": 1682,
+      "printed_petg_and_pla_102_parts": 1131,
+      "cast_silicone_30a_26_gecko_tires": 507,
+      "motors_and_servos_4m_3s_upper": 1260,
+      "electronics_hubs_battery_switch_c270": 1395,
+      "flywheels_hex_shafts_chains_bearings_fasteners": 1085,
+      "total_g": 11150
+    },
+    "plywood_comparison": {
+      "v29_volume_cm3": 2473.6,
+      "v24_pocketed_volume_cm3": 2386.4,
+      "birch_mass_kg": 1.68,
+      "aluminum_6061_equiv_kg": 6.68,
+      "mass_saved_kg": 5.0,
+      "mass_saved_pct": 74.8,
+      "v28_doubler_added_mass_g": 60,
+      "v28_local_stiffness_gain": "8x"
+    },
+    "drivetrain": {
+      "kit": "goBILDA Strafer Chassis Kit V5 (3209-0001-0007)",
+      "motors": "4× Yellow Jacket 19.2:1 (312 RPM)",
+      "wheels": "4× 104 mm Mecanum (3625-0001/0100-0104)",
+      "free_speed_mps": 1.70
+    },
+    "intake_and_transfer": {
+      "motor": "1× REV HD Hex + UltraPlanetary 20:1 (5:1 × 4:1)",
+      "rollers": "6 stages: T1(7) · T2(6) · T3(3) · T4(3) · T5(3, 60T/60T reversed) · T6(2, inside turret ring) + 2 turret feeder = 26 cast 30A Gecko wheels (28 cast batch)",
+      "wheel_dim": "Ø48 × 22 mm, 9 wavy compliant spokes on toothed PETG 5 mm Hex core, cast in 9-part reusable PETG mould",
+      "chains": "6 #25 chain loops (30+30+30+30+34+32 = 186 links) at exact integer multiples of 6.35 mm pitch → 0 tensioners",
+      "garden": "Folding U-bar + asymmetric 55 × 15 mm PETG wedge (40 mm gentle + 15 mm steep), 132° hardware SRS limit, sweeps at 19.4 mm above floor (below 35.5 mm Pollen equator)",
+      "capacity": "4 POLLEN balls (Ø71 mm in 75 mm corridor, gated by horizontal REV-41-3334 blade with 0.70 mm slot clearance)"
+    },
+    "turret": {
+      "motor": "1× REV Core Hex (REV-41-1300, 72:1, 125 RPM, 288 ticks/rev), face-mounted horizontally under deck (6× M3×10 countersunk)",
+      "bearing": "3-part 3D-printed PETG plain sliding slewing ring (T01A lower stator, T01B upper stator, T03 rotor, graphite dry-lubed) — Ø160 mm clear center bore, 0 bought balls/bearings",
+      "gearing": "m = 2.0 mm, z30 pinion → z112 ring = 3.73:1 (1,075.2 ticks/turret-rev = 0.33°/tick), center distance a = 142.25 mm, 41-step involute overlap 0.000 mm², min flank gap 0.325 mm",
+      "range": "±135° (270° total) with ±135° software guards, Ø14 mm hard stops at ±135.6° on R125, and 270° rear cable drag tray; 180° free slew in 0.90 s"
+    },
+    "shooter": {
+      "motors": "2× REV HD Hex + UltraPlanetary 3:1 (REV-41-1600), direct face-mount (6× M3 on Ø32, eliminating 7.7 mm REV-41-1621 brackets to pull encoders from |X| 186.5 → 171.8 mm)",
+      "overdrive": "Stock REV 90T → 60T (m = 0.75, a = 56.25 mm, 1.5:1 overdrive) driving dual Ø104.1 mm REV-41-1267 flywheels to 3,000 RPM (16.35 m/s tip speed)",
+      "feeder": "Parasitic gear train (90T → 60T idler → 60T) driving dual Gecko feeder rollers with 0 extra motors",
+      "hood": "Concentric ribbed PETG hood (1.5 mm PC liner at R114.05, 62.0 mm radial gap = 9.0 mm compression on Ø71 mm Pollen), coaxial REV-41-3334 servo adjusting launch 50°–68°"
+    },
+    "verification": {
+      "sdf_static_critical_collisions": 0,
+      "sdf_by_design_contacts": 131,
+      "plywood_holes_audited": 155,
+      "hole_defects_before_after": "37 → 0",
+      "printed_parts_summary": "65 STL files, 102 parts (55 PETG ~852 g + 47 PLA ~287 g = ~1,139 g) on Bambu Lab A1",
+      "assembly_manual": "107-page, 85-step auto-generated LEGO-style 1-page-per-joint manual (320+ Onshape renders)"
+    }
+  },
+  "software_architecture": {
+    "pedigree": "Built by winners of the Central Asia FIRST Championship Programming Mastery Award",
+    "choices": [
+      {
+        "title": "Non-Blocking Finite-State Machine (FSM) Architecture",
+        "why": "Replaces fragile linear sleep() delays with deterministic states (IDLE → INTAKING → INDEXED_4 → SPINUP_AIM → GATE_FIRE → RECOVERY) so drivers can abort or re-aim instantly mid-cycle."
+      },
+      {
+        "title": "Feedforward + Velocity PIDF (kV + kP) & Dual-Motor Desync Guard",
+        "why": "Open-loop kV holds 3,000 RPM flywheel velocity while kP recovers energy drop across 4-Pollen bursts; FLOAT coast-down prevents gearbox shock and live encoder/amp monitoring flags |rpmL − rpmR| > 300 RPM (with exact 0.667 CAD overdrive scaling)."
+      },
+      {
+        "title": "0.33°/Tick Decoupled Turret Control & Dual-Layer Stop Protection",
+        "why": "Core Hex (288 ticks) × 3.733 gear ratio yields 1,075.2 ticks per turret revolution (0.33° resolution), letting the turret track HIVE independently of chassis strafing while stopping smoothly at ±135° (0.6° ahead of printed Ø14 hard stops)."
+      },
+      {
+        "title": "Turret-Co-Rotating VisionPortal AprilTag Pipeline (20° C270)",
+        "why": "Mounting the Logitech C270 directly on the rotating turret at a 20° upward tilt keeps the 1116.5 mm HIVE AprilTag centered in frame at any chassis heading, feeding range into a 1D piecewise-linear Distance → (RPM, Hood 50°–68°) lookup table."
+      },
+      {
+        "title": "Field-Centric Mecanum + BHI260AP IMU Heading Lock & Slew Limiter",
+        "why": "Transforms joystick vectors by Control Hub IMU yaw so strafing stays intuitive from the driver station, while acceleration slew-limiting prevents wheel slip and 12V battery voltage sag."
+      }
+    ]
+  },
+  "outreach": {
+    "qyzylorda_regional": {
+      "event": "Qyzylorda FIRST Regional 2026",
+      "date": "08 December 2026",
+      "competing_teams": 15,
+      "volunteer_roles": ["Referees", "Field Resetters", "Event Organizers", "Technical Volunteers"],
+      "mentored_teams": [
+        {
+          "name": "Orbita Seven",
+          "award": "Champion's Award Winner (Qyzylorda FIRST Regional 2026)",
+          "photo": "assets/outreach/qyzylorda_regional_01_champions_stage.jpg"
+        },
+        {
+          "name": "Bitly9",
+          "award": "Robot Design Award Winner (Qyzylorda FIRST Regional 2026)",
+          "logo": "assets/logos/bitly9_logo.jpg"
+        }
+      ],
+      "open_lab_visiting_teams": "3–4 regional teams (including from Karmakshy & Baikonur) practiced on our BIL lyceum field 4–5 days before the tournament because they had no physical field."
+    },
+    "pulsim": {
+      "name": "PulSim",
+      "subtitle": "Open-Source 3D FLL Simulator with 60 Hz Real Physics",
+      "github_url": "https://github.com/erasyltampysh01-blip/Fll-Simulator",
+      "languages": ["Kazakh", "Russian", "English"],
+      "stack": "React 18 + TypeScript + Three.js / React Three Fiber + Rapier3D WASM (60 Hz rigid-body physics) + Pyodide Python Worker (SPIKE Prime API compatible) + Monaco Editor + GPL-3.0",
+      "booth_teams_tested": "~6 FLL teams tested PulSim live on our interactive touchscreen booth at Qyzylorda FIRST Regional (08.12.2026)",
+      "open_release": "Published free & open-source immediately after Qyzylorda Regional (08.12.2026) so any school without a physical mat can build, code, and run 2:30 BIOGLOW matches in a browser.",
+      "attribution": "Unofficial community simulator — not affiliated with FIRST® or LEGO®. Credits tsecon/fll_sim (GPL-3.0), Komurobo 3D mission models, and LDraw (CC BY 2.0)."
+    }
+  },
+  "connect": {
+    "featured_season_mentor_team": {
+      "name": "Celestial",
+      "logo": "assets/logos/celestial_logo.jpg",
+      "story": "Supported our rookie transition from the very start of the season — sharing their robot CAD references, World-class portfolio structure, coding manuals, and compact turret industrial-design principles that inspired our V1 → V2 architecture."
+    },
+    "cad_and_build_exchanges": [
+      {
+        "name": "Shyraq",
+        "logo": "assets/logos/shyraq_logo.jpg",
+        "focus": "CAD architecture, custom plate fabrication & mechanical assembly methods",
+        "takeaway": "Validated tab-and-slot CNC assembly workflows and serviceability checks before cutting our 4 mm birch sheet."
+      },
+      {
+        "name": "Atlantix",
+        "logo": "assets/logos/atlantix_logo.jpg",
+        "focus": "Robot CAD packaging, mechanism tolerances & drivetrain-to-superstructure integration",
+        "takeaway": "Reinforced compact inside-chassis packaging and output-side clearance verification."
+      }
+    ],
+    "inspire_and_outreach_exchanges": [
+      {
+        "name": "Tolebi Daryn",
+        "logo": "assets/logos/tolebi_daryn_logo.jpg",
+        "focus": "Inspire Award strategy, structuring sustainable STEM outreach & regional mentoring"
+      },
+      {
+        "name": "SkyLight",
+        "logo": "assets/logos/skylight_logo.jpg",
+        "focus": "Outreach execution, organizing peer calls & documenting community impact"
+      },
+      {
+        "name": "StarFighter FTC",
+        "logo": "assets/logos/starfighter_logo.jpg",
+        "focus": "Rookie-to-veteran outreach scaling, team branding & FIRST advocacy"
+      }
+    ]
+  },
+  "budget": {
+    "catalogue_source": "stemshop.kz official prices (03.12.2026) + local fabrication quotes",
+    "owned_cots_kzt": 1952257,
+    "owned_pct": 96.6,
+    "fabrication_spend_kzt": 67980,
+    "fabrication_pct": 3.4,
+    "total_robot_value_kzt": 2020237,
+    "extra_cots_bought": 0
+  }
+}

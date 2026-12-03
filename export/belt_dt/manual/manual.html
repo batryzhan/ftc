@@ -1,0 +1,103 @@
+<!doctype html><html lang='ru'><meta charset='utf-8'><style>
+@font-face { font-family: M; src: url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-400.ttf'); font-weight: 400; }
+@font-face { font-family: M; src: url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-600.ttf'); font-weight: 600; }
+@font-face { font-family: M; src: url('file:///C:/Users/Batyrzhan/Documents/projects/ftc/portfolio/fonts/Montserrat-800.ttf'); font-weight: 800; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: M, sans-serif; color: #10203f; font-size: 10.5pt; line-height: 1.35; }
+.page { width: 210mm; height: 297mm; padding: 14mm 14mm 12mm; position: relative; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.band { position: absolute; left: 0; top: 0; width: 100%; height: 7mm; background: #1A5CE0; }
+.foot { position: absolute; bottom: 7mm; left: 14mm; right: 14mm; font-size: 8pt; color: #5b6b8c; display: flex; justify-content: space-between; }
+h1 { font-weight: 800; font-size: 30pt; margin: 6mm 0 2mm; color: #1A5CE0; line-height: 1.05; }
+h2 { font-weight: 800; font-size: 19pt; margin: 2mm 0 4mm; }
+h2 .num { display: inline-block; background: #1A5CE0; color: #fff; border-radius: 3mm; padding: 0 3mm; margin-right: 3mm; }
+h3 { font-weight: 600; font-size: 11pt; margin: 4mm 0 1.5mm; color: #1A5CE0; text-transform: uppercase; letter-spacing: .5px; }
+.hero { width: 100%; margin: 4mm 0; }
+.big { width: 100%; max-height: 125mm; object-fit: contain; display: block; margin: 0 auto; }
+.half { width: 100%; max-height: 62mm; object-fit: contain; display: block; margin: 2mm auto; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+td, th { border-bottom: 0.3mm solid #d3dcef; padding: 1.2mm 1.5mm; text-align: left; vertical-align: top; }
+th { background: #eaf0fc; font-weight: 600; }
+ol { margin: 0; padding-left: 6mm; } li { margin: 0 0 1.6mm; }
+.warn { border-left: 1.5mm solid #f2a900; background: #fff6dc; padding: 2.5mm 3.5mm; margin-top: 4mm; }
+.kv { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin: 4mm 0; }
+.kv div { background: #eaf0fc; border-radius: 2mm; padding: 3mm; }
+.kv b { display: block; font-size: 15pt; font-weight: 800; color: #1A5CE0; }
+.muted { color: #5b6b8c; font-size: 9pt; }
+</style><body><section class="page"><div class="band"></div><h1>Ременное шасси<br>Pulsar V0.3</h1>
+<div style="font-size:13pt;font-weight:600">Инструкция по сборке · mecanum 104 мм · 4 мотора внутри двух U-каналов · implicit-пластины</div>
+<img class="hero" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s10.png">
+<div class="kv">
+<div><b>450 × 444 × 112</b>мм габарит (≤ 457 мм)</div>
+<div><b>2.37 м/с</b>расчётная скорость (435 об/мин, 1:1, Ø104)</div>
+<div><b>10 шагов</b>2 модуля + рама + электроника</div></div>
+<p class="muted">Детали goBILDA и REV — оригинальные модели в Onshape (документ «Pulsar 38924 – Belt Drivetrain (new robot)», сборка
+«Drivetrain V0.3 (goBILDA + REV)»). Пластины, дека, проставки и кронштейны — свои (FeatureScript pulsarBeltDrivetrain).
+Скорость — расчёт по свободным оборотам, не замер.</p><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>1</span></div></section><section class="page"><div class="band"></div><h2>Перед сборкой</h2>
+<div class="grid"><div>
+<h3>Стороны робота</h3>
+<ol><li><b>Перед</b> — сторона +Y. Колёса: FL, FR — передние, BL, BR — задние.</li>
+<li><b>Модуль</b> — две фанерные пластины с колёсами между ними. Их два: левый и правый.</li>
+<li><b>Внутренняя пластина</b> — ближе к центру робота, на ней моторы. <b>Наружная</b> — снаружи.</li></ol>
+<h3>Инструмент</h3>
+<ol><li>Шестигранники 2 / 2.5 / 3 мм, ключ 7 мм (гайки M4), ключ 5.5 мм (M3).</li>
+<li>Наждачная бумага (подогнать отверстия под подшипники).</li></ol>
+</div><div>
+<h3>Что изготовить заранее</h3>
+<ol><li>Лазер, фанера 6 мм: внутренняя пластина ×2, наружная ×2, дека ×1 (DXF в export/belt_dt/dxf).</li>
+<li>Печать PETG: проставка Ø10×72 мм ×16 (отверстие Ø2.8 мм с торцов под M3), кронштейн ×4.</li></ol>
+<h3>Implicit-пластины</h3>
+<p>Облегчение пластин рассчитано полем (implicit modelling): гироид-решётка, у подшипников и моторов перемычки
+толще. Внутренняя: 42 окон, −38.8 %, 97.6 г; наружная:
+32 окон, −45.9 %, 86.2 г. Мин. перемычка
+4.72 мм.</p>
+</div></div>
+<img class="hero" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/plates.png" style="max-height:120mm;object-fit:contain"><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>2</span></div></section><section class="page"><div class="band"></div><h2>Комплект деталей на всё шасси</h2>
+<table><tr><th>Деталь</th><th>Артикул / файл</th><th>Шт.</th><th>Шаг</th></tr><tr><td>Мотор goBILDA 5203, 435 об/мин</td><td>5203-2402-0014</td><td>4</td><td>шаг 2</td></tr><tr><td>Шкив HTD 5 мм, 24 зуба, 8 мм REX</td><td>3417-4008-0024</td><td>8</td><td>шаги 2–3</td></tr><tr><td>Ремень HTD 5 мм × 9 мм, 265 мм</td><td>3412-0009-0265</td><td>4</td><td>шаг 3</td></tr><tr><td>Вал 8 мм REX, 96 мм, с E-clip</td><td>2106-4008-0960</td><td>4</td><td>шаг 3</td></tr><tr><td>Подшипник фланцевый 1611, 8 мм REX</td><td>1611-0514-4008</td><td>8</td><td>шаги 1, 5</td></tr><tr><td>Колесо GripForce Mecanum 104 мм: 2 Left + 2 Right slant</td><td>3625-0202-0104</td><td>4</td><td>шаг 4</td></tr><tr><td>Хаб 1309 Sonic Hub, 8 мм REX</td><td>1309-0016-4008</td><td>4</td><td>шаг 4</td></tr><tr><td>Проставки на вал 8 мм REX (подбор по месту)</td><td>1520-4012-0080</td><td>по месту</td><td>шаг 4</td></tr><tr><td>Внутренняя пластина модуля, фанера 6 мм</td><td>pod_plate_inner_x2.dxf</td><td>2</td><td>шаг 1</td></tr><tr><td>Наружная пластина модуля, фанера 6 мм</td><td>pod_plate_outer_x2.dxf</td><td>2</td><td>шаг 5</td></tr><tr><td>Проставка модуля PETG Ø10 × 72 мм</td><td>печать</td><td>16</td><td>шаг 5</td></tr><tr><td>U-канал goBILDA 1120, 264 мм</td><td>1120-0010-0264</td><td>2</td><td>шаг 7</td></tr><tr><td>Кронштейн канал–пластина PETG</td><td>печать</td><td>4</td><td>шаг 8</td></tr><tr><td>Дека электроники, фанера 6 мм</td><td>electronics_deck_x1.dxf</td><td>1</td><td>шаг 9</td></tr><tr><td>REV Control Hub</td><td>REV-31-1595</td><td>1</td><td>шаг 10</td></tr><tr><td>REV Expansion Hub</td><td>REV-31-1153</td><td>1</td><td>шаг 10</td></tr><tr><td>Винт M4×10, полукруглая головка</td><td>2802-0004-0010</td><td>16</td><td>шаг 2</td></tr><tr><td>Винт M4×12</td><td>2802-0004-0012</td><td>8</td><td>шаг 8</td></tr><tr><td>Винт M4×16</td><td>2802-0004-0016</td><td>8</td><td>шаг 8</td></tr><tr><td>Винт M4×14</td><td>2802-0004-0014</td><td>8</td><td>шаг 9</td></tr><tr><td>Гайка M4 nylock</td><td>2812-0004-0007</td><td>24</td><td>шаги 8–9</td></tr><tr><td>Винт M3×16</td><td>REV-41-1360</td><td>32</td><td>шаг 5</td></tr><tr><td>Липучка REV</td><td>REV-41-1373</td><td>1</td><td>шаг 10</td></tr></table>
+<p class="muted">Цены и что надо купить — в файле docs/Pulsar_Belt_Drivetrain_V0.3_Smeta.xlsx.</p><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>3</span></div></section><section class="page"><div class="band"></div><h2><span class="num">1</span>Внутренняя пластина и подшипники</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s01.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Внутренняя пластина (implicit-решётка)</td><td>1</td></tr><tr><td>Подшипник 1611</td><td>2</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Возьмите внутреннюю пластину: у неё в центре каждой половины крестообразный паз под мотор.</li><li>Вдавите 2 подшипника 1611 в отверстия Ø14 по краям пластины. Фланец подшипника — на ту сторону, где будут колёса (наружу от робота).</li><li>Подшипник должен сидеть плотно. Если отверстие после лазера тугое — пройдите его наждачкой, не молотком.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Левая и правая внутренние пластины одинаковые. Сторона «к колёсам» — та, куда смотрят фланцы подшипников.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>4</span></div></section><section class="page"><div class="band"></div><h2><span class="num">2</span>Моторы и шкивы моторов</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s02.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Мотор goBILDA 5203</td><td>2</td></tr><tr><td>Винт M4×10 полукруглый</td><td>8</td></tr><tr><td>Шкив 24T</td><td>2</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Приложите мотор торцом редуктора к пластине со стороны ЦЕНТРА робота (противоположной фланцам). Вал мотора проходит через средний паз.</li><li>Вкрутите 4 винта M4×10 со стороны колёс в резьбу торца мотора. Пока НЕ затягивайте — мотор должен двигаться в пазах ±2 мм.</li><li>Наденьте шкив 24T на вал мотора со стороны колёс: между пластиной и шкивом — зазор 5 мм (там головки винтов). Затяните стопорный винт шкива на плоской грани вала.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Головки винтов мотора не должны касаться шкива. Если касаются — сдвиньте шкив дальше по валу.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>5</span></div></section><section class="page"><div class="band"></div><h2><span class="num">3</span>Валы колёс, шкивы и ремни</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s03.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Вал 8 мм REX 96 мм</td><td>2</td></tr><tr><td>Шкив 24T</td><td>2</td></tr><tr><td>Ремень 265 мм</td><td>2</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Вставьте вал 96 мм во внутренний подшипник (конец с канавкой под E-clip — наружу).</li><li>Наденьте шкив 24T на вал в той же плоскости, что и шкив мотора (тоже 5 мм от пластины).</li><li>Наденьте ремень 265 мм на оба шкива.</li><li>Натяжение: сдвиньте мотор в пазах к центру пластины до лёгкого натяга ремня (прогиб ~3 мм под пальцем) и затяните 4 винта мотора.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Межосевое расстояние 72.5 мм рассчитано на ремень 265 мм (53 зуба). Ремень другой длины не встанет.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>6</span></div></section><section class="page"><div class="band"></div><h2><span class="num">4</span>Хабы и колёса</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s04.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Хаб 1309 Sonic Hub</td><td>2</td></tr><tr><td>Колесо Mecanum 104 мм</td><td>2</td></tr><tr><td>Проставки 1520 (по месту)</td><td>—</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Закрепите хаб 1309 в центре колеса крепежом из комплекта колеса (по инструкции goBILDA).</li><li>Наденьте колесо с хабом на вал до упора к проставке у шкива, затяните хаб на валу.</li><li>ПРАВЫЙ модуль: спереди колесо Left slant, сзади — Right slant.</li><li>Колесо не должно касаться шкива: зазор между шкивом и колесом ~1.5 мм, при необходимости добавьте проставку 1520.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Перепутанные колёса — самая частая ошибка: робот не поедет боком. Проверьте по схеме «X» на последней странице.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>7</span></div></section><section class="page"><div class="band"></div><h2><span class="num">5</span>Проставки и наружная пластина — модуль готов</h2><div class="grid"><img class="half" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s05.png"><img class="half" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s05b.png"></div>
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Проставка PETG 72 мм</td><td>8</td></tr><tr><td>Винт M3×16</td><td>16</td></tr><tr><td>Подшипник 1611</td><td>2</td></tr><tr><td>Наружная пластина</td><td>1</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Прикрутите 8 проставок PETG к внутренней пластине винтами M3×16 (винт вкручивается прямо в отверстие Ø2.8 мм в торце проставки).</li><li>Вдавите 2 подшипника 1611 в наружную пластину, фланцем внутрь модуля (к колесу).</li><li>Наденьте наружную пластину на валы и проставки, прикрутите её ещё 8 винтами M3×16.</li><li>Поставьте E-clip на концы валов снаружи. Крутаните колёса рукой — они должны вращаться вместе с моторами без заеданий.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Нижние задние/передние проставки стоят в 5 мм от колеса — проверьте, что колесо не задевает их.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>8</span></div></section><section class="page"><div class="band"></div><h2><span class="num">6</span>Левый модуль — зеркально</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s06.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Те же детали, что в шагах 1–5</td><td>×1 комплект</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Повторите шаги 1–5 для левого модуля. Пластины те же самые, просто моторы ставятся на сторону центра робота.</li><li>ЛЕВЫЙ модуль: спереди колесо Right slant, сзади — Left slant.</li><li>Положите модули рядом моторами друг к другу: передние моторы спереди, задние сзади.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Перед робота (+Y) — сторона, где стоят «передние» колёса и передний U-канал.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>9</span></div></section><section class="page"><div class="band"></div><h2><span class="num">7</span>U-каналы на моторы</h2><div class="grid"><img class="half" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s07.png"><img class="half" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/motors_in_channel.png"></div>
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>U-канал goBILDA 1120, 264 мм</td><td>2</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Раздвиньте модули так, чтобы между внутренними пластинами было ровно 264 мм.</li><li>Опустите U-канал СВЕРХУ открытой стороной вниз на пару передних моторов: оба мотора оказываются внутри канала, спиной друг к другу. Торцы канала упираются во внутренние пластины.</li><li>Так же поставьте второй канал на задние моторы.</li><li>Мотор внутри канала не касается стенок: зазор ~3.5 мм с каждой стороны и сверху.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Канал держит моторы не винтами, а кронштейнами (шаг 8) и декой (шаг 9) — пока придерживайте его рукой.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>10</span></div></section><section class="page"><div class="band"></div><h2><span class="num">8</span>Кронштейны канал–пластина</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s08.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Кронштейн PETG</td><td>4</td></tr><tr><td>Винт M4×12 + гайка M4</td><td>8 + 8</td></tr><tr><td>Винт M4×16 + гайка M4</td><td>8 + 8</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Положите кронштейн основанием на верх U-канала у пластины, стойкой к внутренней пластине.</li><li>Основание: 2 винта M4×12 через отверстия стенки канала, гайки nylock — изнутри канала (над мотором есть место).</li><li>Стойка: 2 винта M4×16 через внутреннюю пластину, гайки — со стороны колёс.</li><li>Повторите для всех 4 концов каналов. Проверьте диагонали рамы перед затяжкой.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Гайки изнутри канала удобно держать длинным ключом 7 мм или пинцетом.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>11</span></div></section><section class="page"><div class="band"></div><h2><span class="num">9</span>Дека электроники</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s09.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>Дека 220×220×6 мм</td><td>1</td></tr><tr><td>Винт M4×14 + гайка M4</td><td>8 + 8</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Положите деку на верх двух каналов (паз для проводов — по центру, вдоль робота).</li><li>Прикрутите 8 винтами M4×14 в отверстия стенок каналов, гайки — изнутри каналов.</li><li>Дека связывает оба канала и делает раму жёсткой на кручение.</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Перед установкой деки выведите провода моторов вверх через центральный паз.</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>12</span></div></section><section class="page"><div class="band"></div><h2><span class="num">10</span>Control Hub и Expansion Hub</h2><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/s10.png">
+<div class="grid" style="margin-top:3mm"><div><h3>Детали на шаг</h3><table><tr><td>REV Control Hub</td><td>1</td></tr><tr><td>REV Expansion Hub</td><td>1</td></tr><tr><td>Липучка REV</td><td>по месту</td></tr></table></div>
+<div><h3>Что делать</h3><ol><li>Control Hub — на левую половину деки, Expansion Hub — на правую.</li><li>Закрепите хабы липучкой-ремешками через пазы 25×4 мм в деке (по 4 паза на хаб).</li><li>Подключите моторы к Control Hub (рекомендация): порт 0 — FL, 1 — BL, 2 — FR, 3 — BR. Эти же имена задайте в конфигурации Driver Station.</li><li>Соедините хабы кабелем RS485/USB, подключите аккумулятор и выключатель (в этой модели их нет — место выбирайте вместе с механизмами).</li></ol></div></div>
+<div class="warn"><b>Внимание.</b> Направление вращения правых моторов в коде нужно инвертировать (они смотрят в другую сторону).</div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>13</span></div></section><section class="page"><div class="band"></div><h2>Проверка перед первым запуском</h2>
+<div class="grid"><img class="big" src="file:///C:/Users/Batyrzhan/Documents/projects/ftc/export/belt_dt/manual/img/top.png" style="max-height:150mm">
+<div><h3>Схема колёс «X» (вид сверху)</h3>
+<p>Ролики колёс, касающиеся пола, должны образовывать букву <b>X</b>: FL и BR — колёса Right slant, FR и BL — Left slant
+(как в сборке Onshape).</p>
+<h3>Чек-лист</h3><ol>
+<li>Каждое колесо крутится рукой вместе с мотором, ремень не проскакивает.</li>
+<li>Прогиб ремня ~3 мм, винты моторов затянуты.</li>
+<li>Колёса не задевают проставки, шкивы, пластины.</li>
+<li>U-каналы не касаются моторов (зазор ~3.5 мм).</li>
+<li>Габарит робота ≤ 457 мм (18") по всем осям: шасси 450 × 444 × 112 мм.</li>
+<li>Тест в коде: вперёд, назад, боком, поворот на месте. Если боком едет «наискосок» — перепутаны колёса.</li></ol>
+<h3>Ещё не проверено на железе</h3>
+<p class="muted">Посадка хаба 1309 в колесо Strafer, плотность подшипников в фанере после лазера, прочность PETG-кронштейнов,
+прочность implicit-пластин 6 мм под ударом. Это первая (CAD) версия.</p></div></div><div class="foot"><span>Pulsar FTC #38924 · ременное шасси V0.3 · инструкция по сборке</span><span>14</span></div></section></body></html>

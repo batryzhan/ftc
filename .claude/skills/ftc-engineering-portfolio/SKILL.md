@@ -139,15 +139,16 @@ Rules:
 
 ---
 
-## 3. Visual & layout standard
+## 3. Visual & layout standard (Delegated to `ftc-portfolio-design` V3)
 
-- A4 portrait, consistent grid, 15-16 pages. Header strip on every page: `TEAM #  /  SEASON`, award tags (e.g. DESIGN, INNOVATE), page number; big page number or side label.
-- **Accent colour:** Pulsar graphite + one accent (same accent as the 3D-printed parts in the CAD). Max 2 typefaces: a bold heading face + a mono/condensed face for labels. Body text ≥ 8-9 pt on A4, contrast ≥ 4.5:1 (YAKU's blue-on-pink highlights fail this).
-- Layout pattern per page: headline → 1-2 sentence problem → image(s) → table → callout boxes (`How it works`, `Reducing the risk`, `What we'd improve`) → footer.
-- Images: our own CAD/photos, labelled, with scale or dimension; A/B or BEFORE/AFTER tags; photos of real parts and test setups, not stock.
-- Tables over bullet walls; icons only if they carry meaning; one big-number tile row per page max.
-- **No hidden text.** Before export search the PDF text for stray notes (one reference page contains leftover profanity in a hidden layer). Run spell-check; fix typos.
-- Export once to PDF, check fonts embedded, size ≤ ~35 MB; keep a source folder (CAD renders, data sheet, text).
+> **IMPORTANT:** All visual styling, typography, facing-spread alternation, SVG infographics, and page templates are governed by **`.claude/skills/ftc-portfolio-design/SKILL.md`** and its 4 modular playbooks in **`.claude/skills/ftc-portfolio-design/references/`**. Always inspect `assets/design/refs/ref_01..08*.jpg` (never open raw multi-MB PDFs directly).
+
+- **Format:** A4 portrait, 16 pages exact (`Page 00` Cover + `Pages 01–15` Content).
+- **Typography:** **100% `Montserrat`** (`400..900`, bundled in `portfolio/fonts/`) with full Latin, Cyrillic, and Kazakh support. **Hard body-copy floor: `10–10.5 pt` (`≥ 9.5 pt`)** — cut prose to fit rather than shrinking text. Zero monospace pill badges (`[SPEC]`, `[CALC]`, `[TARGET]`), raw code headers, or rotated margin tickers.
+- **Anti-Cookie-Cutter Spread Polarity:** Never place the same dark backdrop + rounded `.glass-sheet` card across consecutive pages. Alternate 50/50 split seams (`White|Cobalt ↔ Cobalt|White`), saturated Electric Cobalt fields, Ice-Sky pastel spreads, pure white hollow-title editorial proofs (`P07–08`), and the continuous 3-page `TELEOP / AUTONOMOUS` horizontal wave (`P09–11`).
+- **Cover (`Page 00`):** YAKU-style stippled grain canvas (`assets/design/yaku_stipple_bg_a4.png`) + black-ink CAD wireframe sketch (`assets/design/pulsar_yaku_cutout_top.png`) + giant stacked `Montserrat 900` `PUL / SAR` in Electric Cobalt.
+- **Data-Viz & Cutouts:** True-alpha RGBA CAD cutouts (`violet_to_pulsar_blue` harmonized to `#1A5CE0`, zero white rectangles), curved-arrow anatomy (`P04`), `WITHOUT vs WITH` vector diagrams (`P09–11`), Nightingale Budget Rose Chart (`P12`), and Two-Circle Sunburst Outreach Donut (`P14`). Use **`PulSim`** (not "Inspire") for the open-source FLL simulator.
+- **No hidden text or leftover artifacts.** Scan extracted PDF text via `PyMuPDF`, verify `Montserrat` embedding and `≥ 9.0 pt` readable prose, render all 8 open 2-page spreads, and keep PDF size `≤ 30 MB`.
 
 ---
 
