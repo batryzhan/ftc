@@ -1,0 +1,714 @@
+[
+ {
+  "sheet": 1,
+  "pn": "REV-11-1130-PK4",
+  "desc": "36in PWM Cable - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-31-1108",
+  "desc": "SRS Programmer",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-31-1299",
+  "desc": "Battery Charger",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-31-1302",
+  "desc": "12V Slim Battery",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1097",
+  "desc": "Smart Robot Servo",
+  "qty": 3,
+  "per": 1,
+  "total": 3
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1119",
+  "desc": "5.5mm Nut Driver",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1124-PK100",
+  "desc": "M3 x 20mm Hex Cap Screws - 100 Pack",
+  "qty": 1,
+  "per": 100,
+  "total": 100
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1125-PK50",
+  "desc": "M3 x 35mm Hex Cap Screws - 50 Pack",
+  "qty": 1,
+  "per": 50,
+  "total": 50
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1147-PK2",
+  "desc": "High Strength Hex Hub - 2 Pack",
+  "qty": 4,
+  "per": 2,
+  "total": 8
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1161-PK50",
+  "desc": "Zipties, Black, 160mm - 50 Pack",
+  "qty": 1,
+  "per": 50,
+  "total": 50
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1163",
+  "desc": "Surgical Tubing, 3mm",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1166-PK2",
+  "desc": "Battery Holder Plate - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1190-PK2",
+  "desc": "90mm Omni Wheel - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1215",
+  "desc": "Storage Tote - Orange",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1267",
+  "desc": "Grip Wheel - 90mm",
+  "qty": 4,
+  "per": 1,
+  "total": 4
+ },
+ {
+  "sheet": 1,
+  "pn": "REV-41-1300",
+  "desc": "Core Hex Motor",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1303-PK8",
+  "desc": "15mm Plastic Motion Bracket - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1304-PK8",
+  "desc": "15mm Plastic Rod End Bracket - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1305-PK8",
+  "desc": "15mm Plastic 90 Degree Bracket - 8 Pack",
+  "qty": 4,
+  "per": 8,
+  "total": 32
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1306-PK8",
+  "desc": "15mm Plastic 60 Degree Bracket - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1307-PK8",
+  "desc": "15mm Plastic 45 Degree Bracket - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1308-PK8",
+  "desc": "15mm Plastic 30 Degree Bracket - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1311-PK6",
+  "desc": "15mm Plastic 120 Degree Bracket - 6 Pack",
+  "qty": 1,
+  "per": 6,
+  "total": 6
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1315-PK4",
+  "desc": "15mm Gearbox Motion Bracket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1316-PK4",
+  "desc": "15mm Hex Pillow Block - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1317-PK8",
+  "desc": "15mm Bearing Pillow Block - 8 Pack",
+  "qty": 4,
+  "per": 8,
+  "total": 32
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1318-PK4",
+  "desc": "15mm Plastic Variable Angle Bracket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1319-PK2",
+  "desc": "15mm Plastic Servo Bracket - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1320-PK8",
+  "desc": "15mm Plastic Inside Corner Bracket - 8 Pack",
+  "qty": 2,
+  "per": 8,
+  "total": 16
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1321-PK8",
+  "desc": "15mm Plastic Lap Corner Bracket - 8 Pack",
+  "qty": 3,
+  "per": 8,
+  "total": 24
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1323-PK12",
+  "desc": "5mm Hex Shaft Spacer - 15mm - 12 Pack",
+  "qty": 2,
+  "per": 12,
+  "total": 24
+ },
+ {
+  "sheet": 2,
+  "pn": "REV-41-1324-PK16",
+  "desc": "5mm Hex Shaft Spacer - 3mm - 16 Pack",
+  "qty": 3,
+  "per": 16,
+  "total": 48
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1325-PK28",
+  "desc": "5mm Hex Shaft Spacer - 1.5mm - 28 Pack",
+  "qty": 1,
+  "per": 28,
+  "total": 28
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1326-PK12",
+  "desc": "Through Bore Bearing - Short - 12 Pack",
+  "qty": 2,
+  "per": 12,
+  "total": 24
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1327-PK10",
+  "desc": "Shaft Collars - 10 Pack",
+  "qty": 4,
+  "per": 10,
+  "total": 40
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1328-PK4",
+  "desc": "Servo Shaft Adapter - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1329-PK12",
+  "desc": "Through Bore Bearing - Long - 12 Pack",
+  "qty": 2,
+  "per": 12,
+  "total": 24
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1331-PK8",
+  "desc": "15 Tooth Plastic Gear - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1332-PK4",
+  "desc": "30 Tooth Plastic Gear - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1333-PK2",
+  "desc": "125 Tooth Plastic Gear - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1334-PK4",
+  "desc": "45 Tooth Plastic Gear - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1335-PK4",
+  "desc": "60 Tooth Plastic Gear - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1336-PK4",
+  "desc": "72 Tooth Plastic Gear - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1337-PK2",
+  "desc": "90 Tooth Plastic Gear - 2 Pack",
+  "qty": 2,
+  "per": 2,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1338-PK4",
+  "desc": "10 Tooth Plastic #25 Sprocket - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1339-PK4",
+  "desc": "15 Tooth Plastic #25 Sprocket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1340-PK4",
+  "desc": "20 Tooth Plastic #25 Sprocket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 3,
+  "pn": "REV-41-1343-PK2",
+  "desc": "40 Tooth Plastic #25 Sprocket - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1347-PK4",
+  "desc": "5mm x 75mm Hex Shaft - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1348-PK4",
+  "desc": "5mm x 90mm Hex Shaft - 4 Pack",
+  "qty": 3,
+  "per": 4,
+  "total": 12
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1349-PK4",
+  "desc": "5mm x 135mm Hex Shaft - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1354-PK2",
+  "desc": "90mm Traction Wheel - 2 Pack",
+  "qty": 1,
+  "per": 2,
+  "total": 2
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1359",
+  "desc": "M3 x 8mm Hex Cap Screws (for Servo Horns)",
+  "qty": 4,
+  "per": 1,
+  "total": 4
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1359-PK100",
+  "desc": "M3 x 8mm Hex Cap Screws - 100 Pack",
+  "qty": 5,
+  "per": 100,
+  "total": 500
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1360-PK100",
+  "desc": "M3 x 16mm Hex Cap Screws - 100 Pack",
+  "qty": 1,
+  "per": 100,
+  "total": 100
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1361-PK100",
+  "desc": "M3 Nyloc Nuts - 100 Pack",
+  "qty": 5,
+  "per": 100,
+  "total": 500
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1362-PK4",
+  "desc": "5mm x 400mm Hex Shaft - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1364-PK4",
+  "desc": "Servo Gear Adapter - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1365",
+  "desc": "#25 Roller Chain - 10 ft",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1366-PK5",
+  "desc": "#25 Master Links - 5 Pack",
+  "qty": 1,
+  "per": 5,
+  "total": 5
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1373",
+  "desc": "Hook and Loop Fastener, 13.5mm x 2m",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1374",
+  "desc": "5.5mm Combination Wrench",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1376",
+  "desc": "1.5mm Allen Wrench",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 4,
+  "pn": "REV-41-1377",
+  "desc": "2mm Allen Wrench",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1431-PK2",
+  "desc": "15mm Extrusion - 225mm - 90° Ends - 2 Pack",
+  "qty": 4,
+  "per": 2,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1432-PK4",
+  "desc": "15mm Extrusion - 420mm - 90° Ends - 4 Pack",
+  "qty": 4,
+  "per": 4,
+  "total": 16
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1433-PK4",
+  "desc": "15mm Metal Bent Core Hex Motor Bracket V2 - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1480-PK8",
+  "desc": "15mm Metal 90 Degree Bracket V2 - 8 Pack",
+  "qty": 2,
+  "per": 8,
+  "total": 16
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1485-PK4",
+  "desc": "15mm Metal Bent Servo Bracket V2 - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1491-PK4",
+  "desc": "M3 Standoff - 30mm - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1492-PK4",
+  "desc": "M3 Standoff - 40mm - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1493-PK4",
+  "desc": "M3 Standoff - 45mm - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1568-PK2",
+  "desc": "15mm Extrusion - 120mm - 90° Ends - 2 Pack",
+  "qty": 5,
+  "per": 2,
+  "total": 10
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1600",
+  "desc": "UltraPlanetary Gearbox Kit & HD Hex Motor",
+  "qty": 3,
+  "per": 1,
+  "total": 3
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1621-PK4",
+  "desc": "UltraPlanetary Outside Mounting Bracket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1623-PK4",
+  "desc": "UltraPlanetary Bent Mounting Bracket - 4 Pack",
+  "qty": 1,
+  "per": 4,
+  "total": 4
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1687",
+  "desc": "U Channel Endcap",
+  "qty": 4,
+  "per": 1,
+  "total": 4
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1702-PK4",
+  "desc": "Tensioning Bushing - 39mm - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1762",
+  "desc": "45mm x 15mm C Channel - 408mm",
+  "qty": 4,
+  "per": 1,
+  "total": 4
+ },
+ {
+  "sheet": 5,
+  "pn": "REV-41-1767",
+  "desc": "45mm x 15mm C Channel - 248mm",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-1820",
+  "desc": "Aluminum Double Servo Arm",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-1828",
+  "desc": "Aluminum Servo Horn V2",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-1839",
+  "desc": "4mm Corrugated Plastic Sheet - 450mm x 300mm",
+  "qty": 2,
+  "per": 1,
+  "total": 2
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-1846-PK8",
+  "desc": "Motion Pattern Spacer - 8 Pack",
+  "qty": 1,
+  "per": 8,
+  "total": 8
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-1907-PK25",
+  "desc": "M3 X 8MM T-Slot Screw - 25 Pack",
+  "qty": 2,
+  "per": 25,
+  "total": 50
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-2150-PK4",
+  "desc": "1in Grip Wheel - 5mm Hex Bore - Soft(Light Gray) - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-41-2702-PK4",
+  "desc": "Flap Wheel - 5mm Hex Bore - Medium - 4 Pack",
+  "qty": 2,
+  "per": 4,
+  "total": 8
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-42-1442",
+  "desc": "#25 Chain Tool",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ },
+ {
+  "sheet": 6,
+  "pn": "REV-45-1259",
+  "desc": "15mm Hinge Kit",
+  "qty": 1,
+  "per": 1,
+  "total": 1
+ }
+]

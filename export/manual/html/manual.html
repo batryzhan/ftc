@@ -1,0 +1,848 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Pulsar Robot V2.4 — Инструкция по сборке</title><style>@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Segoe UI", Arial, "Helvetica Neue", sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 12mm 12mm 10mm 12mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.hdr { position: absolute; top: 5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555;
+       border-bottom: 0.25mm solid #bbb; padding-bottom: 1mm; }
+.ftr { position: absolute; bottom: 5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555;
+       border-top: 0.25mm solid #bbb; padding-top: 1mm; }
+.content { position: absolute; top: 12mm; left: 12mm; right: 12mm; bottom: 12mm; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+/* cover */
+.cover { height: 100%; display: flex; flex-direction: column; }
+.covtop { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.6mm solid #111; padding-bottom: 2mm; }
+.team { font-size: 16pt; letter-spacing: 0.2mm; }
+.season { font-size: 11pt; color: #444; }
+.covtitle { font-size: 30pt; font-weight: 800; margin-top: 7mm; line-height: 1.05; }
+.covsub { font-size: 17pt; font-weight: 600; color: #6A34D6; margin-top: 1.5mm; }
+.covimg { margin-top: 3mm; }
+.tools { margin-top: 2mm; border: 0.3mm solid #111; padding: 2.5mm 4mm 2mm 4mm; }
+.toolshead { font-weight: 800; font-size: 11pt; margin-bottom: 1mm; }
+.tools ul { margin: 0; padding-left: 5mm; columns: 2; column-gap: 8mm; font-size: 9.5pt; line-height: 1.35; }
+.covnote { font-size: 8.5pt; color: #555; margin-top: 2mm; }
+
+/* kit */
+.kitpage { position: relative; height: 100%; }
+.kitframe { position: absolute; top: 0; left: 0; }
+.kgrid { position: absolute; top: 15mm; left: 5mm; right: 5mm; display: grid; column-gap: 3mm; row-gap: 2.5mm; }
+.kcell { display: flex; flex-direction: column; align-items: center; }
+.kimg { width: 100%; display: flex; align-items: center; justify-content: center; }
+.kimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.klead { width: 0.25mm; height: 2.4mm; background: #111; position: relative; }
+.klead::after { content: ""; position: absolute; top: -0.9mm; left: -0.75mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #111; }
+.ktxt { text-align: center; line-height: 1.2; margin-top: 0.6mm; }
+.kname { font-size: 9.5pt; font-weight: 700; }
+.ksku { font-size: 8.5pt; color: #555; }
+.kqty { font-size: 10pt; font-weight: 800; }
+.note { position: absolute; bottom: 4mm; left: 6mm; right: 6mm; font-size: 9pt; color: #333; border-top: 0.25mm solid #bbb; padding-top: 1.5mm; }
+.hwblock { position: absolute; bottom: 4mm; left: 6mm; right: 6mm; }
+.hwhead { font-weight: 800; font-size: 10pt; margin-bottom: 1mm; }
+table.hw { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.hw th { text-align: left; border-bottom: 0.4mm solid #111; padding: 0.6mm 1.5mm; }
+table.hw td { border-bottom: 0.2mm solid #ccc; padding: 0.55mm 1.5mm; }
+
+/* steps */
+.step { margin-bottom: 1mm; }
+.stephead { display: flex; align-items: baseline; gap: 4mm; border-bottom: 0.5mm solid #111; padding-bottom: 1mm; }
+.stepno { font-size: 20pt; font-weight: 800; letter-spacing: 0.3mm; }
+.steptitle { font-size: 13pt; font-weight: 700; }
+.steptext { font-size: 10.5pt; line-height: 1.38; margin: 2mm 0 1mm 0; }
+.check { font-size: 10pt; line-height: 1.3; border-left: 1.2mm solid #6A34D6; background: #f4f1fb; padding: 1.4mm 3mm; margin-top: 1mm; }
+.check .ck { font-weight: 800; color: #6A34D6; }
+.divider { display: block; margin: 1.5mm 0 1.5mm 0; }
+.figbox { border: 0.35mm solid #111; padding: 2mm 3mm 2mm 3mm; margin-top: 2.5mm; position: relative; }
+.figtitle { font-size: 10.5pt; font-weight: 800; margin-bottom: 1mm; }
+svg.fig { display: block; }
+
+/* final */
+.fintitle { font-size: 24pt; font-weight: 800; }
+.finsub { font-size: 12pt; color: #6A34D6; font-weight: 600; margin: 1mm 0 2mm 0; }
+.checkhead { font-size: 13pt; font-weight: 800; margin-top: 2mm; border-bottom: 0.5mm solid #111; padding-bottom: 1mm; }
+ul.checklist { list-style: none; padding: 0; margin: 2mm 0 0 0; font-size: 10pt; line-height: 1.32; }
+ul.checklist li { display: flex; gap: 3mm; margin-bottom: 1.6mm; }
+ul.checklist .box { flex: 0 0 4mm; height: 4mm; border: 0.35mm solid #111; margin-top: 0.4mm; }
+</style></head><body><section class="page"><div class="content"><div class="cover"><div class="covtop"><div class="team">Team Pulsar <b>#38924</b></div><div class="season">FTC 2026–2027 BIOBUZZ™</div></div><div class="covtitle">Инструкция по сборке</div><div class="covsub">Pulsar Robot V2.4 — Turret Edition</div><div class="covimg"><svg class="fig" viewBox="0 0 186.00 168.00" width="186.00mm" height="168.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/cover.jpg" x="2.00" y="2.86" width="182.00" height="162.28" preserveAspectRatio="none"/></svg></div><div class="tools"><div class="toolshead">Что понадобится из инструментов</div><ul><li>Шестигранные ключи 2 мм и 2.5 мм (винты M3), 3 мм (M4)</li><li>Торцевой / рожковый ключ 5.5 мм (гайки M3) и 7 мм (гайки M4)</li><li>Ключ 5mm Hex для валов, крестовая отвёртка</li><li>Программатор REV SRS (REV-31-1108) для сервоприводов</li><li>Кусачки для стяжек, суперклей или двусторонний скотч VHB</li><li>Штангенциркуль</li></ul></div><div class="covnote">Все иллюстрации — рендеры CAD-модели Onshape «Pulsar Robot V2 (Turret Edition)». Размеры — из cad/tools/v2_design.py (V2.4). Фанера на рисунках показана светло-графитовой, чтобы на бумаге были видны отверстия.</div></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 1 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Комплектация</span></div><div class="content"><div class="kitpage"><svg class="kitframe" viewBox="0 0 186.0 271.0" width="186.0mm" height="271.0mm"><polygon points="6.0,4.0 180.0,4.0 185.5,9.5 185.5,265.0 180.0,270.5 6.0,270.5 0.5,265.0 0.5,9.5" fill="none" stroke="#111" stroke-width="0.45"/><rect x="10" y="0" width="74.6" height="8" fill="#fff"/><text x="13" y="5.6" font-size="4.59" font-weight="800" fill="#111">Комплектация (Kit Contents):</text><text x="13" y="11.6" font-size="3.70" font-weight="600" fill="#6A34D6">Лист A — покупные компоненты (REV, goBILDA, литьё)</text></svg><div class="kgrid" style="grid-template-columns: repeat(5, 1fr)"><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_strafer.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Шасси goBILDA Strafer V5</div><div class="ksku">3209-0001-0007 (4 мотора, 4 колеса)</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_mot31.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">HD Hex + UltraPlanetary 3:1</div><div class="ksku">REV-41-1600 — шутер</div><div class="kqty">Кол-во: 2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_mot201.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">HD Hex + UltraPlanetary 20:1</div><div class="ksku">REV-41-1600 — интейк</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_b1621.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кронштейн UltraPlanetary</div><div class="ksku">REV-41-1621 — только интейк</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_corehex.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Core Hex Motor</div><div class="ksku">REV-41-1300 — поворот турели</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_servo.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Smart Robot Servo V2</div><div class="ksku">REV-41-3334 — капюшон, затвор, Garden</div><div class="kqty">Кол-во: 3 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_horn.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Рычаг серво алюминиевый</div><div class="ksku">REV-41-1828</div><div class="kqty">Кол-во: 3 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_fly.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Маховик Ø104</div><div class="ksku">REV-41-1267</div><div class="kqty">Кол-во: 2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_bear.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Подшипник Through Bore</div><div class="ksku">REV-41-1326</div><div class="kqty">Кол-во: 27 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_spr.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Звёздочка #25, 10 зубьев</div><div class="ksku">REV-41-1338</div><div class="kqty">Кол-во: 12 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_g60.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Шестерня 60T / 90T</div><div class="ksku">REV-41-1335 ×6 / REV-41-1337 ×2</div><div class="kqty">Кол-во: 6+2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_chain.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Цепь #25</div><div class="ksku">REV-41-1365, 6 контуров</div><div class="kqty">Кол-во: 186 зв.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_ch.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Control Hub</div><div class="ksku">REV-31-1595</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_eh.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Expansion Hub</div><div class="ksku">REV-31-1153</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_batt.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Аккумулятор 12V Slim</div><div class="ksku">REV-31-1302</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_switch.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Выключатель с кабелем</div><div class="ksku">REV-31-1387 (докупить, R603)</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_shaft.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Вал 5mm Hex 400 мм</div><div class="ksku">REV-41-1362 — нарезать 16 отрезков</div><div class="kqty">Кол-во: ≈6 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_gecko.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Колесо Gecko Ø48 × 22</div><div class="ksku">PETG + силикон 30A (литьё)</div><div class="kqty">Кол-во: 28 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_balls.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Шарик стальной Ø6 мм</div><div class="ksku">кольцо турели</div><div class="kqty">Кол-во: 90 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_webcam.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Веб-камера Logitech C270</div><div class="ksku">докупить, USB в Control Hub</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:28.0mm"><img src="../img/kit_standoff.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Стойка M3 40 мм</div><div class="ksku">REV-41-1492 (2 пары)</div><div class="kqty">Кол-во: 4 шт.</div></div></div></div></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 2 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Комплектация</span></div><div class="content"><div class="kitpage"><svg class="kitframe" viewBox="0 0 186.0 271.0" width="186.0mm" height="271.0mm"><polygon points="6.0,4.0 180.0,4.0 185.5,9.5 185.5,265.0 180.0,270.5 6.0,270.5 0.5,265.0 0.5,9.5" fill="none" stroke="#111" stroke-width="0.45"/><rect x="10" y="0" width="74.6" height="8" fill="#fff"/><text x="13" y="5.6" font-size="4.59" font-weight="800" fill="#111">Комплектация (Kit Contents):</text><text x="13" y="11.6" font-size="3.70" font-weight="600" fill="#6A34D6">Лист B — детали лазерной резки: фанера 4 / 1.5 мм (DXF 1:1, мм)</text></svg><div class="kgrid" style="grid-template-columns: repeat(3, 1fr)"><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_outer.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Наружная боковина L / R</div><div class="ksku">Outer_side_plate_L/R_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_inner.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Внутренняя пластина L / R</div><div class="ksku">Inner_plate_L/R_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_deck.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Дека турели</div><div class="ksku">Turret_deck_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_tplate.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Поворотная плита R108</div><div class="ksku">Turret_plate_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_cheek.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Щека шутера L / R</div><div class="ksku">Shooter_cheek_L/R_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_rear.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Задняя панель-рама</div><div class="ksku">Rear_electronics_panel_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_shelf.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Полка батареи</div><div class="ksku">Battery_shelf_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_garm.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Рычаг Garden L / R</div><div class="ksku">Garden_arm_L/R_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_gbar.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Перекладина Garden</div><div class="ksku">Garden_sweeper_bar_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_ramp.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Плита рампы (4 мм)</div><div class="ksku">Ramp_plate_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_corr.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Стенка коридора L / R (4 мм)</div><div class="ksku">Corridor_wall_L/R_4_mm_plywood.dxf</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_rskin.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Накладка рампы, фанера 1.5</div><div class="ksku">Ramp_skin_1_5_mm_plywood.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_liner.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Вкладыш капюшона, фанера 1.5</div><div class="ksku">Hood_liner_1_5_mm_plywood_flat_blank_84_2_x_64.dxf</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:29.5mm"><img src="../img/kit_bend.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Стенка изгиба и направляющая, фанера 1.5</div><div class="ksku">Bend_wall_… / Inner_guide_… .dxf (гнуть по месту)</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div></div><div class="note">Классы печати: <b>A</b> — 6 стенок, заполнение 60–80 % гироид (шестерни и венец — 100 %); <b>B</b> — 4 стенки, 40 %; <b>C</b> — 3 стенки, 20–25 %. Слой 0.2 мм, PETG. Зубья венца и шестерни печатать вертикально.</div></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 3 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Комплектация</span></div><div class="content"><div class="kitpage"><svg class="kitframe" viewBox="0 0 186.0 271.0" width="186.0mm" height="271.0mm"><polygon points="6.0,4.0 180.0,4.0 185.5,9.5 185.5,265.0 180.0,270.5 6.0,270.5 0.5,265.0 0.5,9.5" fill="none" stroke="#111" stroke-width="0.45"/><rect x="10" y="0" width="74.6" height="8" fill="#fff"/><text x="13" y="5.6" font-size="4.59" font-weight="800" fill="#111">Комплектация (Kit Contents):</text><text x="13" y="11.6" font-size="3.70" font-weight="600" fill="#6A34D6">Лист C1 — 3D-печать PETG: турель и шутер</text></svg><div class="kgrid" style="grid-template-columns: repeat(4, 1fr)"><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_stator.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Обойма кольца турели</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_rotor.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Ротор с венцом m2 z112</div><div class="ksku">класс A, 100 %</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_pinion.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Шестерня m2 z30 + упорная шайба</div><div class="ksku">класс A, 100 %</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_sleeve.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Втулка шахты</div><div class="ksku">класс C</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_post.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Упорная стойка Ø14</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_dog.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Палец упора + рычаг кабеля</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_tray.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Лоток кабеля (пол + 2 борта)</div><div class="ksku">класс C</div><div class="kqty">Кол-во: 3 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_gbox.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кронштейн редуктора L / R</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_column.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Колонна-распорка</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 4 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_hood.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Дуговой капюшон</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_walls.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Задняя стенка + направляющая</div><div class="ksku">класс C</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_hsb.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кронштейн серво капюшона</div><div class="ksku">цельный, с фланцем, класс A</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_cam.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кронштейн камеры + крышка</div><div class="ksku">PETG, с поддержками</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_hanger.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Проставка Core Hex 1.1 мм</div><div class="ksku">100 %</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:37.0mm"><img src="../img/kit_gate.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Затвор: лопатка + кронштейн</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div></div></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 4 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Комплектация</span></div><div class="content"><div class="kitpage"><svg class="kitframe" viewBox="0 0 186.0 271.0" width="186.0mm" height="271.0mm"><polygon points="6.0,4.0 180.0,4.0 185.5,9.5 185.5,265.0 180.0,270.5 6.0,270.5 0.5,265.0 0.5,9.5" fill="none" stroke="#111" stroke-width="0.45"/><rect x="10" y="0" width="74.6" height="8" fill="#fff"/><text x="13" y="5.6" font-size="4.59" font-weight="800" fill="#111">Комплектация (Kit Contents):</text><text x="13" y="11.6" font-size="3.70" font-weight="600" fill="#6A34D6">Лист C2 — 3D-печать PETG / PLA+: корпус, электроника, Garden</text></svg><div class="kgrid" style="grid-template-columns: repeat(4, 1fr)"><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_sign.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Табличка ROBOT SIGN 245 × 80</div><div class="ksku">PLA 2 мм + белые цифры 38924 (PLA)</div><div class="kqty">Кол-во: 2+2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_cradle.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Сегмент люльки батареи</div><div class="ksku">класс B</div><div class="kqty">Кол-во: 5 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_clip.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Угловая клипса хаба</div><div class="ksku">класс B</div><div class="kqty">Кол-во: 8 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_tie.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Распорка M3: 60 и 67 мм</div><div class="ksku">класс B</div><div class="kqty">Кол-во: 6+6 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_funnel.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Стенка воронки L / R</div><div class="ksku">класс C</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_raceway.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кабель-канал L / R</div><div class="ksku">с дном, класс C</div><div class="kqty">Кол-во: 1+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_signh.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Держатель таблички 271 × 90</div><div class="ksku">3 слоя ×2, класс B</div><div class="kqty">Кол-во: 6 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_pocket.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Карман выключателя + табличка</div><div class="ksku">класс C</div><div class="kqty">Кол-во: 2+1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_gservo.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кронштейн серво Garden</div><div class="ksku">плита + ножка, класс B</div><div class="kqty">Кол-во: 2 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_gpivot.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Правый кронштейн оси Garden</div><div class="ksku">класс A</div><div class="kqty">Кол-во: 1 шт.</div></div></div><div class="kcell"><div class="kimg" style="height:30.0mm"><img src="../img/kit_glip.jpg"/></div><div class="klead"></div><div class="ktxt"><div class="kname">Кромка совка + 2 угл. кронштейна</div><div class="ksku">класс C / B</div><div class="kqty">Кол-во: 1+2 шт.</div></div></div></div><div class="hwblock"><div class="hwhead">Крепёж и расходники (в CAD не моделировались, подбираются по отверстиям Ø3.4 / Ø4.3)</div><table class="hw"><tr><th>Позиция</th><th>Кол-во</th><th>Где</th></tr><tr><td>M4×10 + гайка M4 nyloc</td><td><b>8</b></td><td>полка батареи</td></tr><tr><td>M4×12 + гайка M4 nyloc</td><td><b>16</b></td><td>боковины к Strafer</td></tr><tr><td>M4×25 полукруглая + nyloc</td><td><b>8</b></td><td>обойма кольца (2 держат затвор)</td></tr><tr><td>M3×8 полукруглая + шайба M3</td><td><b>2+2</b></td><td>торцы вала шестерни</td></tr><tr><td>M3×8</td><td><b>4</b></td><td>левый рычаг Garden к качалке</td></tr><tr><td>M3×10 потайная</td><td><b>6</b></td><td>Core Hex к деке</td></tr><tr><td>M3×6</td><td><b>2</b></td><td>лопатка затвора</td></tr><tr><td>M3×10</td><td><b>≈28</b></td><td>моторы шутера (12), серво, крышка камеры</td></tr><tr><td>M3×12 + гайка nyloc</td><td><b>≈28</b></td><td>1621, лоток, палец упора, каналы, капюшон, камера</td></tr><tr><td>M3×16 + гайка nyloc</td><td><b>≈34</b></td><td>клипсы, карман, таблички, Garden</td></tr><tr><td>M3×25</td><td><b>10</b></td><td>поворотная плита, упорные стойки</td></tr><tr><td>M3×35 + гайка nyloc</td><td><b>4</b></td><td>подузлы моторов на колонны</td></tr><tr><td>M3×75 / M3×80 (или шпилька M3)</td><td><b>6+6</b></td><td>распорки коридора / наружные</td></tr><tr><td>M5×25 + гайка nyloc</td><td><b>1</b></td><td>ось Garden справа</td></tr><tr><td>Velcro 20 мм, стяжки, оплётка</td><td><b></b></td><td>батарея, кабели</td></tr></table></div></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 5 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 1. База и силовой корпус</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 1</span><span class="steptitle">Подготовь шасси goBILDA Strafer</span></div>
+<p class="steptext">Собери шасси <b>goBILDA Strafer V5</b> (3209-0001-0007) строго по инструкции goBILDA: <b>4</b> мотора Yellow Jacket 19.2:1 и <b>4</b> колеса Mecanum 104 мм. Затяни все винты M4 рамы. Поставь шасси на стол колёсами вниз, передняя сторона (интейк) — слева внизу на рисунке.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step01.jpg" x="2.00" y="17.90" width="142.46" height="92.20" preserveAspectRatio="none"/>
+<text x="141.50" y="55.93" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Шасси goBILDA</text>
+<text x="141.50" y="60.10" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Strafer V5</text>
+<text x="141.50" y="63.93" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">3209-0001-0007</text>
+<text x="141.50" y="68.01" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,55.47 139.00,55.47 77.16,60.77" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="77.16" cy="60.77" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Поверни каждое колесо рукой: оно крутится плавно и без заеданий, ролики не болтаются.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 1-A. Вид сверху: ролики Mecanum образуют букву «X»</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig1a.jpg" x="29.00" y="0.00" width="79.99" height="78.00" preserveAspectRatio="none"/>
+<text x="138.50" y="54.64" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Ролики смотрят к</text>
+<text x="138.50" y="58.80" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">центру</text>
+<text x="138.50" y="62.63" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">при виде сверху — «X»</text>
+<polyline points="137.50,54.18 136.00,54.18 103.51,67.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="103.51" cy="67.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="69.21" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Перед робота</text>
+<text x="138.50" y="73.37" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(интейк)</text>
+<text x="138.50" y="77.21" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">−Y</text>
+<polyline points="137.50,68.75 136.00,68.75 69.00,75.01" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="69.00" cy="75.01" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 6 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 1. База и силовой корпус</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 2</span><span class="steptitle">Полка и люлька батареи</span></div>
+<p class="steptext">Прикрути фанерную <b>полку батареи</b> к поперечинам Strafer <b>восемью</b> винтами <b>M4×10</b> с гайками M4 nyloc. Приклей <b>5</b> печатных сегментов люльки по контуру батареи. Уложи батарею <b>REV-31-1302</b> и стяни её <b>двумя</b> ремнями Velcro 20 мм через окна полки.</p>
+<svg class="fig" viewBox="0 0 186.00 88.00" width="186.00mm" height="88.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step02.jpg" x="2.52" y="0.00" width="135.97" height="88.00" preserveAspectRatio="none"/>
+<text x="141.50" y="22.99" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Аккумулятор 12V Slim</text>
+<text x="141.50" y="26.83" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-31-1302</text>
+<text x="141.50" y="30.90" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,22.53 139.00,22.53 89.35,25.75" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="89.35" cy="25.75" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="37.56" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Сегменты люльки</text>
+<text x="141.50" y="41.73" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="45.56" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс B</text>
+<text x="141.50" y="49.64" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 5 шт.</text>
+<polyline points="140.50,37.11 139.00,37.11 87.68,34.27" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="87.68" cy="34.27" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="56.30" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Полка батареи,</text>
+<text x="141.50" y="60.46" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">фанера 4 мм</text>
+<text x="141.50" y="64.30" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Battery_shelf_4_mm_</text>
+<text x="141.50" y="68.05" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">plywood.dxf</text>
+<text x="141.50" y="72.12" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,55.84 139.00,55.84 75.99,37.40" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="75.99" cy="37.40" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Подёргай батарею: она не сдвигается. Предохранитель 20 A и провод смотрят назад.</div>
+</div><svg class="divider" viewBox="0 0 186 6" width="186mm" height="6mm"><polyline points="0,4.5 120,4.5 124,1.5 186,1.5" fill="none" stroke="#111" stroke-width="0.4"/><polyline points="0,5.3 119.6,5.3" fill="none" stroke="#6A34D6" stroke-width="0.8"/></svg><div class="step"><div class="stephead"><span class="stepno">ШАГ 3</span><span class="steptitle">Внутренние пластины, рампа и коридор</span></div>
+<p class="steptext">Вставь шипы <b>рампы</b> (фанера 4 мм) в пазы <b>левой и правой внутренних пластин</b>, сверху наклей накладку из <b>фанеры 1.5 мм</b>. Между пластинами поставь <b>две</b> стенки коридора и стенку изгиба (фанера 1.5 мм, согни по радиусу R90 и приклей). Стяни стенки коридора с внутренними пластинами через <b>6</b> коротких распорок 60 мм (по <b>3</b> на сторону) винтами <b>M3×75</b> с гайками nyloc. Воронки приклей к рампе. Длинные наружные распорки на рисунке ставятся в ШАГЕ 6.</p>
+<svg class="fig" viewBox="0 0 186.00 88.00" width="186.00mm" height="88.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step03.jpg" x="42.73" y="5.07" width="100.53" height="77.86" preserveAspectRatio="none"/>
+<text x="44.50" y="27.80" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Внутренняя пластина</text>
+<text x="44.50" y="31.96" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">L</text>
+<text x="44.50" y="35.80" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Inner_plate_L_4_mm_</text>
+<text x="44.50" y="39.55" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">plywood.dxf</text>
+<text x="44.50" y="43.62" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,27.34 47.00,27.34 70.96,34.51" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="70.96" cy="34.51" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="50.28" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Рампа 4 мм +</text>
+<text x="44.50" y="54.45" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">накладка 1.5 мм</text>
+<text x="44.50" y="58.28" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Ramp_plate /Ramp_skin</text>
+<text x="44.50" y="62.03" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">.dxf</text>
+<text x="44.50" y="66.10" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1+1 шт.</text>
+<polyline points="45.50,49.83 47.00,49.83 77.80,55.79" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="77.80" cy="55.79" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="72.77" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Стенки воронки</text>
+<text x="44.50" y="76.93" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">(PETG)</text>
+<text x="44.50" y="80.76" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс C</text>
+<text x="44.50" y="84.84" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 2 шт.</text>
+<polyline points="45.50,72.31 47.00,72.31 88.94,62.70" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="88.94" cy="62.70" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="22.81" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Стенки коридора,</text>
+<text x="141.50" y="26.97" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">фанера 4 мм</text>
+<text x="141.50" y="30.81" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Corridor_wall_L /R .dxf</text>
+<text x="141.50" y="34.88" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,22.35 139.00,22.35 101.71,27.65" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="101.71" cy="27.65" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="41.55" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Внутренняя пластина</text>
+<text x="141.50" y="45.71" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">R</text>
+<text x="141.50" y="49.54" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Inner_plate_R_4_mm_</text>
+<text x="141.50" y="53.29" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">plywood.dxf</text>
+<text x="141.50" y="57.37" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,41.09 139.00,41.09 100.42,44.84" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="100.42" cy="44.84" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Прокати шарик Ø71 по рампе рукой: он проходит по коридору, ничего не цепляет.</div>
+</div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 7 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 1. База и силовой корпус</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 4</span><span class="steptitle">Валы роликов интейка T1–T6</span></div>
+<p class="steptext">Вдави <b>12</b> подшипников <b>REV-41-1326</b> во внутренние пластины, ещё <b>1</b> — под паразитный вал. Надень колёса Gecko на валы 5mm Hex: T1 — <b>7</b>, T2 — <b>6</b>, T3–T5 — по <b>3</b>, T6 — <b>2</b>. Вставь валы, справа надень звёздочки 10T и шестерни 60T (T5 и паразитная).</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step04.jpg" x="42.37" y="24.79" width="101.27" height="78.43" preserveAspectRatio="none"/>
+<text x="44.50" y="54.24" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Валы 5mm Hex</text>
+<text x="44.50" y="58.08" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1362, нарезать</text>
+<text x="44.50" y="62.15" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 7 шт.</text>
+<polyline points="45.50,53.78 47.00,53.78 74.62,57.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="74.62" cy="57.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="70.99" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Подшипник Through</text>
+<text x="44.50" y="75.15" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Bore</text>
+<text x="44.50" y="78.99" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1326</text>
+<text x="44.50" y="83.06" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 13 шт.</text>
+<polyline points="45.50,70.53 47.00,70.53 89.96,75.83" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="89.96" cy="75.83" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="89.73" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Колёса Gecko Ø48 ×</text>
+<text x="44.50" y="93.89" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">22 (30A)</text>
+<text x="44.50" y="97.73" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">на валах T1–T6</text>
+<text x="44.50" y="101.80" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 26 шт.</text>
+<polyline points="45.50,89.27 47.00,89.27 70.49,76.19" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="70.49" cy="76.19" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="108.46" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Звёздочки #25 10T</text>
+<text x="44.50" y="112.30" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1338</text>
+<text x="44.50" y="116.37" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 11 шт.</text>
+<polyline points="45.50,108.00 47.00,108.00 92.34,76.90" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="92.34" cy="76.90" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="54.18" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Шестерни 60T</text>
+<text x="141.50" y="58.02" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1335</text>
+<text x="141.50" y="62.09" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,53.73 139.00,53.73 117.94,56.94" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="117.94" cy="56.94" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Каждый вал крутится пальцем свободно. Колёса Gecko не трутся о стенки коридора.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 4-A. Вал T1 в сборе (вид спереди): 7 колёс Gecko, подшипники в пластинах, звёздочка справа</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig4a.jpg" x="40.45" y="16.06" width="99.10" height="45.88" preserveAspectRatio="none"/>
+<text x="41.50" y="40.20" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Gecko ×7, шаг 30 мм</text>
+<polyline points="42.50,39.74 44.00,39.74 53.09,39.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="53.09" cy="39.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="46.86" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">REV-41-1326 в</text>
+<text x="41.50" y="51.03" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">пластине L</text>
+<polyline points="42.50,46.40 44.00,46.40 43.85,39.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="43.85" cy="39.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="38.33" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Звёздочка 10T</text>
+<text x="138.50" y="42.16" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">плоскость A (X 124)</text>
+<polyline points="137.50,37.87 136.00,37.87 133.89,39.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="133.89" cy="39.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="48.74" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">REV-41-1326 в</text>
+<text x="138.50" y="52.90" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">пластине R</text>
+<polyline points="137.50,48.28 136.00,48.28 129.74,39.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="129.74" cy="39.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 8 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 1. База и силовой корпус</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 5</span><span class="steptitle">Привод интейка и цепи #25</span></div>
+<p class="steptext">До установки наружных боковин закрепи мотор <b>REV-41-1600 (20:1)</b> в кронштейне <b>REV-41-1621</b> и прикрути кронштейн к правой внутренней пластине <b>шестью</b> винтами <b>M3×12</b>. Надень <b>6</b> цепей #25 по схеме РИС. 5-A. Натяжители не нужны: все межосевые кратны шагу 6.35 мм.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step05.jpg" x="2.00" y="9.64" width="140.38" height="108.72" preserveAspectRatio="none"/>
+<text x="141.50" y="42.37" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Мотор HD Hex +</text>
+<text x="141.50" y="46.53" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">UltraPlanetary 20:1</text>
+<text x="141.50" y="50.37" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1600</text>
+<text x="141.50" y="54.44" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,41.91 139.00,41.91 95.66,47.21" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="95.66" cy="47.21" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="61.11" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Цепи #25 (186</text>
+<text x="141.50" y="65.27" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">звеньев)</text>
+<text x="141.50" y="69.11" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1365</text>
+<text x="141.50" y="73.18" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 6 шт.</text>
+<polyline points="140.50,60.65 139.00,60.65 109.98,50.25" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="109.98" cy="50.25" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="79.84" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Кронштейн</text>
+<text x="141.50" y="84.01" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">UltraPlanetary</text>
+<text x="141.50" y="87.84" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1621</text>
+<text x="141.50" y="91.92" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,79.38 139.00,79.38 102.72,56.53" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.72" cy="56.53" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Проверни вал мотора рукой: все 6 роликов крутятся вместе, цепи не соскакивают.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 5-A. Схема цепей #25 (вид справа, до установки наружной боковины)</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig5a.jpg" x="42.52" y="9.69" width="94.97" height="58.61" preserveAspectRatio="none"/>
+<text x="41.50" y="35.83" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">T3–T4</text>
+<text x="41.50" y="39.99" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">30 звеньев</text>
+<polyline points="42.50,35.37 44.00,35.37 81.60,36.71" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="81.60" cy="36.71" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="46.65" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">T2–T3</text>
+<text x="41.50" y="50.82" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">30 звеньев</text>
+<polyline points="42.50,46.20 44.00,46.20 69.82,44.96" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="69.82" cy="44.96" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="57.48" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">T1–T2</text>
+<text x="41.50" y="61.64" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">30 звеньев</text>
+<polyline points="42.50,57.02 44.00,57.02 57.54,49.57" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="57.54" cy="49.57" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="25.19" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">T5–T6</text>
+<text x="138.50" y="29.36" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">34 звена</text>
+<polyline points="137.50,24.73 136.00,24.73 111.28,26.08" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="111.28" cy="26.08" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="36.02" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">паразитная–T4</text>
+<text x="138.50" y="39.85" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">реверс 60T/60T</text>
+<text x="138.50" y="43.93" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">32 звена</text>
+<polyline points="137.50,35.56 136.00,35.56 93.42,32.97" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="93.42" cy="32.97" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="50.59" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">мотор–T5</text>
+<text x="138.50" y="54.76" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">30 звеньев</text>
+<polyline points="137.50,50.13 136.00,50.13 119.22,39.83" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="119.22" cy="39.83" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 9 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 1. База и силовой корпус</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 6</span><span class="steptitle">Наружные ферменные боковины</span></div>
+<p class="steptext">Прикрути <b>левую и правую</b> наружные боковины к швеллерам Strafer: по <b>8</b> винтов <b>M4×12</b> с гайками nyloc на сторону. Протяни винты <b>M3×80</b> через <b>6</b> длинных распорок 67 мм между внутренними и наружными пластинами. В правую боковину вдави <b>3</b> подшипника REV-41-1326.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step06.jpg" x="44.05" y="21.45" width="97.90" height="85.10" preserveAspectRatio="none"/>
+<text x="44.50" y="37.82" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Наружная боковина L</text>
+<text x="44.50" y="41.66" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Outer_side_plate_L_4_mm_</text>
+<text x="44.50" y="45.40" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">plywood.dxf</text>
+<text x="44.50" y="49.48" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,37.36 47.00,37.36 70.37,42.45" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="70.37" cy="42.45" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="60.41" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Подшипники</text>
+<text x="141.50" y="64.58" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">REV-41-1326</text>
+<text x="141.50" y="68.41" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">в правой боковине</text>
+<text x="141.50" y="72.49" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 3 шт.</text>
+<polyline points="140.50,59.96 139.00,59.96 120.67,65.25" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="120.67" cy="65.25" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="79.15" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Наружная боковина R</text>
+<text x="141.50" y="82.99" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Outer_side_plate_R_4_mm_</text>
+<text x="141.50" y="86.73" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">plywood.dxf</text>
+<text x="141.50" y="90.81" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,78.69 139.00,78.69 113.54,67.68" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="113.54" cy="67.68" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Боковины прилегают к швеллерам без зазора. Валы T5, T6 и паразитный по-прежнему крутятся свободно.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 6-A. Боковина к швеллеру Strafer: 8 винтов M4×12 + гайки nyloc на сторону</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig6a.jpg" x="40.14" y="8.47" width="99.71" height="61.06" preserveAspectRatio="none"/>
+<text x="41.50" y="53.82" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Отверстия Ø4.3 по</text>
+<text x="41.50" y="57.98" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">сетке goBILDA</text>
+<text x="41.50" y="61.81" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Y ±8 /±104, Z ±16</text>
+<polyline points="42.50,53.36 44.00,53.36 67.75,56.57" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="67.75" cy="56.57" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="62.74" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">M4×12 + nyloc</text>
+<text x="138.50" y="66.58" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">ещё 6 таких же</text>
+<polyline points="137.50,62.28 136.00,62.28 112.20,63.42" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="112.20" cy="63.42" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 10 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 2. Передний механизм Garden</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 7</span><span class="steptitle">Серво Garden и левый рычаг</span></div>
+<p class="steptext"><b>Сначала</b> задай серво предел хода <b>132°</b> программатором REV SRS (РИС. 7-A). <b>На столе:</b> прикрути серво к плите кронштейна <b>четырьмя</b> <b>M3×10</b>, надень качалку REV-41-1828 на шлиц, прикрути к ней <b>левый фанерный рычаг</b> <b>четырьмя</b> <b>M3×8</b> (потом к ним не подобраться). Насверли в торце ножки <b>2</b> отверстия Ø2.6 × 12 и прикрути узел к левой боковине снаружи <b>двумя</b> <b>M3×16</b>.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step07.jpg" x="47.01" y="0.00" width="91.98" height="128.00" preserveAspectRatio="none"/>
+<text x="44.50" y="57.04" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Левый рычаг, фанера</text>
+<text x="44.50" y="61.20" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">4 мм</text>
+<text x="44.50" y="65.03" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Garden_arm_L .dxf, 4 ×</text>
+<text x="44.50" y="68.78" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">M3×8</text>
+<text x="44.50" y="72.86" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,56.58 47.00,56.58 60.59,63.75" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="60.59" cy="63.75" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="96.35" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Качалка серво</text>
+<text x="44.50" y="100.51" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">алюминиевая</text>
+<text x="44.50" y="104.35" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1828</text>
+<text x="44.50" y="108.42" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,95.89 47.00,95.89 85.08,101.18" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="85.08" cy="101.18" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="70.70" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Г-образный кронштейн</text>
+<text x="141.50" y="74.86" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="78.69" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">плита + ножка, класс B</text>
+<text x="141.50" y="82.77" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,70.24 139.00,70.24 115.35,75.53" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="115.35" cy="75.53" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="89.43" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Smart Robot Servo V2</text>
+<text x="141.50" y="93.27" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-3334</text>
+<text x="141.50" y="97.34" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,88.97 139.00,88.97 107.59,81.13" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="107.59" cy="81.13" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Включи серво программатором в оба крайних положения: рычаг ходит ровно на 132° и не упирается в боковину.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 7-A. Предел хода серво Garden 132° (программатор REV SRS)</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig7a.jpg" x="12.95" y="0.00" width="112.09" height="78.00" preserveAspectRatio="none"/>
+<polyline points="80.38,10.14 82.79,10.21 85.20,10.47 87.58,10.88 89.92,11.47 92.21,12.23 94.45,13.12 96.62,14.19 98.72,15.39 100.72,16.74 102.63,18.23 104.42,19.84 106.09,21.57 107.64,23.43 109.07,25.38 110.34,27.43 111.48,29.56 112.46,31.77 113.29,34.04 113.96,36.37 114.46,38.72 114.78,41.12 114.96,43.53 114.96,45.94 114.78,48.35 114.46,50.74 113.96,53.10 113.29,55.41 112.46,57.68 111.48,59.89 110.34,62.02 109.07,64.07 107.64,66.03 106.09,67.88" fill="none" stroke="#D0021B" stroke-width="0.45" marker-end="url(#arr)"/>
+<text x="115.75" y="25.02" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">132°</text>
+<text x="138.50" y="18.21" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">0° — сложено</text>
+<text x="138.50" y="22.38" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(вертикально)</text>
+<polyline points="137.50,17.75 136.00,17.75 80.38,19.10" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="80.38" cy="19.10" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="61.23" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">132° — развёрнуто</text>
+<text x="138.50" y="65.06" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">кромка над полом</text>
+<polyline points="137.50,60.77 136.00,60.77 99.60,61.90" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="99.60" cy="61.90" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 11 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 2. Передний механизм Garden</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 8</span><span class="steptitle">Правый рычаг, перекладина и совок Garden</span></div>
+<p class="steptext">Приставь печатный <b>кронштейн оси</b> к правой боковине изнутри и притяни его <b>двумя</b> <b>M3×10</b> снаружи. Пропусти болт <b>M5×25</b> через <b>правый</b> рычаг, кронштейн и боковину, снаружи наверни гайку nyloc (не перетягивай). Соедини рычаги перекладиной и <b>двумя</b> угловыми кронштейнами (M3×16), снизу приклей печатную кромку совка. Сложенный Garden стоит вертикально.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step08.jpg" x="44.05" y="21.45" width="97.90" height="85.10" preserveAspectRatio="none"/>
+<text x="44.50" y="57.50" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Перекладина, фанера</text>
+<text x="44.50" y="61.66" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">4 мм</text>
+<text x="44.50" y="65.50" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Garden_sweeper_bar.dxf</text>
+<text x="44.50" y="69.57" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,57.04 47.00,57.04 71.10,62.34" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="71.10" cy="62.34" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="76.24" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Рычаги Garden L /R,</text>
+<text x="44.50" y="80.40" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">фанера 4 мм</text>
+<text x="44.50" y="84.23" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Garden_arm_L /R .dxf</text>
+<text x="44.50" y="88.31" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 2 шт.</text>
+<polyline points="45.50,75.78 47.00,75.78 89.12,77.20" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="89.12" cy="77.20" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="77.87" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Кронштейн оси (PETG)</text>
+<text x="141.50" y="82.04" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">+ болт M5×25</text>
+<text x="141.50" y="85.87" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">правая сторона</text>
+<text x="141.50" y="89.95" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,77.42 139.00,77.42 94.26,82.71" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="94.26" cy="82.71" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Подними и опусти Garden рукой (серво без питания): оба рычага ходят свободно, правый вращается на болте без заеданий.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 8-A. Garden развёрнут на 132°: зазор до швеллера Strafer 6.4 мм</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig8a.jpg" x="2.00" y="0.00" width="141.82" height="78.00" preserveAspectRatio="none"/>
+<polyline points="139.73,70.39 2.96,70.39" fill="none" stroke="#333" stroke-width="0.3" stroke-dasharray="1.6,1.0"/>
+<text x="7.06" y="68.29" font-size="3.53" font-weight="700" fill="#333" stroke="#fff" stroke-width="0.9" paint-order="stroke">пол</text>
+<polyline points="133.08,67.84 133.08,70.39" fill="none" stroke="#D0021B" stroke-width="0.35" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="107.88" y="69.82" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">10.8 мм</text>
+<text x="138.50" y="51.58" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Швеллер Strafer:</text>
+<text x="138.50" y="55.75" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">зазор 6.4 мм</text>
+<polyline points="137.50,51.12 136.00,51.12 112.84,52.46" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="112.84" cy="52.46" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="62.41" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Рычаг Garden на</text>
+<text x="138.50" y="66.57" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">132°</text>
+<text x="138.50" y="70.41" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">аппаратный предел серво</text>
+<polyline points="137.50,61.95 136.00,61.95 122.49,55.33" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="122.49" cy="55.33" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 12 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 3. Электроника и инспекция FTC</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 9</span><span class="steptitle">Задняя панель-рама и клипсы хабов</span></div>
+<p class="steptext">Вставь шипы <b>задней панели</b> (рама с окном <b>340 × 92.5 мм</b>) в пазы боковин. Прикрути <b>8</b> угловых клипс к верхней и нижней планкам панели винтами <b>M3×16</b> <b>снаружи сзади</b> через панель в отверстия клипс: по <b>4</b> клипсы на каждый хаб, губкой внутрь робота.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step09.jpg" x="2.00" y="5.02" width="141.88" height="117.96" preserveAspectRatio="none"/>
+<text x="141.50" y="60.87" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Угловые клипсы хабов</text>
+<text x="141.50" y="65.03" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="68.86" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс B</text>
+<text x="141.50" y="72.94" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 8 шт.</text>
+<polyline points="140.50,60.41 139.00,60.41 102.83,65.70" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.83" cy="65.70" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="79.60" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Задняя панель-рама,</text>
+<text x="141.50" y="83.77" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">фанера 4 мм</text>
+<text x="141.50" y="87.60" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Rear_electronics_panel.</text>
+<text x="141.50" y="91.35" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">dxf</text>
+<text x="141.50" y="95.42" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,79.14 139.00,79.14 108.90,77.02" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="108.90" cy="77.02" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Клипсы стоят по углам прямоугольника 143 × 103 мм, губки смотрят вперёд (к деке).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 9-A. Панель со стороны робота: L-клипсы по углам хабов, губка 3 мм, винт M3×16 через планку</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig9a.jpg" x="40.23" y="11.59" width="137.77" height="54.83" preserveAspectRatio="none"/>
+<text x="41.50" y="33.81" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Окно 340 × 92.5 мм</text>
+<text x="41.50" y="37.64" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">на 12 мм шире кромок</text>
+<text x="41.50" y="41.39" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">хабов</text>
+<polyline points="42.50,33.35 44.00,33.35 46.93,36.35" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="46.93" cy="36.35" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="47.96" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Клипса (PETG), 8</text>
+<text x="41.50" y="52.13" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">шт.</text>
+<text x="41.50" y="55.96" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">стенка 8 /10 мм под</text>
+<text x="41.50" y="59.71" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">винт</text>
+<polyline points="42.50,47.50 44.00,47.50 105.01,52.10" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="105.01" cy="52.10" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 13 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 3. Электроника и инспекция FTC</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 10</span><span class="steptitle">Control Hub и Expansion Hub</span></div>
+<p class="steptext">Вставь <b>Control Hub</b> (справа при виде сзади) и <b>Expansion Hub</b> (слева) в клипсы логотипами назад: сначала нижние углы, потом прижми верх. Подключи кабели по РИС. 10-A: XT30 питания и перемычку XT30, кабель RS485, моторы, серво и датчики.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step10.jpg" x="2.00" y="5.02" width="141.88" height="117.96" preserveAspectRatio="none"/>
+<text x="141.50" y="62.12" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">REV Control Hub</text>
+<text x="141.50" y="65.95" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-31-1595</text>
+<text x="141.50" y="70.03" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,61.66 139.00,61.66 115.77,64.87" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="115.77" cy="64.87" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="76.69" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">REV Expansion Hub</text>
+<text x="141.50" y="80.52" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-31-1153</text>
+<text x="141.50" y="84.60" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,76.23 139.00,76.23 91.13,78.09" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="91.13" cy="78.09" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Лицевая сторона и индикатор Control Hub видны сзади через окно, разъёмы на кромках доступны пальцами, верхняя кромка — сверху (R606).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 10-A. Подключение хабов (вид сзади)</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig10a.jpg" x="42.47" y="11.99" width="95.06" height="54.02" preserveAspectRatio="none"/>
+<polyline points="95.82,30.69 95.82,25.41 57.81,25.41 57.81,30.69" fill="none" stroke="#D0021B" stroke-width="0.45" stroke-dasharray="1.4,0.9" marker-end="url(#arr)"/>
+<text x="76.81" y="21.21" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">перемычка XT30</text>
+<text x="41.50" y="29.35" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">XT30 Expansion Hub</text>
+<text x="41.50" y="33.19" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">вход питания от Control</text>
+<text x="41.50" y="36.93" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Hub</text>
+<polyline points="42.50,28.89 44.00,28.89 57.81,31.90" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="57.81" cy="31.90" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="43.51" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">14× JST-PH</text>
+<text x="41.50" y="47.67" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Expansion Hub</text>
+<text x="41.50" y="51.51" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">кромка к Control Hub</text>
+<polyline points="42.50,43.05 44.00,43.05 83.30,38.60" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="83.30" cy="38.60" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="58.08" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Expansion Hub:</text>
+<text x="41.50" y="62.24" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">моторы 0–3</text>
+<text x="41.50" y="66.08" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">JST-VH, наружная кромка</text>
+<polyline points="42.50,57.62 44.00,57.62 56.93,39.48" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="56.93" cy="39.48" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="3.84" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Разъём верхней</text>
+<text x="138.50" y="8.00" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">кромки CH</text>
+<text x="138.50" y="11.84" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">доступ сверху, щель 34</text>
+<text x="138.50" y="15.58" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">мм под декой</text>
+<polyline points="137.50,3.38 136.00,3.38 108.46,28.05" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="108.46" cy="28.05" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="22.16" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">XT30 Control Hub</text>
+<text x="138.50" y="25.99" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">перемычка → XT30</text>
+<text x="138.50" y="29.74" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Expansion Hub</text>
+<polyline points="137.50,21.70 136.00,21.70 95.82,31.90" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="95.82" cy="31.90" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="36.32" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">14× JST-PH Control</text>
+<text x="138.50" y="40.48" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Hub</text>
+<text x="138.50" y="44.31" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">серво /I2C /датчики</text>
+<polyline points="137.50,35.86 136.00,35.86 121.31,38.60" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="121.31" cy="38.60" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="50.89" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Control Hub: моторы</text>
+<text x="138.50" y="55.05" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">0–3 (JST-VH)</text>
+<text x="138.50" y="58.89" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">кромка к Expansion Hub</text>
+<polyline points="137.50,50.43 136.00,50.43 94.94,39.48" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="94.94" cy="39.48" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="65.46" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Лицевая сторона CH</text>
+<text x="138.50" y="69.62" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">открыта целиком</text>
+<text x="138.50" y="73.46" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">индикатор виден сзади</text>
+<text x="138.50" y="77.21" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">(R606)</text>
+<polyline points="137.50,65.00 136.00,65.00 109.01,42.99" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="109.01" cy="42.99" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 14 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 3. Электроника и инспекция FTC</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 11</span><span class="steptitle">Главный выключатель в утопленном кармане</span></div>
+<p class="steptext">В правую боковину вставь печатный <b>карман</b> (дно + стенка) и прикрути его <b>четырьмя</b> винтами <b>M3×16</b>. Защёлкни выключатель <b>REV-31-1387</b> в вырез 27.5 × 10.6 мм: тумблер утоплен на 6 мм. Рядом наклей табличку <b>MAIN POWER SWITCH</b>. Прикрути <b>два</b> кабель-канала дном к боковинам: <b>5</b> винтов <b>M3×12</b> с гайками nyloc внутри канала (3 слева, 2 справа).</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step11.jpg" x="43.87" y="23.15" width="98.26" height="81.69" preserveAspectRatio="none"/>
+<text x="44.50" y="56.64" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Кабель-каналы (PETG)</text>
+<text x="44.50" y="60.47" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс C</text>
+<text x="44.50" y="64.55" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 2 шт.</text>
+<polyline points="45.50,56.18 47.00,56.18 74.08,59.39" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="74.08" cy="59.39" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="71.21" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Выключатель с</text>
+<text x="44.50" y="75.37" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">кабелем</text>
+<text x="44.50" y="79.21" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-31-1387</text>
+<text x="44.50" y="83.28" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,70.75 47.00,70.75 88.66,71.81" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="88.66" cy="71.81" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="89.95" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Карман выключателя</text>
+<text x="44.50" y="94.11" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">(PETG)</text>
+<text x="44.50" y="97.94" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">дно + стенка</text>
+<text x="44.50" y="102.02" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 2 шт.</text>
+<polyline points="45.50,89.49 47.00,89.49 88.41,73.24" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="88.41" cy="73.24" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="70.54" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Табличка MAIN POWER</text>
+<text x="141.50" y="74.71" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">SWITCH</text>
+<text x="141.50" y="78.54" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">R603</text>
+<text x="141.50" y="82.62" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,70.09 139.00,70.09 93.71,75.38" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="93.71" cy="75.38" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Выключатель стоит между батареей и Control Hub (R603). Тумблер нельзя задеть снаружи, но судья достаёт его пальцем.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 11-A. Карман выключателя: тумблер утоплен на 6 мм, вырез 27.5 × 10.6 мм</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig11a.jpg" x="43.82" y="7.20" width="92.36" height="63.60" preserveAspectRatio="none"/>
+<text x="41.50" y="35.80" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">REV-31-1387 в</text>
+<text x="41.50" y="39.96" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">кармане</text>
+<text x="41.50" y="43.80" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">R603</text>
+<polyline points="42.50,35.34 44.00,35.34 84.30,38.55" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="84.30" cy="38.55" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="37.69" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">MAIN POWER SWITCH</text>
+<text x="138.50" y="41.53" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">белая площадка 48 × 26</text>
+<polyline points="137.50,37.23 136.00,37.23 115.62,38.36" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="115.62" cy="38.36" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 15 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 3. Электроника и инспекция FTC</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 12</span><span class="steptitle">Рамки ROBOT SIGNS (38924)</span></div>
+<p class="steptext">Собери держатель таблички: задняя пластина, U-распорка, рамка. Прикрути его к боковине <b>четырьмя</b> винтами <b>M3×16</b>: все 4 винта стоят в боковых полосах, вне таблички. Вставь табличку <b>245 × 80 мм</b> сверху. <b>Повтори</b> для левой боковины.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step12.jpg" x="2.00" y="2.56" width="141.37" height="122.88" preserveAspectRatio="none"/>
+<text x="141.50" y="73.17" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Табличка 245 × 80,</text>
+<text x="141.50" y="77.33" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">PLA 2 мм</text>
+<text x="141.50" y="81.16" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">красная + синяя</text>
+<text x="141.50" y="85.24" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2+2 шт.</text>
+<polyline points="140.50,72.71 139.00,72.71 99.27,78.00" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="99.27" cy="78.00" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="91.90" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Держатель таблички</text>
+<text x="141.50" y="96.06" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">271 × 90 (PETG)</text>
+<text x="141.50" y="99.90" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">3 слоя, L и R</text>
+<text x="141.50" y="103.97" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 компл.</text>
+<polyline points="140.50,91.44 139.00,91.44 101.82,82.23" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="101.82" cy="82.23" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> В окне 235 × 70 мм виден только красный или синий фон и белые цифры 38924; поле вокруг цифр не меньше 6 мм (R401–R403).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 12-A. Смена таблички Красный ↔ Синий: вынь вверх, вставь новую до упора</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig12a.jpg" x="42.15" y="9.69" width="95.69" height="58.61" preserveAspectRatio="none"/>
+<polyline points="90.00,22.44 90.00,33.31" fill="none" stroke="#D0021B" stroke-width="0.45" marker-end="url(#arr)"/>
+<text x="111.00" y="30.36" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">вниз до упора</text>
+<text x="41.50" y="18.31" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Табличка 245 × 80</text>
+<text x="41.50" y="22.47" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">вынута вверх</text>
+<text x="41.50" y="26.30" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">синяя вставляется так</text>
+<text x="41.50" y="30.05" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">же</text>
+<polyline points="42.50,17.85 44.00,17.85 89.87,22.94" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="89.87" cy="22.94" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="55.12" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Окно рамки 235 × 70</text>
+<text x="138.50" y="58.96" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">поле вокруг цифр 6.5 мм</text>
+<polyline points="137.50,54.66 136.00,54.66 90.53,55.79" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="90.53" cy="55.79" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 16 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 4. Дека и поворотная турель</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 13</span><span class="steptitle">Дека турели, затвор, упоры и лоток кабеля</span></div>
+<p class="steptext">Вставь шипы <b>деки</b> в пазы всех четырёх пластин. Прикрути серво затвора <b>REV-41-3334</b> к печатному кронштейну <b>четырьмя</b> <b>M3×10</b>, надень качалку <b>REV-41-1828</b> на шлиц (затяни центральный винт) и прикрути к ней лопатку <b>двумя</b> <b>M3×6</b>. Узел встаёт под деку и зажимается болтами кольца в ШАГЕ 15. Сверху поставь <b>втулку шахты</b>, <b>2</b> круглые упорные стойки Ø14 (M3×25) и лоток кабеля (<b>9</b> винтов M3×12).</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step13.jpg" x="44.05" y="21.45" width="97.90" height="85.10" preserveAspectRatio="none"/>
+<text x="44.50" y="42.35" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Упорные стойки Ø14</text>
+<text x="44.50" y="46.51" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">(PETG)</text>
+<text x="44.50" y="50.34" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс A</text>
+<text x="44.50" y="54.42" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 2 шт.</text>
+<polyline points="45.50,41.89 47.00,41.89 79.76,47.18" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="79.76" cy="47.18" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="61.08" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Дека турели, фанера</text>
+<text x="44.50" y="65.25" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">4 мм</text>
+<text x="44.50" y="69.08" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Turret_deck_4_mm_</text>
+<text x="44.50" y="72.83" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">plywood.dxf</text>
+<text x="44.50" y="76.90" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,60.62 47.00,60.62 92.42,51.57" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="92.42" cy="51.57" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="31.48" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Лоток кабеля: пол +</text>
+<text x="141.50" y="35.65" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">2 борта</text>
+<text x="141.50" y="39.48" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс C</text>
+<text x="141.50" y="43.56" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 3 шт.</text>
+<polyline points="140.50,31.03 139.00,31.03 106.78,36.32" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="106.78" cy="36.32" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="50.22" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Втулка шахты (PETG)</text>
+<text x="141.50" y="54.06" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс C</text>
+<text x="141.50" y="58.13" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,49.76 139.00,49.76 94.01,47.12" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="94.01" cy="47.12" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Программатором: закрыто — лопатка поперёк шахты, открыто (90°) — повёрнута вперёд и полностью вышла из шахты.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 13-A. Затвор под декой (вид снизу, боковины скрыты): лопатка на серво перекрывает шахту</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig13a.jpg" x="43.90" y="13.07" width="92.19" height="51.86" preserveAspectRatio="none"/>
+<text x="41.50" y="35.57" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Кронштейн затвора</text>
+<text x="41.50" y="39.41" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">PETG, под декой</text>
+<polyline points="42.50,35.11 44.00,35.11 102.31,36.25" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.31" cy="36.25" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="28.79" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Качалка REV-41-1828</text>
+<text x="138.50" y="32.96" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">и лопатка</text>
+<text x="138.50" y="36.79" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">лопатка уходит в шахту</text>
+<text x="138.50" y="40.54" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">за стенкой</text>
+<polyline points="137.50,28.34 136.00,28.34 94.94,33.42" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="94.94" cy="33.42" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="47.11" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Серво затвора</text>
+<text x="138.50" y="50.95" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-3334</text>
+<polyline points="137.50,46.65 136.00,46.65 100.76,46.38" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="100.76" cy="46.38" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 17 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 4. Дека и поворотная турель</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 14</span><span class="steptitle">Core Hex и шестерня привода турели</span></div>
+<p class="steptext">Зенкуй сверху <b>6</b> отверстий деки вокруг подшипника. Приложи <b>REV-41-1300 Core Hex</b> под деку выходом вверх через проставку <b>1.1 мм</b> и притяни <b>шестью</b> <b>M3×10</b> с потайной головкой. Вдави подшипник REV-41-1326 в деку. Собери вал по порядку РИС. 14-A: винт и шайба снизу, вал, подшипник, упорная шайба Ø12 × 1.5, шестерня m2 z30, шайба и винт <b>M3×8</b> сверху.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step14.jpg" x="42.63" y="2.56" width="141.37" height="122.88" preserveAspectRatio="none"/>
+<text x="44.50" y="43.94" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Шестерня m2 z30</text>
+<text x="44.50" y="48.10" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">(PETG)</text>
+<text x="44.50" y="51.94" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс A, 100 %</text>
+<text x="44.50" y="56.01" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,43.48 47.00,43.48 97.87,48.78" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="97.87" cy="48.78" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="62.67" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Проставка Core Hex</text>
+<text x="44.50" y="66.84" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">1.1 мм (PETG)</text>
+<text x="44.50" y="70.67" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">6 × M3×10 потай</text>
+<text x="44.50" y="74.75" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,62.22 47.00,62.22 97.61,50.97" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="97.61" cy="50.97" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="81.41" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Core Hex Motor</text>
+<text x="44.50" y="85.25" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1300</text>
+<text x="44.50" y="89.32" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,80.95 47.00,80.95 100.75,58.48" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="100.75" cy="58.48" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Шестерня не качается и не двигается вверх-вниз по валу. Вал крутится вместе с выходом Core Hex.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 14-A. Порядок деталей на валу шестерни (разнесённый вид)</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig14a.jpg" x="88.89" y="0.00" width="44.21" height="78.00" preserveAspectRatio="none"/>
+<polyline points="102.12,69.99 102.12,4.62" fill="none" stroke="#1F5FD1" stroke-width="0.3" stroke-dasharray="3,1,0.6,1"/>
+<text x="41.50" y="-6.16" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">7. Винт M3×8 + 6.</text>
+<text x="41.50" y="-1.99" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">шайба M3</text>
+<text x="41.50" y="1.84" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">в резьбу торца вала</text>
+<polyline points="42.50,-6.61 44.00,-6.61 102.12,7.87" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.12" cy="7.87" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="8.42" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">5. Шестерня m2 z30</text>
+<text x="41.50" y="12.25" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">12 мм</text>
+<polyline points="42.50,7.96 44.00,7.96 102.45,22.21" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.45" cy="22.21" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="18.83" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">4. Упорная шайба</text>
+<text x="41.50" y="22.99" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Ø12 × 1.5</text>
+<polyline points="42.50,18.37 44.00,18.37 102.75,30.57" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.75" cy="30.57" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="29.65" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">3. Подшипник</text>
+<text x="41.50" y="33.82" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">REV-41-1326</text>
+<text x="41.50" y="37.65" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">в деке, буртик сверху</text>
+<polyline points="42.50,29.19 44.00,29.19 102.12,37.28" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.12" cy="37.28" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="44.23" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Проставка 1.1 мм</text>
+<text x="41.50" y="48.06" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">на торце мотора, под</text>
+<text x="41.50" y="51.81" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">декой</text>
+<polyline points="42.50,43.77 44.00,43.77 101.90,44.54" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="101.90" cy="44.54" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="58.38" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">2. Core Hex + вал</text>
+<text x="41.50" y="62.55" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">5mm Hex</text>
+<text x="41.50" y="66.38" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">проходной выход</text>
+<polyline points="42.50,57.92 44.00,57.92 113.06,55.24" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="113.06" cy="55.24" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="72.95" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">1. Винт M3×8 +</text>
+<text x="41.50" y="77.12" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">шайба снизу</text>
+<polyline points="42.50,72.50 44.00,72.50 102.12,75.20" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="102.12" cy="75.20" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 18 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 4. Дека и поворотная турель</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 15</span><span class="steptitle">Опорно-поворотное кольцо турели</span></div>
+<p class="steptext">Прикрути <b>обойму</b> к деке <b>восемью</b> <b>M4×25</b> с полукруглой головкой и гайками nyloc; два правых болта проходят и через фланец кронштейна затвора. Надень <b>ротор</b> (зубья в зацепление с шестернёй), приподними на 2 мм, смажь дорожку и вставь <b>90</b> шариков через окно изнутри обоймы. Закрой окно пробкой.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step15.jpg" x="44.05" y="21.45" width="97.90" height="85.10" preserveAspectRatio="none"/>
+<text x="44.50" y="34.54" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Неподвижная обойма</text>
+<text x="44.50" y="38.71" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">(PETG)</text>
+<text x="44.50" y="42.54" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс A</text>
+<text x="44.50" y="46.62" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,34.08 47.00,34.08 97.06,39.38" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="97.06" cy="39.38" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="46.66" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Ротор с венцом m2</text>
+<text x="141.50" y="50.82" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">z112 (PETG)</text>
+<text x="141.50" y="54.65" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс A, 100 %</text>
+<text x="141.50" y="58.73" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,46.20 139.00,46.20 97.96,51.49" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="97.96" cy="51.49" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="65.39" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Шарики стальные Ø6</text>
+<text x="141.50" y="69.56" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">мм</text>
+<text x="141.50" y="73.39" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">в дорожке R97</text>
+<text x="141.50" y="77.46" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 90 шт.</text>
+<polyline points="140.50,64.93 139.00,64.93 97.12,52.06" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="97.12" cy="52.06" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Ротор вращается рукой плавно, без рывков; зубья венца и шестерни совпадают по высоте (РИС. 15-A).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 15-A. Венец и шестерня на одной высоте: контакт 12 мм</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig15a.jpg" x="2.00" y="11.24" width="134.00" height="55.53" preserveAspectRatio="none"/>
+<polyline points="27.82,29.80 27.82,18.57" fill="none" stroke="#D0021B" stroke-width="0.35" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="11.02" y="25.59" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">12 мм</text>
+<text x="138.50" y="14.88" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Венец m2 z112: Z</text>
+<text x="138.50" y="19.04" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">217.1…231.1</text>
+<text x="138.50" y="22.88" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">середина Z 224.06</text>
+<polyline points="137.50,14.42 136.00,14.42 90.57,17.64" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="90.57" cy="17.64" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="29.45" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Шестерня m2 z30: Z</text>
+<text x="138.50" y="33.62" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">218.1…230.1</text>
+<text x="138.50" y="37.45" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">середина Z 224.06</text>
+<polyline points="137.50,28.99 136.00,28.99 69.91,25.31" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="69.91" cy="25.31" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 19 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 4. Дека и поворотная турель</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 16</span><span class="steptitle">Поворотная плита R108 и палец упора</span></div>
+<p class="steptext">Положи <b>поворотную плиту</b> на ротор и прикрути её <b>восемью</b> винтами <b>M3×16</b> (отверстия на R103.5). Прикрути печатный <b>палец упора с рычагом кабеля</b> <b>двумя</b> винтами M3×12 через боковые лапки.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step16.jpg" x="2.00" y="2.56" width="141.37" height="122.88" preserveAspectRatio="none"/>
+<text x="141.50" y="19.05" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Палец упора и рычаг</text>
+<text x="141.50" y="23.21" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">кабеля (PETG)</text>
+<text x="141.50" y="27.04" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс A</text>
+<text x="141.50" y="31.12" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,18.59 139.00,18.59 96.35,23.88" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="96.35" cy="23.88" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="37.78" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Поворотная плита</text>
+<text x="141.50" y="41.94" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">R108, фанера 4 мм</text>
+<text x="141.50" y="45.78" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Turret_plate_4_mm_</text>
+<text x="141.50" y="49.53" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">plywood.dxf</text>
+<text x="141.50" y="53.60" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,37.32 139.00,37.32 78.56,38.74" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="78.56" cy="38.74" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Поверни турель до упора в обе стороны: палец мягко встаёт на круглую стойку на ±135.6° (РИС. 16-A).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 16-A. Турель повёрнута до упора +135°: палец встаёт на стойку</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig16a.jpg" x="66.00" y="0.00" width="90.00" height="78.00" preserveAspectRatio="none"/>
+<text x="41.50" y="62.55" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Палец упора</text>
+<text x="41.50" y="66.38" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">касание на 135.6°</text>
+<polyline points="42.50,62.09 44.00,62.09 90.94,65.48" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="90.94" cy="65.48" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="41.50" y="72.95" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Круглая стойка Ø14</text>
+<text x="41.50" y="77.12" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">на R125</text>
+<polyline points="42.50,72.50 44.00,72.50 92.25,68.72" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="92.25" cy="68.72" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 20 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 5. Шутер на турели и дуговой капюшон</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 17</span><span class="steptitle">Подузел мотора шутера R (без REV-41-1621)</span></div>
+<p class="steptext">Прикрути выходной торец <b>REV-41-1600 (3:1)</b> прямо к печатному кронштейну редуктора <b>шестью</b> винтами <b>M3×10</b>: ступица Ø22 входит в окно Ø24. Вставь вал 5mm Hex в выход UltraPlanetary на <b>10 мм</b> и надень шестерню <b>90T</b>.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step17.jpg" x="44.09" y="24.79" width="97.83" height="78.43" preserveAspectRatio="none"/>
+<text x="44.50" y="39.94" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Шестерня 90T</text>
+<text x="44.50" y="43.77" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-1337</text>
+<text x="44.50" y="47.85" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,39.48 47.00,39.48 67.38,42.69" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="67.38" cy="42.69" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="44.50" y="54.51" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Кронштейн редуктора</text>
+<text x="44.50" y="58.67" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">R (PETG)</text>
+<text x="44.50" y="62.51" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">класс A</text>
+<text x="44.50" y="66.58" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,54.05 47.00,54.05 64.72,51.06" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="64.72" cy="51.06" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="66.81" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Мотор HD Hex +</text>
+<text x="141.50" y="70.97" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">UltraPlanetary 3:1</text>
+<text x="141.50" y="74.80" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1600</text>
+<text x="141.50" y="78.88" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,66.35 139.00,66.35 99.13,71.64" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="99.13" cy="71.64" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Мотор прижат к кронштейну всей плоскостью; винты M3×10 не упираются дном (в резьбе 4 мм).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 17-A. Прямой монтаж UltraPlanetary: 6× M3×10 на окружности Ø32</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig17a.jpg" x="40.40" y="1.56" width="99.19" height="74.88" preserveAspectRatio="none"/>
+<polyline points="70.61,29.40 113.51,52.44" fill="none" stroke="#1F5FD1" stroke-width="0.3" stroke-dasharray="3,1,0.6,1"/>
+<text x="94.86" y="38.12" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">ось мотора</text>
+<text x="41.50" y="23.28" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Окно Ø24 под</text>
+<text x="41.50" y="27.44" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">ступицу Ø22</text>
+<text x="41.50" y="31.28" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">+ 6 отверстий Ø3.4</text>
+<polyline points="42.50,22.82 44.00,22.82 67.53,26.04" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="67.53" cy="26.04" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="45.47" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Торец</text>
+<text x="138.50" y="49.63" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">UltraPlanetary</text>
+<text x="138.50" y="53.47" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">6 резьбовых отверстий</text>
+<text x="138.50" y="57.21" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">M3 на Ø32</text>
+<polyline points="137.50,45.01 136.00,45.01 104.10,50.10" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="104.10" cy="50.10" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 21 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 5. Шутер на турели и дуговой капюшон</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 18</span><span class="steptitle">Повтори ШАГ 17 для мотора L</span></div>
+<p class="steptext"><b>Повтори ШАГ 17</b> для левого мотора: кронштейн L зеркальный, <b>6</b> винтов <b>M3×10</b>, вал на <b>10 мм</b> в выход, шестерня <b>90T</b>.</p>
+<svg class="fig" viewBox="0 0 186.00 88.00" width="186.00mm" height="88.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step18.jpg" x="16.80" y="0.00" width="107.40" height="88.00" preserveAspectRatio="none"/>
+<text x="141.50" y="21.59" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Кронштейн редуктора</text>
+<text x="141.50" y="25.75" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">L (PETG)</text>
+<text x="141.50" y="29.59" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс A</text>
+<text x="141.50" y="33.66" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,21.13 139.00,21.13 98.92,26.43" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="98.92" cy="26.43" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+</div><svg class="divider" viewBox="0 0 186 6" width="186mm" height="6mm"><polyline points="0,4.5 120,4.5 124,1.5 186,1.5" fill="none" stroke="#111" stroke-width="0.4"/><polyline points="0,5.3 119.6,5.3" fill="none" stroke="#6A34D6" stroke-width="0.8"/></svg><div class="step"><div class="stephead"><span class="stepno">ШАГ 19</span><span class="steptitle">Каретка шутера: щёки, маховик, податчик</span></div>
+<p class="steptext">Вдави подшипники в <b>две</b> щёки. <b>Пока щёки не соединены</b>, прикрути к левой щеке кронштейн серво капюшона <b>двумя</b> <b>M3×12</b> + nyloc (головки изнутри щеки, гайки на фланце). Собери вал маховика: <b>2</b> маховика <b>REV-41-1267</b> и по шестерне <b>60T</b> снаружи щёк. Вал податчика: <b>2</b> колеса Gecko и 60T справа. Свяжи щёки <b>двумя</b> парами стоек <b>REV-41-1492</b>. Прикрути подузлы моторов на колонны-распорки винтами <b>M3×35</b>.</p>
+<svg class="fig" viewBox="0 0 186.00 88.00" width="186.00mm" height="88.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step19.jpg" x="13.32" y="0.00" width="114.37" height="88.00" preserveAspectRatio="none"/>
+<text x="141.50" y="17.51" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Маховик Ø104</text>
+<text x="141.50" y="21.34" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1267</text>
+<text x="141.50" y="25.42" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,17.05 139.00,17.05 85.63,20.26" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="85.63" cy="20.26" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="33.45" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Щёки шутера, фанера</text>
+<text x="141.50" y="37.61" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">4 мм</text>
+<text x="141.50" y="41.44" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">Shooter_cheek_L /R .dxf</text>
+<text x="141.50" y="45.52" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,32.99 139.00,32.99 85.07,38.28" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="85.07" cy="38.28" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="52.18" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Шестерни 60T</text>
+<text x="141.50" y="56.02" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">REV-41-1335</text>
+<text x="141.50" y="60.09" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 4 шт.</text>
+<polyline points="140.50,51.72 139.00,51.72 103.12,38.33" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="103.12" cy="38.33" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="66.76" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Колонны-распорки</text>
+<text x="141.50" y="70.92" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="74.75" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс A</text>
+<text x="141.50" y="78.83" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 4 шт.</text>
+<polyline points="140.50,66.30 139.00,66.30 84.94,40.06" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="84.94" cy="40.06" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Маховик крутится от руки свободно; шестерни 90T–60T входят в зацепление без люфта и без заклинивания.</div>
+</div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 22 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 5. Шутер на турели и дуговой капюшон</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 20</span><span class="steptitle">Дуговой капюшон и серво капюшона</span></div>
+<p class="steptext">Согни и приклей лист <b>фанеры 1.5 мм</b> (развёртка 84.2 × 64 мм) на внутреннюю дугу капюшона, без пузырей. Вставь капюшон между щёк на <b>два</b> шестигранных вала через подшипники. Серво <b>REV-41-3334</b> прикрути к кронштейну из ШАГА 19 <b>четырьмя</b> <b>M3×10</b>: оно стоит <b>соосно</b> шарниру, без тяг.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step20.jpg" x="43.86" y="26.36" width="98.28" height="75.29" preserveAspectRatio="none"/>
+<text x="44.50" y="81.32" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Серво капюшона</text>
+<text x="44.50" y="85.16" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">REV-41-3334</text>
+<text x="44.50" y="89.23" font-size="3.53" font-weight="800" fill="#111" text-anchor="end">Кол-во: 1 шт.</text>
+<polyline points="45.50,80.86 47.00,80.86 92.23,84.08" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="92.23" cy="84.08" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="51.71" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Дуговой капюшон</text>
+<text x="141.50" y="55.87" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="59.70" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">класс A, рёбра наружу</text>
+<text x="141.50" y="63.78" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,51.25 139.00,51.25 107.93,56.54" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="107.93" cy="56.54" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="70.44" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Задняя стенка и</text>
+<text x="141.50" y="74.60" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">направляющая</text>
+<text x="141.50" y="78.44" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">PETG, класс C</text>
+<text x="141.50" y="82.51" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 2 шт.</text>
+<polyline points="140.50,69.98 139.00,69.98 116.10,68.89" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="116.10" cy="68.89" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Зазор маховик ↔ вкладыш — <b>62 мм</b>: шарик Ø71 входит с лёгким сжатием 9 мм (РИС. 20-A).</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 20-A. Разрез по шутеру (ближняя щека скрыта): зазор 62 мм, сжатие шарика 9 мм</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig20a.jpg" x="39.77" y="7.20" width="100.45" height="63.60" preserveAspectRatio="none"/>
+<polyline points="89.88,37.56 114.99,30.84" fill="none" stroke="#D0021B" stroke-width="0.35" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="98.94" y="29.30" font-size="3.53" font-weight="700" fill="#D0021B" stroke="#fff" stroke-width="0.9" paint-order="stroke">62 мм</text>
+<text x="41.50" y="42.54" font-size="3.53" font-weight="700" fill="#111" text-anchor="end">Маховик REV-41-1267</text>
+<text x="41.50" y="46.38" font-size="3.18" font-weight="400" fill="#555" text-anchor="end">Ø104</text>
+<polyline points="42.50,42.08 44.00,42.08 70.38,43.21" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="70.38" cy="43.21" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="19.62" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Вкладыш фанера 1.5</text>
+<text x="138.50" y="23.78" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">мм</text>
+<text x="138.50" y="27.62" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">рабочая дуга R114</text>
+<polyline points="137.50,19.16 136.00,19.16 111.83,22.38" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="111.83" cy="22.38" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="34.19" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">POLLEN Ø71</text>
+<text x="138.50" y="38.36" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(контрольный)</text>
+<text x="138.50" y="42.19" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">сжатие 9 мм</text>
+<polyline points="137.50,33.74 136.00,33.74 101.28,31.08" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="101.28" cy="31.08" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="56.59" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Податчик Gecko</text>
+<polyline points="137.50,56.13 136.00,56.13 126.04,55.39" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="126.04" cy="55.39" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 23 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 5. Шутер на турели и дуговой капюшон</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 21</span><span class="steptitle">Установка каретки шутера на турель</span></div>
+<p class="steptext">Опусти собранную каретку шипами щёк (по <b>2</b> на щёку) в <b>4</b> паза поворотной плиты и закрепи. Проложи кабели моторов и серво через рычаг кабеля и уложи петлёй в кольцевой лоток: при повороте на ±135° кабель не натягивается.</p>
+<svg class="fig" viewBox="0 0 186.00 128.00" width="186.00mm" height="128.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step21.jpg" x="2.00" y="0.00" width="142.22" height="128.00" preserveAspectRatio="none"/>
+<text x="141.50" y="17.18" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Каретка шутера в</text>
+<text x="141.50" y="21.34" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">сборе</text>
+<text x="141.50" y="25.17" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">ШАГИ 17–20</text>
+<text x="141.50" y="29.25" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,16.72 139.00,16.72 91.06,22.01" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="91.06" cy="22.01" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="50.12" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Петля кабеля в лотке</text>
+<text x="141.50" y="53.96" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">±135°</text>
+<polyline points="140.50,49.67 139.00,49.67 93.27,50.80" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="93.27" cy="50.80" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Поверни турель от упора до упора: кабели свободно скользят в лотке, ничего не цепляет боковины и Garden.</div>
+</div>
+<div class="figbox"><div class="figtitle">РИС. 21-A. Турель до упора −135°: моторы и щёки проходят над деталями шасси с зазором ≥ 6 мм</div><svg class="fig" viewBox="0 0 180.00 78.00" width="180.00mm" height="78.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/fig21a.jpg" x="29.16" y="0.00" width="79.69" height="78.00" preserveAspectRatio="none"/>
+<text x="138.50" y="18.63" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Мотор шутера: ≥ 16</text>
+<text x="138.50" y="22.80" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">мм</text>
+<text x="138.50" y="26.63" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">до деталей шасси</text>
+<polyline points="137.50,18.18 136.00,18.18 86.10,21.39" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="86.10" cy="21.39" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="33.21" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Щека: ≥ 6 мм</text>
+<text x="138.50" y="37.04" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">до деталей шасси</text>
+<polyline points="137.50,32.75 136.00,32.75 77.74,31.11" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="77.74" cy="31.11" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="138.50" y="46.03" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Стойка упора Ø14</text>
+<text x="138.50" y="49.86" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">палец касается на</text>
+<text x="138.50" y="53.61" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">−135.6°</text>
+<polyline points="137.50,45.57 136.00,45.57 81.77,48.57" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="81.77" cy="48.57" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 24 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Раздел 5. Шутер на турели и дуговой капюшон</span></div><div class="content"><div class="step"><div class="stephead"><span class="stepno">ШАГ 22</span><span class="steptitle">Камера AprilTag на турели</span></div>
+<p class="steptext">Надень печатный <b>кронштейн камеры</b> на передние торцы щёк, лапками снаружи. Замени <b>два</b> винта передней стойки на <b>M3×12</b>: лапки зажимаются между головкой и щекой. Опусти камеру <b>Logitech C270</b> в карман сверху объективом вперёд, закрой крышкой и притяни <b>четырьмя</b> <b>M3×10</b>. Кабель USB — в порт USB 2.0 Control Hub, петлёй через лоток турели.</p>
+<svg class="fig" viewBox="0 0 186.00 205.00" width="186.00mm" height="205.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/step22.jpg" x="2.00" y="51.12" width="137.00" height="102.75" preserveAspectRatio="none"/>
+<text x="141.50" y="114.25" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Крышка (PETG)</text>
+<text x="141.50" y="118.09" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">4 × M3×10</text>
+<text x="141.50" y="122.16" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,113.79 139.00,113.79 110.31,117.01" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="110.31" cy="117.01" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="128.83" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Веб-камера Logitech</text>
+<text x="141.50" y="132.99" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">C270</text>
+<text x="141.50" y="136.82" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">докупить</text>
+<text x="141.50" y="140.90" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,128.37 139.00,128.37 115.82,126.02" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="115.82" cy="126.02" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/>
+<text x="141.50" y="147.56" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">Кронштейн камеры</text>
+<text x="141.50" y="151.72" font-size="3.53" font-weight="700" fill="#111" text-anchor="start">(PETG)</text>
+<text x="141.50" y="155.56" font-size="3.18" font-weight="400" fill="#555" text-anchor="start">наклон 20°</text>
+<text x="141.50" y="159.63" font-size="3.53" font-weight="800" fill="#111" text-anchor="start">Кол-во: 1 шт.</text>
+<polyline points="140.50,147.10 139.00,147.10 95.06,136.85" fill="none" stroke="#111" stroke-width="0.28"/>
+<circle cx="95.06" cy="136.85" r="0.75" fill="#111" stroke="#fff" stroke-width="0.25"/></svg>
+<div class="check"><span class="ck">✓ Проверка:</span> Камера наклонена вверх на 20° и не шатается; при повороте на ±135° кабель не натягивается.</div>
+</div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 25 из 26</span></div></section>
+<section class="page"><div class="hdr"><span>Pulsar Robot V2.4 · Инструкция по сборке</span><span>Финальная проверка</span></div><div class="content"><div class="final"><div class="fintitle">Поздравляем! Сборка завершена</div><div class="finsub">Pulsar Robot V2.4 — Turret Edition, Team Pulsar #38924</div><svg class="fig" viewBox="0 0 186.00 112.00" width="186.00mm" height="112.00mm" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0021B"/></marker></defs><image href="../img/final.jpg" x="30.20" y="0.00" width="125.61" height="112.00" preserveAspectRatio="none"/></svg><div class="checkhead">Перед первым включением 12V (батарея <u>отключена</u>)</div><ul class="checklist"><li><span class="box"></span>Колёса Mecanum, все 6 роликов интейка, маховик и податчик крутятся от руки плавно, без заеданий и стука.</li><li><span class="box"></span>Турель поворачивается от руки на ±135°: палец мягко встаёт на круглые стойки (±135.6°), петля кабеля в лотке не натягивается.</li><li><span class="box"></span>Серво Garden запрограммировано на 132° (REV SRS): в развёрнутом положении рычаги не касаются швеллеров Strafer.</li><li><span class="box"></span>Капюшон: зазор маховик ↔ вкладыш 62 мм, шарик Ø71 проходит с лёгким сжатием; серво капюшона приоткрывает его на 0–12°.</li><li><span class="box"></span>Полярность XT30 проверена, предохранитель 20 A ATM на месте, батарея → выключатель REV-31-1387 → Control Hub → Expansion Hub.</li><li><span class="box"></span>Выключатель утоплен и подписан MAIN POWER SWITCH; светодиод Control Hub виден сзади (R603, R606).</li><li><span class="box"></span>Стартовый габарит с капюшоном в нуле: 451.8 × 443.6 × 420.5 мм (предел 457.2 мм, R102). Garden сложен.</li><li><span class="box"></span>Обе таблички ROBOT SIGNS 38924 одного цвета альянса, окно 235 × 70, цифры 57 мм (R401–R403).</li><li><span class="box"></span>Все винты затянуты, у гаек nyloc видно 1–2 витка; нет торчащих винтов и острых кромок (R201).</li></ul></div></div><div class="ftr"><span>Team Pulsar #38924 · FTC 2026–2027 BIOBUZZ™</span><span>Стр. 26 из 26</span></div></section></body></html>

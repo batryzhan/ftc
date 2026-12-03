@@ -1,0 +1,75 @@
+PULSAR V2.6 — СПИСОК STL ДЛЯ ПЕЧАТИ (папка «3D печать FTC»)
+Суффикс _xN в имени файла — напечатать N штук.
+
+=== PETG ===
+PETG/G01_gecko_cores_plate_of_28_x1.stl
+PETG/K01_bend_wall_formed_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/K02_inner_guide_formed_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/K03_ramp_skin_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/M01_garden_servo_bracket_x1.stl
+PETG/M02_garden_scoop_wedge_x2.stl
+PETG/M03_garden_bar_corner_x2.stl
+PETG/M04_tie_spacer_60mm_x6.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/M04_tie_spacer_67mm_x6.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/M05_switch_pocket_x1.stl
+PETG/M06_hub_clip_1_x1.stl
+PETG/M06_hub_clip_2_x1.stl
+PETG/M06_hub_clip_3_x1.stl
+PETG/M06_hub_clip_4_x1.stl
+PETG/M06_hub_clip_5_x1.stl
+PETG/M06_hub_clip_6_x1.stl
+PETG/M06_hub_clip_7_x1.stl
+PETG/M06_hub_clip_8_x1.stl
+PETG/M07_garden_pivot_bracket_R_x1.stl
+PETG/M08_sprocket_10T_x4.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T01A_ring_stator_lower_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T01B_ring_stator_upper_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T03_ring_rotor_gear_z112_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T04_pinion_z30_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T06_stop_post_x2.stl
+PETG/T07_dog_cable_arm_x1.stl
+PETG/T08_gearbox_bracket_L_x1.stl
+PETG/T08_gearbox_bracket_R_x1.stl
+PETG/T09_gearbox_spacer_column_x4.stl
+PETG/T10_hood_x1.stl
+PETG/T11_hood_servo_bracket_x1.stl
+PETG/T12_back_wall_x1.stl
+PETG/T13_front_guide_x1.stl
+PETG/T14_corehex_face_spacer_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PETG/T15_gate_servo_bracket_x1.stl
+PETG/T16_gate_blade_x1.stl
+PETG/S01_standoff_40mm_x4.stl  [ЗАПАС]
+PETG/S02_hex_spacer_1p5mm_x8.stl  [ЗАПАС]
+PETG/S03_hex_spacer_3mm_x4.stl  [ЗАПАС]
+PETG/S04_hex_spacer_15mm_x2.stl  [ЗАПАС]
+
+=== PLA ===
+PLA/G11_mould_Base_plate_x1.stl
+PLA/G12_mould_Ring_half_A_x1.stl
+PLA/G13_mould_Ring_half_B_x1.stl
+PLA/G14_mould_Spoke_insert_x9.stl
+PLA/G15_mould_Cap_x1.stl
+PLA/P01_cable_tray_1_of_3_x1.stl
+PLA/P01_cable_tray_2_of_3_x1.stl
+PLA/P01_cable_tray_3_of_3_x1.stl
+PLA/P02_cable_raceway_L_x1.stl
+PLA/P02_cable_raceway_R_x1.stl
+PLA/P03_sign_holder_back_A_x2.stl
+PLA/P03_sign_holder_back_B_x2.stl
+PLA/P03_sign_holder_lip_A_x2.stl
+PLA/P03_sign_holder_lip_B_x2.stl
+PLA/P03_sign_holder_spacer_A_x2.stl
+PLA/P03_sign_holder_spacer_B_x2.stl
+PLA/P04_robot_sign_flip_body_x2.stl
+PLA/P05_robot_sign_flip_digits_white_x4.stl
+PLA/P06_main_power_label_x1.stl
+PLA/P07_battery_cradle_1_x1.stl
+PLA/P07_battery_cradle_2_x1.stl
+PLA/P07_battery_cradle_3_x1.stl
+PLA/P07_battery_cradle_4_x1.stl
+PLA/P07_battery_cradle_5_x1.stl
+PLA/P08_funnel_wall_L_x1.stl
+PLA/P08_funnel_wall_R_x1.stl
+PLA/P09_throat_sleeve_x1.stl
+PLA/P10_camera_cradle_x1.stl  [НОВОЕ/ПЕРЕПЕЧАТАТЬ]
+PLA/P11_camera_lid_x1.stl

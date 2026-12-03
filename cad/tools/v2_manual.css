@@ -1,0 +1,66 @@
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Segoe UI", Arial, "Helvetica Neue", sans-serif; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 12mm 12mm 10mm 12mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.hdr { position: absolute; top: 5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555;
+       border-bottom: 0.25mm solid #bbb; padding-bottom: 1mm; }
+.ftr { position: absolute; bottom: 5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #555;
+       border-top: 0.25mm solid #bbb; padding-top: 1mm; }
+.content { position: absolute; top: 12mm; left: 12mm; right: 12mm; bottom: 12mm; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+/* cover */
+.cover { height: 100%; display: flex; flex-direction: column; }
+.covtop { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 0.6mm solid #111; padding-bottom: 2mm; }
+.team { font-size: 16pt; letter-spacing: 0.2mm; }
+.season { font-size: 11pt; color: #444; }
+.covtitle { font-size: 30pt; font-weight: 800; margin-top: 7mm; line-height: 1.05; }
+.covsub { font-size: 17pt; font-weight: 600; color: #6A34D6; margin-top: 1.5mm; }
+.covimg { margin-top: 3mm; }
+.tools { margin-top: 2mm; border: 0.3mm solid #111; padding: 2.5mm 4mm 2mm 4mm; }
+.toolshead { font-weight: 800; font-size: 11pt; margin-bottom: 1mm; }
+.tools ul { margin: 0; padding-left: 5mm; columns: 2; column-gap: 8mm; font-size: 9.5pt; line-height: 1.35; }
+.covnote { font-size: 8.5pt; color: #555; margin-top: 2mm; }
+
+/* kit */
+.kitpage { position: relative; height: 100%; }
+.kitframe { position: absolute; top: 0; left: 0; }
+.kgrid { position: absolute; top: 15mm; left: 5mm; right: 5mm; display: grid; column-gap: 3mm; row-gap: 2.5mm; }
+.kcell { display: flex; flex-direction: column; align-items: center; }
+.kimg { width: 100%; display: flex; align-items: center; justify-content: center; }
+.kimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.klead { width: 0.25mm; height: 2.4mm; background: #111; position: relative; }
+.klead::after { content: ""; position: absolute; top: -0.9mm; left: -0.75mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #111; }
+.ktxt { text-align: center; line-height: 1.2; margin-top: 0.6mm; }
+.kname { font-size: 9.5pt; font-weight: 700; }
+.ksku { font-size: 8.5pt; color: #555; }
+.kqty { font-size: 10pt; font-weight: 800; }
+.note { position: absolute; bottom: 4mm; left: 6mm; right: 6mm; font-size: 9pt; color: #333; border-top: 0.25mm solid #bbb; padding-top: 1.5mm; }
+.hwblock { position: absolute; bottom: 4mm; left: 6mm; right: 6mm; }
+.hwhead { font-weight: 800; font-size: 10pt; margin-bottom: 1mm; }
+table.hw { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.hw th { text-align: left; border-bottom: 0.4mm solid #111; padding: 0.6mm 1.5mm; }
+table.hw td { border-bottom: 0.2mm solid #ccc; padding: 0.55mm 1.5mm; }
+
+/* steps */
+.step { margin-bottom: 1mm; }
+.stephead { display: flex; align-items: baseline; gap: 4mm; border-bottom: 0.5mm solid #111; padding-bottom: 1mm; }
+.stepno { font-size: 20pt; font-weight: 800; letter-spacing: 0.3mm; }
+.steptitle { font-size: 13pt; font-weight: 700; }
+.steptext { font-size: 10.5pt; line-height: 1.38; margin: 2mm 0 1mm 0; }
+.check { font-size: 10pt; line-height: 1.3; border-left: 1.2mm solid #6A34D6; background: #f4f1fb; padding: 1.4mm 3mm; margin-top: 1mm; }
+.check .ck { font-weight: 800; color: #6A34D6; }
+.divider { display: block; margin: 1.5mm 0 1.5mm 0; }
+.figbox { border: 0.35mm solid #111; padding: 2mm 3mm 2mm 3mm; margin-top: 2.5mm; position: relative; }
+.figtitle { font-size: 10.5pt; font-weight: 800; margin-bottom: 1mm; }
+svg.fig { display: block; }
+
+/* final */
+.fintitle { font-size: 24pt; font-weight: 800; }
+.finsub { font-size: 12pt; color: #6A34D6; font-weight: 600; margin: 1mm 0 2mm 0; }
+.checkhead { font-size: 13pt; font-weight: 800; margin-top: 2mm; border-bottom: 0.5mm solid #111; padding-bottom: 1mm; }
+ul.checklist { list-style: none; padding: 0; margin: 2mm 0 0 0; font-size: 10pt; line-height: 1.32; }
+ul.checklist li { display: flex; gap: 3mm; margin-bottom: 1.6mm; }
+ul.checklist .box { flex: 0 0 4mm; height: 4mm; border: 0.35mm solid #111; margin-top: 0.4mm; }

@@ -1,0 +1,1153 @@
+{
+"steps": [
+{
+"n": 1,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"new": [
+"^Strafer$"
+],
+"page": "own",
+"fig": "fig1a",
+"title": "Подготовь шасси goBILDA Strafer",
+"text": "Собери шасси <b>goBILDA Strafer V5</b> (3209-0001-0007) строго по инструкции goBILDA: <b>4</b> мотора Yellow Jacket 19.2:1 и <b>4</b> колеса Mecanum 104 мм. Затяни все винты M4 рамы. Поставь шасси на стол колёсами вниз, передняя сторона (интейк) — слева внизу на рисунке.",
+"check": "Поверни каждое колесо рукой: оно крутится плавно и без заеданий, ролики не болтаются.",
+"labels": [
+{
+"dn": "^Strafer$",
+"t": "Шасси goBILDA Strafer V5",
+"s": "3209-0001-0007",
+"q": "×1"
+}
+],
+"new_dns": [
+"Strafer"
+]
+},
+{
+"n": 2,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"new": [
+"Battery shelf",
+"Battery cradle",
+"Battery REV-31-1302"
+],
+"title": "Полка и люлька батареи",
+"text": "Прикрути фанерную <b>полку батареи</b> к поперечинам Strafer <b>восемью</b> винтами <b>M4×10</b> с гайками M4 nyloc. Приклей <b>5</b> печатных сегментов люльки по контуру батареи. Уложи батарею <b>REV-31-1302</b> и стяни её <b>двумя</b> ремнями Velcro 20 мм через окна полки.",
+"check": "Подёргай батарею: она не сдвигается. Предохранитель 20 A и провод смотрят назад.",
+"labels": [
+{
+"dn": "Battery shelf",
+"t": "Полка батареи, фанера 4 мм",
+"s": "Battery_shelf_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Battery cradle",
+"t": "Сегменты люльки (PETG)",
+"s": "класс B",
+"q": "×5"
+},
+{
+"dn": "Battery REV-31-1302",
+"t": "Аккумулятор 12V Slim",
+"s": "REV-31-1302",
+"q": "×1"
+}
+],
+"new_dns": [
+"Battery cradle segment (PETG)",
+"Battery shelf (4 mm plywood)",
+"REV 12V Slim Battery REV-31-1302"
+]
+},
+{
+"n": 3,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"new": [
+"Inner plate",
+"Ramp plate",
+"Ramp skin",
+"Funnel wall",
+"Corridor wall",
+"Bend wall",
+"Inner guide",
+"Tie spacer"
+],
+"title": "Внутренние пластины, рампа и коридор",
+"text": "Вставь шипы <b>рампы</b> (фанера 4 мм) в пазы <b>левой и правой внутренних пластин</b>, сверху наклей накладку из <b>фанеры 1.5 мм</b>. Между пластинами поставь <b>две</b> стенки коридора и стенку изгиба (фанера 1.5 мм, согни по радиусу R90 и приклей). Стяни стенки коридора с внутренними пластинами через <b>6</b> коротких распорок 60 мм (по <b>3</b> на сторону) винтами <b>M3×75</b> с гайками nyloc. Воронки приклей к рампе. Длинные наружные распорки на рисунке ставятся в ШАГЕ 6.",
+"check": "Прокати шарик Ø71 по рампе рукой: он проходит по коридору, ничего не цепляет.",
+"labels": [
+{
+"dn": "Inner plate L",
+"t": "Внутренняя пластина L",
+"s": "Inner_plate_L_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Inner plate R",
+"t": "Внутренняя пластина R",
+"s": "Inner_plate_R_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Ramp skin",
+"t": "Рампа 4 мм + накладка 1.5 мм",
+"s": "Ramp_plate / Ramp_skin .dxf",
+"q": "×1+1"
+},
+{
+"dn": "Corridor wall R",
+"t": "Стенки коридора, фанера 4 мм",
+"s": "Corridor_wall_L / R .dxf",
+"q": "×2"
+},
+{
+"dn": "Funnel wall R",
+"t": "Стенки воронки (PETG)",
+"s": "класс C",
+"q": "×2"
+}
+],
+"new_dns": [
+"Bend wall (1.5 mm plywood)",
+"Corridor wall L (4 mm plywood)",
+"Corridor wall R (4 mm plywood)",
+"Funnel wall L (PETG)",
+"Funnel wall R (PETG)",
+"Inner guide (1.5 mm plywood)",
+"Inner plate L (4 mm plywood)",
+"Inner plate R (4 mm plywood)",
+"Ramp plate (4 mm plywood)",
+"Ramp skin (1.5 mm plywood)",
+"Tie spacer (PETG, M3 through)"
+]
+},
+{
+"n": 4,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig4a",
+"new": [
+"^Hex shaft T\\d",
+"Hex shaft idler",
+"^Gecko T",
+"^Bearing T\\d [LR]$",
+"Bearing idler inner",
+"Sprocket 10T T",
+"Sprocket 10T idler",
+"Gear 60T T5",
+"Gear 60T idler$"
+],
+"title": "Валы роликов интейка T1–T6",
+"text": "Вдави <b>12</b> подшипников <b>REV-41-1326</b> во внутренние пластины, ещё <b>1</b> — под паразитный вал. Надень колёса Gecko на валы 5mm Hex: T1 — <b>7</b>, T2 — <b>6</b>, T3–T5 — по <b>3</b>, T6 — <b>2</b>. Вставь валы, справа надень звёздочки 10T и шестерни 60T (T5 и паразитная).",
+"check": "Каждый вал крутится пальцем свободно. Колёса Gecko не трутся о стенки коридора.",
+"labels": [
+{
+"dn": "^Gecko T1",
+"t": "Колёса Gecko Ø48 × 22 (30A)",
+"s": "на валах T1–T6",
+"q": "×26"
+},
+{
+"dn": "^Hex shaft T3",
+"t": "Валы 5mm Hex",
+"s": "REV-41-1362, нарезать",
+"q": "×7"
+},
+{
+"dn": "^Bearing T2 R$",
+"t": "Подшипник Through Bore",
+"s": "REV-41-1326",
+"q": "×13"
+},
+{
+"dn": "Sprocket 10T T2",
+"t": "Звёздочки #25 10T",
+"s": "REV-41-1338",
+"q": "×11"
+},
+{
+"dn": "Gear 60T T5",
+"t": "Шестерни 60T",
+"s": "REV-41-1335",
+"q": "×2"
+}
+],
+"new_dns": [
+"Bearing T1 L",
+"Bearing T1 R",
+"Bearing T2 L",
+"Bearing T2 R",
+"Bearing T3 L",
+"Bearing T3 R",
+"Bearing T4 L",
+"Bearing T4 R",
+"Bearing T5 L",
+"Bearing T5 R",
+"Bearing T6 L",
+"Bearing T6 R",
+"Bearing idler inner",
+"Gear 60T T5",
+"Gear 60T idler",
+"Gecko T1-1",
+"Gecko T1-2",
+"Gecko T1-3",
+"Gecko T1-4",
+"Gecko T1-5",
+"Gecko T1-6",
+"Gecko T1-7",
+"Gecko T2-1",
+"Gecko T2-2",
+"Gecko T2-3",
+"Gecko T2-4",
+"Gecko T2-5",
+"Gecko T2-6",
+"Gecko T3-1",
+"Gecko T3-2",
+"Gecko T3-3",
+"Gecko T4-1",
+"Gecko T4-2",
+"Gecko T4-3",
+"Gecko T5-1",
+"Gecko T5-2",
+"Gecko T5-3",
+"Gecko T6-1",
+"Gecko T6-2",
+"Hex shaft T1 (5 mm)",
+"Hex shaft T2 (5 mm)",
+"Hex shaft T3 (5 mm)",
+"Hex shaft T4 (5 mm)",
+"Hex shaft T5 (5 mm)",
+"Hex shaft T6 (5 mm)",
+"Hex shaft idler (5 mm)",
+"Sprocket 10T T1-A",
+"Sprocket 10T T2-A",
+"Sprocket 10T T2-B",
+"Sprocket 10T T3-A",
+"Sprocket 10T T3-B",
+"Sprocket 10T T4-A",
+"Sprocket 10T T4-B",
+"Sprocket 10T T5-A",
+"Sprocket 10T T5-C",
+"Sprocket 10T T6-C",
+"Sprocket 10T idler"
+]
+},
+{
+"n": 5,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig5a",
+"new": [
+"HD Hex 20:1",
+"1621 bracket \\(intake\\)",
+"Hex shaft intake motor",
+"Sprocket 10T intake motor",
+"^#25 chain"
+],
+"title": "Привод интейка и цепи #25",
+"text": "До установки наружных боковин закрепи мотор <b>REV-41-1600 (20:1)</b> в кронштейне <b>REV-41-1621</b> и прикрути кронштейн к правой внутренней пластине <b>шестью</b> винтами <b>M3×12</b>. Надень <b>6</b> цепей #25 по схеме РИС. 5-A. Натяжители не нужны: все межосевые кратны шагу 6.35 мм.",
+"check": "Проверни вал мотора рукой: все 6 роликов крутятся вместе, цепи не соскакивают.",
+"labels": [
+{
+"dn": "HD Hex 20:1",
+"t": "Мотор HD Hex + UltraPlanetary 20:1",
+"s": "REV-41-1600",
+"q": "×1"
+},
+{
+"dn": "1621 bracket \\(intake\\)",
+"t": "Кронштейн UltraPlanetary",
+"s": "REV-41-1621",
+"q": "×1"
+},
+{
+"dn": "#25 chain T5-T6",
+"t": "Цепи #25 (186 звеньев)",
+"s": "REV-41-1365",
+"q": "×6"
+}
+],
+"new_dns": [
+"#25 chain T1-T2 (30 links)",
+"#25 chain T2-T3 (30 links)",
+"#25 chain T3-T4 (30 links)",
+"#25 chain T5-T6 (34 links)",
+"#25 chain idler-T4 (32 links)",
+"#25 chain motor-T5 (30 links)",
+"Hex shaft intake motor (5 mm)",
+"REV-41-1600 HD Hex 20:1 (intake)",
+"REV-41-1621 bracket (intake)",
+"Sprocket 10T intake motor"
+]
+},
+{
+"n": 6,
+"sec": "Раздел 1. База и силовой корпус",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig6a",
+"new": [
+"Outer side plate",
+"Bearing T5 outer",
+"Bearing T6 outer",
+"Bearing idler outer"
+],
+"title": "Наружные ферменные боковины",
+"text": "Прикрути <b>левую и правую</b> наружные боковины к швеллерам Strafer: по <b>8</b> винтов <b>M4×12</b> с гайками nyloc на сторону. Протяни винты <b>M3×80</b> через <b>6</b> длинных распорок 67 мм между внутренними и наружными пластинами. В правую боковину вдави <b>3</b> подшипника REV-41-1326.",
+"check": "Боковины прилегают к швеллерам без зазора. Валы T5, T6 и паразитный по-прежнему крутятся свободно.",
+"labels": [
+{
+"dn": "Outer side plate R",
+"t": "Наружная боковина R",
+"s": "Outer_side_plate_R_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Outer side plate L",
+"t": "Наружная боковина L",
+"s": "Outer_side_plate_L_4_mm_plywood.dxf",
+"q": "×1",
+"side": "L"
+},
+{
+"dn": "Bearing T5 outer",
+"t": "Подшипники REV-41-1326",
+"s": "в правой боковине",
+"q": "×3"
+}
+],
+"new_dns": [
+"Bearing T5 outer",
+"Bearing T6 outer",
+"Bearing idler outer",
+"Outer side plate L (4 mm plywood)",
+"Outer side plate R (4 mm plywood)"
+]
+},
+{
+"n": 7,
+"sec": "Раздел 2. Передний механизм Garden",
+"view": "iso_fl",
+"page": "own",
+"fig": "fig7a",
+"isolated": [
+"Garden servo bracket",
+"REV-41-3334 servo \\(Garden\\)",
+"Servo horn \\(Garden\\)",
+"Garden arm L"
+],
+"moves": [
+[
+[
+"Garden arm L"
+],
+"move",
+[
+-60.0,
+0.0,
+0.0
+]
+],
+[
+[
+"Servo horn \\(Garden\\)"
+],
+"move",
+[
+-28.0,
+0.0,
+0.0
+]
+]
+],
+"new": [
+"Garden servo bracket",
+"REV-41-3334 servo \\(Garden\\)",
+"Servo horn \\(Garden\\)",
+"Garden arm L"
+],
+"title": "Серво Garden и левый рычаг",
+"text": "<b>Сначала</b> задай серво предел хода <b>132°</b> программатором REV SRS (РИС. 7-A). <b>На столе:</b> прикрути серво к плите кронштейна <b>четырьмя</b> <b>M3×10</b>, надень качалку REV-41-1828 на шлиц, прикрути к ней <b>левый фанерный рычаг</b> <b>четырьмя</b> <b>M3×8</b> (потом к ним не подобраться). Насверли в торце ножки <b>2</b> отверстия Ø2.6 × 12 и прикрути узел к левой боковине снаружи <b>двумя</b> <b>M3×16</b>.",
+"check": "Включи серво программатором в оба крайних положения: рычаг ходит ровно на 132° и не упирается в боковину.",
+"labels": [
+{
+"dn": "REV-41-3334 servo \\(Garden\\)",
+"t": "Smart Robot Servo V2",
+"s": "REV-41-3334",
+"q": "×1"
+},
+{
+"dn": "Garden servo bracket plate",
+"t": "Г-образный кронштейн (PETG)",
+"s": "плита + ножка, класс B",
+"q": "×2"
+},
+{
+"dn": "Servo horn \\(Garden\\)",
+"t": "Качалка серво алюминиевая",
+"s": "REV-41-1828",
+"q": "×1"
+},
+{
+"dn": "Garden arm L",
+"t": "Левый рычаг, фанера 4 мм",
+"s": "Garden_arm_L .dxf, 4 × M3×8",
+"q": "×1"
+}
+],
+"new_dns": [
+"Garden arm L (4 mm plywood)",
+"Garden servo bracket leg (PETG)",
+"Garden servo bracket plate (PETG)",
+"REV-41-3334 servo (Garden)",
+"Servo horn (Garden)"
+]
+},
+{
+"n": 8,
+"sec": "Раздел 2. Передний механизм Garden",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig8a",
+"new": [
+"Garden arm",
+"Garden sweeper bar",
+"Garden scoop lip",
+"Garden bar corner bracket",
+"Garden pivot"
+],
+"title": "Правый рычаг, перекладина и совок Garden",
+"text": "Приставь печатный <b>кронштейн оси</b> к правой боковине изнутри и притяни его <b>двумя</b> <b>M3×10</b> снаружи. Пропусти болт <b>M5×25</b> через <b>правый</b> рычаг, кронштейн и боковину, снаружи наверни гайку nyloc (не перетягивай). Соедини рычаги перекладиной и <b>двумя</b> угловыми кронштейнами (M3×16), снизу приклей печатную кромку совка. Сложенный Garden стоит вертикально.",
+"check": "Подними и опусти Garden рукой (серво без питания): оба рычага ходят свободно, правый вращается на болте без заеданий.",
+"labels": [
+{
+"dn": "Garden arm R",
+"t": "Рычаги Garden L / R, фанера 4 мм",
+"s": "Garden_arm_L / R .dxf",
+"q": "×2"
+},
+{
+"dn": "Garden sweeper bar",
+"t": "Перекладина, фанера 4 мм",
+"s": "Garden_sweeper_bar.dxf",
+"q": "×1"
+},
+{
+"dn": "Garden pivot bracket R",
+"t": "Кронштейн оси (PETG) + болт M5×25",
+"s": "правая сторона",
+"q": "×1"
+}
+],
+"new_dns": [
+"Garden arm R (4 mm plywood)",
+"Garden bar corner bracket (PETG)",
+"Garden pivot bracket R (PETG)",
+"Garden pivot pin R (M5x25 bolt)",
+"Garden scoop lip (PETG)",
+"Garden sweeper bar (4 mm plywood)",
+"Garden arm L (4 mm plywood)",
+"Garden servo bracket leg (PETG)",
+"Garden servo bracket plate (PETG)",
+"REV-41-3334 servo (Garden)",
+"Servo horn (Garden)"
+]
+},
+{
+"n": 9,
+"sec": "Раздел 3. Электроника и инспекция FTC",
+"view": "iso_rr",
+"new": [
+"Rear electronics panel",
+"Hub corner clip"
+],
+"page": "own",
+"fig": "fig9a",
+"title": "Задняя панель-рама и клипсы хабов",
+"text": "Вставь шипы <b>задней панели</b> (рама с окном <b>340 × 92.5 мм</b>) в пазы боковин. Прикрути <b>8</b> угловых клипс к верхней и нижней планкам панели винтами <b>M3×16</b> <b>снаружи сзади</b> через панель в отверстия клипс: по <b>4</b> клипсы на каждый хаб, губкой внутрь робота.",
+"check": "Клипсы стоят по углам прямоугольника 143 × 103 мм, губки смотрят вперёд (к деке).",
+"labels": [
+{
+"dn": "Rear electronics panel",
+"t": "Задняя панель-рама, фанера 4 мм",
+"s": "Rear_electronics_panel.dxf",
+"q": "×1"
+},
+{
+"dn": "Hub corner clip",
+"t": "Угловые клипсы хабов (PETG)",
+"s": "класс B",
+"q": "×8"
+}
+],
+"new_dns": [
+"Hub corner clip (PETG)",
+"Rear electronics panel (4 mm plywood)"
+]
+},
+{
+"n": 10,
+"sec": "Раздел 3. Электроника и инспекция FTC",
+"view": "iso_rr",
+"new": [
+"Control Hub",
+"Expansion Hub"
+],
+"page": "own",
+"fig": "fig10a",
+"title": "Control Hub и Expansion Hub",
+"text": "Вставь <b>Control Hub</b> (справа при виде сзади) и <b>Expansion Hub</b> (слева) в клипсы логотипами назад: сначала нижние углы, потом прижми верх. Подключи кабели по РИС. 10-A: XT30 питания и перемычку XT30, кабель RS485, моторы, серво и датчики.",
+"check": "Лицевая сторона и индикатор Control Hub видны сзади через окно, разъёмы на кромках доступны пальцами, верхняя кромка — сверху (R606).",
+"labels": [
+{
+"dn": "Control Hub",
+"t": "REV Control Hub",
+"s": "REV-31-1595",
+"q": "×1"
+},
+{
+"dn": "Expansion Hub",
+"t": "REV Expansion Hub",
+"s": "REV-31-1153",
+"q": "×1"
+}
+],
+"new_dns": [
+"REV Control Hub REV-31-1595",
+"REV Expansion Hub REV-31-1153"
+]
+},
+{
+"n": 11,
+"sec": "Раздел 3. Электроника и инспекция FTC",
+"view": "iso_rr",
+"new": [
+"Switch pocket",
+"REV-31-1387",
+"MAIN POWER SWITCH",
+"Cable raceway"
+],
+"page": "own",
+"fig": "fig11a",
+"title": "Главный выключатель в утопленном кармане",
+"text": "В правую боковину вставь печатный <b>карман</b> (дно + стенка) и прикрути его <b>четырьмя</b> винтами <b>M3×16</b>. Защёлкни выключатель <b>REV-31-1387</b> в вырез 27.5 × 10.6 мм: тумблер утоплен на 6 мм. Рядом наклей табличку <b>MAIN POWER SWITCH</b>. Прикрути <b>два</b> кабель-канала дном к боковинам: <b>5</b> винтов <b>M3×12</b> с гайками nyloc внутри канала (3 слева, 2 справа).",
+"check": "Выключатель стоит между батареей и Control Hub (R603). Тумблер нельзя задеть снаружи, но судья достаёт его пальцем.",
+"labels": [
+{
+"dn": "REV-31-1387",
+"t": "Выключатель с кабелем",
+"s": "REV-31-1387",
+"q": "×1"
+},
+{
+"dn": "Switch pocket wall",
+"t": "Карман выключателя (PETG)",
+"s": "дно + стенка",
+"q": "×2"
+},
+{
+"dn": "MAIN POWER SWITCH",
+"t": "Табличка MAIN POWER SWITCH",
+"s": "R603",
+"q": "×1"
+},
+{
+"dn": "Cable raceway R",
+"t": "Кабель-каналы (PETG)",
+"s": "класс C",
+"q": "×2"
+}
+],
+"new_dns": [
+"Cable raceway L (PETG)",
+"Cable raceway R (PETG)",
+"MAIN POWER SWITCH label plate (PETG)",
+"REV-31-1387 switch",
+"Switch pocket floor (PETG)",
+"Switch pocket wall (PETG)"
+]
+},
+{
+"n": 12,
+"sec": "Раздел 3. Электроника и инспекция FTC",
+"view": "iso_fr",
+"new": [
+"ROBOT SIGN"
+],
+"page": "own",
+"fig": "fig12a",
+"title": "Рамки ROBOT SIGNS (38924)",
+"text": "Собери держатель таблички: задняя пластина, U-распорка, рамка. Прикрути его к боковине <b>четырьмя</b> винтами <b>M3×16</b>: все 4 винта стоят в боковых полосах, вне таблички. Вставь табличку <b>245 × 80 мм</b> сверху. <b>Повтори</b> для левой боковины.",
+"check": "В окне 235 × 70 мм виден только красный или синий фон и белые цифры 38924; поле вокруг цифр не меньше 6 мм (R401–R403).",
+"labels": [
+{
+"dn": "ROBOT SIGN holder lip R",
+"t": "Держатель таблички 271 × 90 (PETG)",
+"s": "3 слоя, L и R",
+"q": "×2 компл."
+},
+{
+"dn": "ROBOT SIGN R \\(red",
+"t": "Табличка 245 × 80, PLA 2 мм",
+"s": "красная + синяя",
+"q": "×2+2"
+}
+],
+"new_dns": [
+"ROBOT SIGN L (red, 2 mm PLA)",
+"ROBOT SIGN L digits 38924 (white PLA)",
+"ROBOT SIGN R (red, 2 mm PLA)",
+"ROBOT SIGN R digits 38924 (white PLA)",
+"ROBOT SIGN holder back L (PETG)",
+"ROBOT SIGN holder back R (PETG)",
+"ROBOT SIGN holder lip L (PETG)",
+"ROBOT SIGN holder lip R (PETG)",
+"ROBOT SIGN holder spacer L (PETG)",
+"ROBOT SIGN holder spacer R (PETG)"
+]
+},
+{
+"n": 13,
+"sec": "Раздел 4. Дека и поворотная турель",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig13a",
+"new": [
+"Turret deck",
+"Throat sleeve",
+"Turret stop post",
+"Cable tray",
+"Gate"
+],
+"title": "Дека турели, затвор, упоры и лоток кабеля",
+"text": "Вставь шипы <b>деки</b> в пазы всех четырёх пластин. Прикрути серво затвора <b>REV-41-3334</b> к печатному кронштейну <b>четырьмя</b> <b>M3×10</b>, надень качалку <b>REV-41-1828</b> на шлиц (затяни центральный винт) и прикрути к ней лопатку <b>двумя</b> <b>M3×6</b>. Узел встаёт под деку и зажимается болтами кольца в ШАГЕ 15. Сверху поставь <b>втулку шахты</b>, <b>2</b> круглые упорные стойки Ø14 (M3×25) и лоток кабеля (<b>9</b> винтов M3×12).",
+"check": "Программатором: закрыто — лопатка поперёк шахты, открыто (90°) — повёрнута вперёд и полностью вышла из шахты.",
+"labels": [
+{
+"dn": "Turret deck",
+"t": "Дека турели, фанера 4 мм",
+"s": "Turret_deck_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Turret stop post",
+"t": "Упорные стойки Ø14 (PETG)",
+"s": "класс A",
+"q": "×2"
+},
+{
+"dn": "Cable tray floor",
+"t": "Лоток кабеля: пол + 2 борта",
+"s": "класс C",
+"q": "×3"
+},
+{
+"dn": "Throat sleeve",
+"t": "Втулка шахты (PETG)",
+"s": "класс C",
+"q": "×1"
+}
+],
+"new_dns": [
+"Cable tray floor (PETG)",
+"Cable tray wall (PETG)",
+"Gate blade (PETG)",
+"Gate servo bracket (PETG)",
+"REV-41-3334 servo (Kicker/Gate)",
+"Servo horn (Gate)",
+"Throat sleeve (PETG)",
+"Turret deck (4 mm plywood)",
+"Turret stop post (PETG)"
+]
+},
+{
+"n": 14,
+"sec": "Раздел 4. Дека и поворотная турель",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig14a",
+"new": [
+"Core Hex",
+"pinion",
+"Pinion thrust washer",
+"M3 washer \\(pinion",
+"M3x8 button head"
+],
+"title": "Core Hex и шестерня привода турели",
+"text": "Зенкуй сверху <b>6</b> отверстий деки вокруг подшипника. Приложи <b>REV-41-1300 Core Hex</b> под деку выходом вверх через проставку <b>1.1 мм</b> и притяни <b>шестью</b> <b>M3×10</b> с потайной головкой. Вдави подшипник REV-41-1326 в деку. Собери вал по порядку РИС. 14-A: винт и шайба снизу, вал, подшипник, упорная шайба Ø12 × 1.5, шестерня m2 z30, шайба и винт <b>M3×8</b> сверху.",
+"check": "Шестерня не качается и не двигается вверх-вниз по валу. Вал крутится вместе с выходом Core Hex.",
+"labels": [
+{
+"dn": "REV-41-1300",
+"t": "Core Hex Motor",
+"s": "REV-41-1300",
+"q": "×1"
+},
+{
+"dn": "Turret pinion m2",
+"t": "Шестерня m2 z30 (PETG)",
+"s": "класс A, 100 %",
+"q": "×1"
+},
+{
+"dn": "Core Hex face spacer",
+"t": "Проставка Core Hex 1.1 мм (PETG)",
+"s": "6 × M3×10 потай",
+"q": "×1"
+}
+],
+"new_dns": [
+"Bearing turret pinion (deck)",
+"Core Hex face spacer (PETG)",
+"Hex shaft turret pinion (5 mm)",
+"M3 washer (pinion shaft bottom)",
+"M3 washer (pinion shaft top)",
+"M3x8 button head screw (pinion shaft bottom)",
+"M3x8 button head screw (pinion shaft top)",
+"Pinion thrust washer (PETG)",
+"REV-41-1300 Core Hex (turret yaw)",
+"Turret pinion m2 z30 (PETG)"
+]
+},
+{
+"n": 15,
+"sec": "Раздел 4. Дека и поворотная турель",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig15a",
+"new": [
+"Turret ring stator",
+"Steel ball",
+"Turret ring rotor"
+],
+"title": "Опорно-поворотное кольцо турели",
+"text": "Прикрути <b>обойму</b> к деке <b>восемью</b> <b>M4×25</b> с полукруглой головкой и гайками nyloc; два правых болта проходят и через фланец кронштейна затвора. Надень <b>ротор</b> (зубья в зацепление с шестернёй), приподними на 2 мм, смажь дорожку и вставь <b>90</b> шариков через окно изнутри обоймы. Закрой окно пробкой.",
+"check": "Ротор вращается рукой плавно, без рывков; зубья венца и шестерни совпадают по высоте (РИС. 15-A).",
+"labels": [
+{
+"dn": "Turret ring stator",
+"t": "Неподвижная обойма (PETG)",
+"s": "класс A",
+"q": "×1",
+"side": "L"
+},
+{
+"dn": "Turret ring rotor",
+"t": "Ротор с венцом m2 z112 (PETG)",
+"s": "класс A, 100 %",
+"q": "×1"
+},
+{
+"dn": "Steel ball",
+"t": "Шарики стальные Ø6 мм",
+"s": "в дорожке R97",
+"q": "×90"
+}
+],
+"new_dns": [
+"Steel ball 6 mm",
+"Turret ring rotor + gear m2 z112 (PETG)",
+"Turret ring stator (PETG)"
+]
+},
+{
+"n": 16,
+"sec": "Раздел 4. Дека и поворотная турель",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig16a",
+"new": [
+"Turret plate",
+"Turret dog"
+],
+"title": "Поворотная плита R108 и палец упора",
+"text": "Положи <b>поворотную плиту</b> на ротор и прикрути её <b>восемью</b> винтами <b>M3×16</b> (отверстия на R103.5). Прикрути печатный <b>палец упора с рычагом кабеля</b> <b>двумя</b> винтами M3×12 через боковые лапки.",
+"check": "Поверни турель до упора в обе стороны: палец мягко встаёт на круглую стойку на ±135.6° (РИС. 16-A).",
+"labels": [
+{
+"dn": "Turret plate",
+"t": "Поворотная плита R108, фанера 4 мм",
+"s": "Turret_plate_4_mm_plywood.dxf",
+"q": "×1"
+},
+{
+"dn": "Turret dog \\+",
+"t": "Палец упора и рычаг кабеля (PETG)",
+"s": "класс A",
+"q": "×2"
+}
+],
+"new_dns": [
+"Turret dog + cable arm (PETG)",
+"Turret dog finger (PETG)",
+"Turret plate (4 mm plywood)"
+]
+},
+{
+"n": 17,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig17a",
+"isolated": [
+"Gearbox bracket R",
+"HD Hex 3:1 shooter R",
+"Gear 90T motor R",
+"Hex shaft motor R"
+],
+"new": [
+"Gearbox bracket R",
+"HD Hex 3:1 shooter R",
+"Gear 90T motor R",
+"Hex shaft motor R"
+],
+"title": "Подузел мотора шутера R (без REV-41-1621)",
+"text": "Прикрути выходной торец <b>REV-41-1600 (3:1)</b> прямо к печатному кронштейну редуктора <b>шестью</b> винтами <b>M3×10</b>: ступица Ø22 входит в окно Ø24. Вставь вал 5mm Hex в выход UltraPlanetary на <b>10 мм</b> и надень шестерню <b>90T</b>.",
+"check": "Мотор прижат к кронштейну всей плоскостью; винты M3×10 не упираются дном (в резьбе 4 мм).",
+"labels": [
+{
+"dn": "HD Hex 3:1 shooter R",
+"t": "Мотор HD Hex + UltraPlanetary 3:1",
+"s": "REV-41-1600",
+"q": "×1"
+},
+{
+"dn": "Gearbox bracket R",
+"t": "Кронштейн редуктора R (PETG)",
+"s": "класс A",
+"q": "×1"
+},
+{
+"dn": "Gear 90T motor R",
+"t": "Шестерня 90T",
+"s": "REV-41-1337",
+"q": "×1"
+}
+],
+"new_dns": [
+"Gear 90T motor R",
+"Gearbox bracket R (PETG)",
+"Hex shaft motor R (5 mm)",
+"REV-41-1600 HD Hex 3:1 shooter R"
+]
+},
+{
+"n": 18,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_fl",
+"size": [
+1600,
+1100
+],
+"isolated": [
+"Gearbox bracket L",
+"HD Hex 3:1 shooter L",
+"Gear 90T motor L",
+"Hex shaft motor L"
+],
+"new": [
+"Gearbox bracket L",
+"HD Hex 3:1 shooter L",
+"Gear 90T motor L",
+"Hex shaft motor L"
+],
+"title": "Повтори ШАГ 17 для мотора L",
+"text": "<b>Повтори ШАГ 17</b> для левого мотора: кронштейн L зеркальный, <b>6</b> винтов <b>M3×10</b>, вал на <b>10 мм</b> в выход, шестерня <b>90T</b>.",
+"labels": [
+{
+"dn": "Gearbox bracket L",
+"t": "Кронштейн редуктора L (PETG)",
+"s": "класс A",
+"q": "×1"
+}
+],
+"new_dns": [
+"Gear 90T motor L",
+"Gearbox bracket L (PETG)",
+"Hex shaft motor L (5 mm)",
+"REV-41-1600 HD Hex 3:1 shooter L"
+]
+},
+{
+"n": 19,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_fr",
+"isolated": [
+"Shooter cheek",
+"Bearing (flywheel|motor|feeder|idler) (cheek|gearbox)",
+"Hex shaft (flywheel|feeder|turret idler)",
+"REV-41-1267",
+"Gear 60T (flywheel|feeder|idler \\()",
+"Gecko feeder",
+"M3 standoff",
+"Gearbox spacer column",
+"Gearbox bracket",
+"HD Hex 3:1",
+"Gear 90T",
+"Hex shaft motor",
+"Hood servo bracket"
+],
+"new": [
+"Shooter cheek",
+"Bearing (flywheel|motor|feeder|idler) (cheek|gearbox)",
+"Hex shaft (flywheel|feeder|turret idler)",
+"REV-41-1267",
+"Gear 60T (flywheel|feeder|idler \\()",
+"Gecko feeder",
+"M3 standoff",
+"Gearbox spacer column",
+"Hood servo bracket"
+],
+"title": "Каретка шутера: щёки, маховик, податчик",
+"text": "Вдави подшипники в <b>две</b> щёки. <b>Пока щёки не соединены</b>, прикрути к левой щеке кронштейн серво капюшона <b>двумя</b> <b>M3×12</b> + nyloc (головки изнутри щеки, гайки на фланце). Собери вал маховика: <b>2</b> маховика <b>REV-41-1267</b> и по шестерне <b>60T</b> снаружи щёк. Вал податчика: <b>2</b> колеса Gecko и 60T справа. Свяжи щёки <b>двумя</b> парами стоек <b>REV-41-1492</b>. Прикрути подузлы моторов на колонны-распорки винтами <b>M3×35</b>.",
+"check": "Маховик крутится от руки свободно; шестерни 90T–60T входят в зацепление без люфта и без заклинивания.",
+"labels": [
+{
+"dn": "Shooter cheek R",
+"t": "Щёки шутера, фанера 4 мм",
+"s": "Shooter_cheek_L / R .dxf",
+"q": "×2"
+},
+{
+"dn": "REV-41-1267 flywheel 2",
+"t": "Маховик Ø104",
+"s": "REV-41-1267",
+"q": "×2"
+},
+{
+"dn": "Gear 60T flywheel R",
+"t": "Шестерни 60T",
+"s": "REV-41-1335",
+"q": "×4"
+},
+{
+"dn": "Gearbox spacer column",
+"t": "Колонны-распорки (PETG)",
+"s": "класс A",
+"q": "×4"
+}
+],
+"new_dns": [
+"Bearing feeder cheek L",
+"Bearing feeder cheek R",
+"Bearing flywheel cheek L",
+"Bearing flywheel cheek R",
+"Bearing idler cheek R",
+"Bearing idler gearbox R",
+"Bearing motor cheek L",
+"Bearing motor cheek R",
+"Gear 60T feeder",
+"Gear 60T flywheel L",
+"Gear 60T flywheel R",
+"Gear 60T idler (feeder train)",
+"Gearbox spacer column (PETG)",
+"Gecko feeder 1",
+"Gecko feeder 2",
+"Hex shaft feeder (5 mm)",
+"Hex shaft flywheel (5 mm)",
+"Hex shaft turret idler (5 mm)",
+"Hood servo bracket plate (PETG)",
+"M3 standoff pair 2x40 mm (REV-41-1492)",
+"REV-41-1267 flywheel 1",
+"REV-41-1267 flywheel 2",
+"Shooter cheek L (4 mm plywood)",
+"Shooter cheek R (4 mm plywood)"
+]
+},
+{
+"n": 20,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_fl",
+"page": "own",
+"fig": "fig20a",
+"isolated": [
+"Shooter cheek",
+"Bearing (flywheel|motor|feeder|idler|hood pivot) (cheek|gearbox)",
+"Hex shaft (flywheel|feeder|turret idler)",
+"REV-41-1267",
+"Gear 60T (flywheel|feeder|idler \\()",
+"Gecko feeder",
+"M3 standoff",
+"Gearbox spacer column",
+"Gearbox bracket",
+"HD Hex 3:1",
+"Gear 90T",
+"Hex shaft motor",
+"Back wall",
+"Front guide",
+"Adjustable hood",
+"Hood liner",
+"Hex stub hood",
+"REV-41-3334 servo \\(Hood\\)",
+"Servo horn \\(Hood\\)",
+"Hood servo bracket"
+],
+"new": [
+"Back wall",
+"Front guide",
+"Adjustable hood",
+"Hood liner",
+"Hex stub hood",
+"Bearing hood pivot",
+"REV-41-3334 servo \\(Hood\\)",
+"Servo horn \\(Hood\\)"
+],
+"title": "Дуговой капюшон и серво капюшона",
+"text": "Согни и приклей лист <b>фанеры 1.5 мм</b> (развёртка 84.2 × 64 мм) на внутреннюю дугу капюшона, без пузырей. Вставь капюшон между щёк на <b>два</b> шестигранных вала через подшипники. Серво <b>REV-41-3334</b> прикрути к кронштейну из ШАГА 19 <b>четырьмя</b> <b>M3×10</b>: оно стоит <b>соосно</b> шарниру, без тяг.",
+"check": "Зазор маховик ↔ вкладыш — <b>62 мм</b>: шарик Ø71 входит с лёгким сжатием 9 мм (РИС. 20-A).",
+"labels": [
+{
+"dn": "Adjustable hood",
+"t": "Дуговой капюшон (PETG)",
+"s": "класс A, рёбра наружу",
+"q": "×1"
+},
+{
+"dn": "REV-41-3334 servo \\(Hood\\)",
+"t": "Серво капюшона",
+"s": "REV-41-3334",
+"q": "×1"
+},
+{
+"dn": "Back wall",
+"t": "Задняя стенка и направляющая",
+"s": "PETG, класс C",
+"q": "×2"
+}
+],
+"new_dns": [
+"Adjustable hood (PETG)",
+"Back wall (PETG)",
+"Bearing hood pivot cheek L",
+"Bearing hood pivot cheek R",
+"Front guide (PETG)",
+"Hex stub hood pivot L (5 mm)",
+"Hex stub hood pivot R (5 mm)",
+"Hood liner (1.5 mm plywood)",
+"REV-41-3334 servo (Hood)",
+"Servo horn (Hood)"
+]
+},
+{
+"n": 21,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_fr",
+"page": "own",
+"fig": "fig21a",
+"new": [
+"^(?!Camera|Logitech)."
+],
+"title": "Установка каретки шутера на турель",
+"text": "Опусти собранную каретку шипами щёк (по <b>2</b> на щёку) в <b>4</b> паза поворотной плиты и закрепи. Проложи кабели моторов и серво через рычаг кабеля и уложи петлёй в кольцевой лоток: при повороте на ±135° кабель не натягивается.",
+"check": "Поверни турель от упора до упора: кабели свободно скользят в лотке, ничего не цепляет боковины и Garden.",
+"labels": [
+{
+"dn": "Shooter cheek R",
+"t": "Каретка шутера в сборе",
+"s": "ШАГИ 17–20",
+"q": "×1"
+},
+{
+"dn": "Cable tray wall",
+"t": "Петля кабеля в лотке",
+"s": "±135°",
+"q": ""
+}
+],
+"new_dns": [
+"Gear 90T motor R",
+"Gearbox bracket R (PETG)",
+"Hex shaft motor R (5 mm)",
+"REV-41-1600 HD Hex 3:1 shooter R",
+"Gear 90T motor L",
+"Gearbox bracket L (PETG)",
+"Hex shaft motor L (5 mm)",
+"REV-41-1600 HD Hex 3:1 shooter L",
+"Bearing feeder cheek L",
+"Bearing feeder cheek R",
+"Bearing flywheel cheek L",
+"Bearing flywheel cheek R",
+"Bearing idler cheek R",
+"Bearing idler gearbox R",
+"Bearing motor cheek L",
+"Bearing motor cheek R",
+"Gear 60T feeder",
+"Gear 60T flywheel L",
+"Gear 60T flywheel R",
+"Gear 60T idler (feeder train)",
+"Gearbox spacer column (PETG)",
+"Gecko feeder 1",
+"Gecko feeder 2",
+"Hex shaft feeder (5 mm)",
+"Hex shaft flywheel (5 mm)",
+"Hex shaft turret idler (5 mm)",
+"Hood servo bracket plate (PETG)",
+"M3 standoff pair 2x40 mm (REV-41-1492)",
+"REV-41-1267 flywheel 1",
+"REV-41-1267 flywheel 2",
+"Shooter cheek L (4 mm plywood)",
+"Shooter cheek R (4 mm plywood)",
+"Adjustable hood (PETG)",
+"Back wall (PETG)",
+"Bearing hood pivot cheek L",
+"Bearing hood pivot cheek R",
+"Front guide (PETG)",
+"Hex stub hood pivot L (5 mm)",
+"Hex stub hood pivot R (5 mm)",
+"Hood liner (1.5 mm plywood)",
+"REV-41-3334 servo (Hood)",
+"Servo horn (Hood)"
+]
+},
+{
+"n": 22,
+"sec": "Раздел 5. Шутер на турели и дуговой капюшон",
+"view": "iso_rr",
+"page": "own",
+"new": [
+"Camera cradle",
+"Logitech"
+],
+"focus": [
+"Camera cradle",
+"Logitech",
+"Shooter cheek"
+],
+"title": "Камера AprilTag на турели",
+"text": "Надень печатный <b>кронштейн камеры</b> на передние торцы щёк, лапками снаружи. Замени <b>два</b> винта передней стойки на <b>M3×12</b>: лапки зажимаются между головкой и щекой. Опусти камеру <b>Logitech C270</b> в карман сверху объективом вперёд, закрой крышкой и притяни <b>четырьмя</b> <b>M3×10</b>. Кабель USB — в порт USB 2.0 Control Hub, петлёй через лоток турели.",
+"check": "Камера наклонена вверх на 20° и не шатается; при повороте на ±135° кабель не натягивается.",
+"labels": [
+{
+"dn": "Logitech C270 webcam",
+"t": "Веб-камера Logitech C270",
+"s": "докупить",
+"q": "×1"
+},
+{
+"dn": "Camera cradle \\(PETG",
+"t": "Кронштейн камеры (PETG)",
+"s": "наклон 20°",
+"q": "×1"
+},
+{
+"dn": "Camera cradle lid",
+"t": "Крышка (PETG)",
+"s": "4 × M3×10",
+"q": "×1"
+}
+],
+"new_dns": [
+"Camera cradle (PETG)",
+"Camera cradle lid (PETG)",
+"Logitech C270 lens ring (approx.)",
+"Logitech C270 webcam (body, approx.)"
+]
+}
+]
+}

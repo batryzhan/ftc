@@ -1,0 +1,18 @@
+# Superseded snapshots (kept locally, not needed in the repo)
+**/backup_*/
+docs/old_V2.4/
+export/lego/backup_*/
+
+# Intermediate raw/page/image caches produced by build scripts
+export/lego/raw/
+export/lego/img/
+export/lego/pages/
+export/manual/raw/
+export/manual/img/
+export/manual/pages/
+
+# Raw STEP is 176 MB (over GitHub's 100 MB file limit); the zipped copy is committed instead
+docs/Pulsar Robot V2 (Turret Edition).step
+
+# Local-only settings
+.claude/settings.local.json
