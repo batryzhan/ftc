@@ -33,8 +33,8 @@ M3, M4 = 3.4, 4.3
 PLY6, PLY4, PC = 4.0, 4.0, 1.5      # V2.2: ALL structural plywood is 4 mm (PLY6 kept as the name of the former 6 mm parts)
 
 COL = {
-    "ply": [0.133, 0.145, 0.165],      # #22252A graphite plywood
-    "accent": [0.482, 0.247, 0.894],   # Pulsar violet PETG
+    "ply": [0.85, 0.69, 0.47],         # V2.9: natural birch plywood (was graphite)
+    "accent": [0.10, 0.36, 0.88],      # V2.9: Pulsar blue PETG (was violet)
     "petg_dark": [0.20, 0.21, 0.24],
     "pc": [0.80, 0.88, 0.95],
     "ply15": [0.78, 0.64, 0.44],        # thin birch plywood 1.5 mm (natural)
@@ -706,10 +706,16 @@ SIGN_RECESS_D, SIGN_EAR_D = 6.0, 10.4
 
 # ---------------- outer side plates ----------------
 RACE_SCREWS_Y = {-1: (-40.0, 60.0, 160.0), 1: (-40.0, 10.0)}
+# V2.8 (2026-12-06): NEW outer plate concept. The V2.7 "three legs" plate (legs hanging between the wheel arches) still lets the
+# plate hinge at the leg roots, which is where the cut V2.6 plates cracked. V2.8 has NO legs and NO bottom slots: one continuous
+# solid bottom rail (z -27 .. 80) runs from arch to arch and carries all 8 channel bolts; the wheel arches are plain notches
+# (D112) that open to the bottom edge, so no narrow neck exists anywhere. Lightening only above the rail: a coarse equilateral
+# truss (side 60, rib 14, R8) instead of the small scattered triangles.
+ARCH_D = 112.0
+RAIL_TOP = 80.0
 op = Polygon([(-218, -27), (216, -27), (216, 228), (-130, 228), (-218, 95)])
-op = op.difference(circ((-WHEEL_Y, 0), 118, 64)).difference(circ((WHEEL_Y, 0), 118, 64))
-op = op.difference(sbox(-90, -40, -19, 27)).difference(sbox(19, -40, 90, 27))   # V2.3: legs >= 19 mm, all 8 channel bolts on wood
-op = roundify(op, 8, 5)
+op = op.difference(circ((-WHEEL_Y, 0), ARCH_D, 64)).difference(circ((WHEEL_Y, 0), ARCH_D, 64))
+op = roundify(op, 10, 12)
 for side, sg in (("L", -1), ("R", 1)):
     holes, keep = [], []
     for (y, z) in BOLTS_CH:
@@ -744,10 +750,21 @@ for side, sg in (("L", -1), ("R", 1)):
         for (y, z) in GS_SCREWS:
             holes.append(circ((y, z), M3)); keep.append(circ((y, z), 14))
     keep.append(rrect(SIGN['y'], SIGN['z'], SIGN['hold_w'] + 6, SIGN['hold_h'] + 6, 6))   # sign holder footprint stays solid
-    pockets = truss(op, keep, L=48, rib=11, edge=11, org=(0, 0))
+    keep.append(sbox(-230, -50, 230, RAIL_TOP))      # V2.8: solid bottom rail, no pockets
+    pockets = truss(op, keep, L=54, rib=14, edge=16, r=8.0, org=(0, 0), min_area=260.0)
     x0 = CH_X_OUT if sg > 0 else -CH_X_OUT - PLY6
     yz_plate("Outer side plate %s (4 mm plywood)" % side, "ply", x0, PLY6, op, holes + pockets)
 report["outer_pockets"] = len(pockets)
+
+# V2.8: glued 4 mm doubler strip on the INNER face of each outer plate along the line between the two wheel arches (z 26..60),
+# where the plate could still fold. Grain along Y. Clear of every plate hole (bolts z +-16, ties, screws) - it is only glued.
+DBL_Z = (26.0, 60.0)
+dbl = sbox(-135.0, DBL_Z[0], 135.0, DBL_Z[1])
+dbl = dbl.difference(circ((-WHEEL_Y, 0), ARCH_D + 8, 64)).difference(circ((WHEEL_Y, 0), ARCH_D + 8, 64))
+dbl = roundify(dbl, 8, 6)
+for side, sg in (("L", -1), ("R", 1)):
+    yz_plate("Outer plate doubler %s (4 mm plywood)" % side, "ply", (CH_X_OUT - PLY6) if sg > 0 else -CH_X_OUT, PLY6, dbl, [])
+report["outer_doubler"] = dict(z=DBL_Z, bounds=[round(v, 1) for v in dbl.bounds], area=round(dbl.area, 0))
 
 # ---------------- inner plates ----------------
 def ramp_under(y):
@@ -1236,10 +1253,13 @@ PLATES[-1]["joinPrev"] = True
 # at ~369 mm height going up at 50 deg).  It rotates with the turret, so the image centre = shot direction.
 # Fastening uses the EXISTING cheek holes of the front standoff pair (M3, u = 128, z = TPLATE_Z[1] + 14): the plywood
 # (already cut) is NOT changed; the two M3x8 screws become M3x12.
-CAM_W, CAM_H, CAM_D = 71.0, 31.3, 24.0          # C270 head: width, height, depth (datasheet values, verify with calipers)
-CAM_TILT = 20.0                                  # boresight tilt up, deg (Hive AprilTag is ~0.8 m above the camera at 2 m)
-CAM_UL, CAM_ZL = 175.0, 285.0                    # lens-face centre (u from the turret axis, z)
-CAM_LENS_X = -17.0                               # lens is ~17 mm left of the head centre (estimate from photo)
+# V2.9+: Logitech C270 replaced by a Limelight 3A (official drawing: 72.11 x 48.11 x 16.80 mm, #10 thru holes on a 64 x 40 grid)
+CAM_W, CAM_H, CAM_D = 72.11, 48.11, 16.8        # Limelight 3A: width, height, depth
+CAM_TILT = 38.0                                  # boresight tilt up, deg (field CAD: raised Hive tag centre 1262 mm, lens 342 mm -> 24..49 deg at 2.1..0.8 m; LL3A v-FOV 42 deg; check: export/v29/limelight_cad/tilt_check.py)
+CAM_UL, CAM_ZL = 171.0, 285.0                    # camera body centre on the lens face (u from the turret axis, z); 171: further out breaks the 457.2 start box at 38 deg, further in hits the shooter cheeks
+CAM_LENS_X = 0.0                                 # lens is centred across the width (measured from the drawing, +-1 mm)
+CAM_LENS_T = 5.3                                 # lens centre is ~5 mm above the body centre (measured from the drawing)
+CAM_LENS_R = 8.5                                 # lens ring O17 (measured from the drawing)
 _th = math.radians(CAM_TILT)
 fU = np.array([0.0, math.cos(_th), math.sin(_th)]); tU = np.array([0.0, -math.sin(_th), math.cos(_th)]); eX = np.array([1.0, 0.0, 0.0])
 L0 = np.array([0.0, YT + CAM_UL, CAM_ZL])
@@ -1256,20 +1276,29 @@ def rect0(w, h):
 
 
 CWALL, CSIDE = 2.6, 4.0
+# the shooter cheeks (x +-40..44) end at y = 182 and the cradle's outer face is x +-40.36: behind that edge the outer CREL mm of the
+# side walls, back wall and lid are relieved (needed from ~30 deg tilt, when the rear-top corner swings behind y = 182)
+YCH, CREL = 182.3, 0.5
 XS = CAM_W / 2 + 0.3                                   # pocket half width 35.8
 XO = XS + CSIDE                                        # 39.8 outer half width
 TB, TT = -(CAM_H / 2 + 2.85), CAM_H / 2 + 0.3          # bottom wall underside, top of the pocket (t)
 S0, S1 = -(CAM_D + 0.3 + CWALL), -4.0                  # cradle depth (rear face, front lip)
 FP_U0, FP_U1, FP_Z0, FP_Z1 = 142.0, 146.0, TPLATE_Z[1], 288.0   # front bridge plate (u, z)
 # ---- camera model (approximation: no official STEP, datasheet envelope + lens)
-add_plate("Logitech C270 webcam (body, approx.)", "cam", tuple(CP(0, -CAM_H / 2, -CAM_W / 2)), tuple(eX), tuple(tU), CAM_D,
-          roundify(rect0(CAM_W, CAM_H), 6, 3), group="turret", kind="cots")
-cyl("Logitech C270 lens ring (approx.)", "cam_ring", tuple(CP(0.0, 0, CAM_LENS_X)), tuple(CP(3.0, 0, CAM_LENS_X)), 11.0, group="turret", kind="cots")
+add_plate("Limelight 3A (body)", "cam", tuple(CP(0, -CAM_H / 2, -CAM_W / 2)), tuple(eX), tuple(tU), CAM_D,
+          roundify(rect0(CAM_W, CAM_H), 5, 3), [circ((CAM_W / 2 + sx_, CAM_H / 2 + st_), 4.8) for sx_ in (-32.0, 32.0) for st_ in (-20.0, 20.0)], group="turret", kind="cots")
+cyl("Limelight 3A lens ring", "cam_ring", tuple(CP(0.0, CAM_LENS_T, CAM_LENS_X)), tuple(CP(3.0, CAM_LENS_T, CAM_LENS_X)), CAM_LENS_R, group="turret", kind="cots")
 CAM_SLOT_W = 22.0
+# zip-tie retention: the Limelight 3A has 4 x #10 through holes on a 64 x 40 grid (official drawing). A tie goes through a camera hole and the matching
+# slot in the cradle back wall, runs 40 mm along the outside of the wall to the next slot and back through the second camera hole; head and tail meet on the lens face
+# at the corners, outside the field of view (a 100..150 mm tie, up to 3.6 mm wide, is enough).
+LL_HX, LL_HT, LL_HOLE = 32.0, 20.0, 4.8
+TIE_W, TIE_T = 4.2, 1.8                          # slot in the cradle back wall (strap width x thickness)
 # ---- printed cradle: bottom wall, back wall, 2 side walls (gusset to the bridge), front bridge plate, 2 flanges
 cx0 = -XO
 add_plate("Camera cradle (PETG)", "accent", tuple(CP(S0, TB, cx0)), tuple(eX), tuple(fU), CWALL, rect0(2 * XO, S1 - S0), group="turret", kind="petg")
-add_plate("Camera cradle (PETG)", "accent", tuple(CP(S0 + CWALL, TB, cx0)), tuple(eX), tuple(tU), CWALL, rect0(2 * XO, TT - TB - 0.35), [rrect(XO, 14.0, CAM_SLOT_W, 10.0, 4.8)],   # V2.6: cable window widened from O10 to a 22 x 10 slot
+UL_BW = min(TT - 0.35, (CAM_UL + S0 * math.cos(_th) - (YCH - YT)) / math.sin(_th))   # back wall: above this t its rear face is behind y = YCH
+add_plate("Camera cradle (PETG)", "accent", tuple(CP(S0 + CWALL, TB, cx0)), tuple(eX), tuple(tU), CWALL, rect0(2 * XO, TT - TB - 0.35).difference(MultiPolygon([sbox(x_, UL_BW - TB, x_ + CREL, TT - TB) for x_ in (0.0, 2 * XO - CREL)])), [rrect(XO, 14.0, CAM_SLOT_W, 10.0, 4.8)] + [rrect(XO + sx_, st_ - TB, TIE_W, TIE_T, TIE_T / 2 - 0.05) for sx_ in (-LL_HX, LL_HX) for st_ in (-LL_HT, LL_HT)],   # V2.6: cable window widened from O10 to a 22 x 10 slot
           group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
 # fix: back wall extrudes along -f from s = S0 + CWALL back to S0
 bridge_pts = [(YT + FP_U0, FP_Z0), (YT + FP_U1, FP_Z0), (YT + FP_U0, FP_Z1), (YT + FP_U1, FP_Z1)]
@@ -1277,7 +1306,12 @@ for sg in (-1, 1):
     cor = [CP(s_, t_, 0)[1:] for s_ in (S0, S1) for t_ in (TB, TT)]
     hull = Polygon([tuple(q) for q in cor + [np.array(b) for b in bridge_pts]]).convex_hull
     x0_ = XS if sg > 0 else -XO
-    add_plate("Camera cradle (PETG)", "accent", (x0_, 0, 0), (0, 1, 0), (0, 0, 1), CSIDE, hull, group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
+    # Limelight 3A has its USB-C port on the side: window in the +X wall (verify the port position on the real unit)
+    usb_win = [Polygon([tuple(CP(s_, t_, 0)[1:]) for s_, t_ in ((-CAM_D - 12.0, -7.0), (-CAM_D + 12.0, -7.0), (-CAM_D + 12.0, 7.0), (-CAM_D - 12.0, 7.0))])] if sg > 0 else []
+    hull_cut = hull.intersection(sbox(YCH, -1e3, 1e3, 1e3))
+    xm, xr = (x0_, x0_ + CSIDE - CREL) if sg > 0 else (x0_ + CREL, x0_)          # main slab / relieved outer slab start x
+    add_plate("Camera cradle (PETG)", "accent", (xm, 0, 0), (0, 1, 0), (0, 0, 1), CSIDE - CREL, hull, usb_win, group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
+    add_plate("Camera cradle (PETG)", "accent", (xr, 0, 0), (0, 1, 0), (0, 0, 1), CREL, hull_cut, usb_win, group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
 add_plate("Camera cradle (PETG)", "accent", (-(48.0), YT + FP_U1, 0), (1, 0, 0), (0, 0, 1), FP_U1 - FP_U0, roundify(sbox(0, FP_Z0, 96.0, FP_Z1), 3, 1),
           group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
 CAM_HOLE = (YT + 128.0, TPLATE_Z[1] + 14.0)               # existing cheek hole (front standoff pair)
@@ -1286,9 +1320,51 @@ for sg in (-1, 1):
     x0_ = 44.0 if sg > 0 else -48.0
     add_plate("Camera cradle (PETG)", "accent", (x0_, 0, 0), (0, 1, 0), (0, 0, 1), 4.0, fl, [circ(CAM_HOLE, M3)], group="turret", kind="petg"); PLATES[-1]["joinPrev"] = True
 # ---- removable lid (2 x 2 M3x10 into the side walls) so the camera drops in from above
+S_LID = ((YCH - YT) - CAM_UL + (TT + CWALL) * math.sin(_th)) / math.cos(_th)      # lid: below this s its top-rear edge is behind y = YCH
 lid_holes = [circ((x_, s_), M3) for x_ in (CSIDE / 2 + 0.0, 2 * XO - CSIDE / 2) for s_ in (4.5, 17.0)]
-add_plate("Camera cradle lid (PETG)", "accent", tuple(CP(S0, TT, -XO)), tuple(eX), tuple(fU), CWALL, rect0(2 * XO, S1 - S0), lid_holes, group="turret", kind="petg")
+add_plate("Camera cradle lid (PETG)", "accent", tuple(CP(S0, TT, -XO)), tuple(eX), tuple(fU), CWALL, rect0(2 * XO, S1 - S0).difference(MultiPolygon([sbox(x_, 0.0, x_ + CREL, S_LID - S0) for x_ in (0.0, 2 * XO - CREL)])), lid_holes, group="turret", kind="petg")
 report["camera"] = dict(tilt=CAM_TILT, lens_face_uz=[CAM_UL, CAM_ZL], hole=[R2(CAM_HOLE[0]), R2(CAM_HOLE[1])], pocket=[CAM_W + 0.6, CAM_H + 0.6, CAM_D + 0.3])
+
+# =====================================================================================
+#     V2.9+  INTAKE WINGS (funnel): two hinged 1.5 mm plywood wings widen the 218 mm mouth to ~355 mm
+# =====================================================================================
+# Modelled in the FOLDED (start) position: each wing lies flat across the front of the mouth, so the start box grows by <= 7.9 mm in Y
+# (limit 457.2).  Opened by a rubber band (not modelled) about the vertical hinge pin; held folded by a pin/latch (not modelled).
+# Mount: a printed U-clamp over the FRONT EDGE of each inner plywood plate (straight edge y = -218, z -32..102) with 2 x M3x16
+# through two hand-drilled O3.4 holes (y = -208, z = 0 / 30): the plywood plates are NOT recut.
+WING_L, WING_ANG = 110.0, 35.0               # wing length, opening angle from the forward axis
+WZ0, WZ1 = -30.0, 42.0                       # panel height (floor is z = -52)
+WPIV_X, WPIV_Y = 114.8, -224.0               # hinge pin axis (|x|, y)
+WK = [(WZ0, -8.0), (20.0, WZ1)]              # clamp knuckles; the wing's own ear runs z -6..18 between them
+for sg in (-1, 1):
+    sd = "L" if sg < 0 else "R"
+    ox0 = 113.3 if sg > 0 else -116.3        # outer clamp wall x0 (3 mm thick)
+    ix0 = 105.7 if sg > 0 else -108.7        # inner clamp wall x0
+    px = sg * WPIV_X
+    side_holes = [circ((-208.0, 0.0), M3), circ((-208.0, 30.0), M3)]      # hand-drilled through the plywood plate too (M3x16 + nut, not modelled)
+    for x0_ in (ox0, ix0):
+        add_plate("Intake wing clamp %s (PETG)" % sd, "accent", (x0_, 0, 0), (0, 1, 0), (0, 0, 1), 3.0, sbox(-221.0, WZ0, -200.0, WZ1), side_holes,
+                  group="chassis", kind="petg"); PLATES[-1]["joinPrev"] = x0_ != ox0
+    add_plate("Intake wing clamp %s (PETG)" % sd, "accent", (min(sg * 105.7, sg * 119.0), -218.0, 0), (1, 0, 0), (0, 0, 1), 3.0,
+              sbox(0, WZ0, 13.3, WZ1), group="chassis", kind="petg"); PLATES[-1]["joinPrev"] = True
+    # two knuckles (teardrop = O6 boss + neck to the web), the hinge pin (O3 rod, drilled O3.1) is not modelled
+    knuckle = Point(px, WPIV_Y).buffer(3.0, quad_segs=8).union(sbox(px - 3.0, WPIV_Y, px + 3.0, -221.0))
+    for z0_, z1_ in WK:
+        add_plate("Intake wing clamp %s (PETG)" % sd, "accent", (0, 0, z0_), (1, 0, 0), (0, 1, 0), z1_ - z0_, knuckle, group="chassis", kind="petg"); PLATES[-1]["joinPrev"] = True
+    # wing hinge ear + tongue (one printed piece, z -6..18): the panel is glued and screwed (2 x M3x8, hand-drilled) to the tongue
+    tongue = Point(px, WPIV_Y).buffer(3.0, quad_segs=8).union(sbox(min(px, px - sg * 14.0), -228.4, max(px, px - sg * 14.0), -226.0))
+    add_plate("Intake wing hinge ear %s (PETG)" % sd, "accent", (0, 0, -6.0), (1, 0, 0), (0, 1, 0), 24.0, tongue, group="chassis", kind="petg")
+    # the wing panel (1.5 mm plywood), folded position: spans |x| 4.8 .. 114.8
+    wx0 = -114.8 if sg < 0 else 4.8
+    add_plate("Intake wing panel %s (1.5 mm plywood)" % sd, "ply15", (wx0, -228.4, 0), (1, 0, 0), (0, 0, 1), PC,
+              roundify(sbox(0, WZ0, WING_L, WZ1), 3, 1), group="chassis", kind="plywood1.5")
+for _q in PLATES:
+    if _q["name"].startswith("Intake wing"):
+        _q["late"] = True                    # built by the separate last feature "Pulsar V2 Intake Wings" (keeps all other Onshape part ids stable)
+_wa = math.radians(WING_ANG)
+report["wings"] = dict(length=WING_L, angle=WING_ANG, folded_front_y=-229.9,
+                       open_tip_xy=[R2(WPIV_X + WING_L * math.sin(_wa)), R2(WPIV_Y - WING_L * math.cos(_wa))],
+                       open_mouth_width=R2(2 * (WPIV_X + WING_L * math.sin(_wa))), plywood_mouth=218.0)
 
 # =====================================================================================
 #                               REPORT NUMBERS
