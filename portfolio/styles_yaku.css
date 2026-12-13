@@ -1,0 +1,186 @@
+/* Pulsar FTC #38924 — Engineering Portfolio · BIOBUZZ 2026–2027
+   Cosmic Orbital Magazine design system (see .claude/skills/ftc-portfolio-design) */
+
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-400.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-500.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-600.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-700.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-800.ttf") format("truetype"); font-weight: 800; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-900.ttf") format("truetype"); font-weight: 900; }
+
+:root {
+  --cosmic-navy: #07112B;
+  --ink-dark: #0A1433;
+  --ink-body: #121E3D;
+  --ink-soft: #3B4A72;
+  --pulsar-blue: #1152EE;
+  --pulsar-cad: #1A5CE0;
+  --pulsar-cyan: #388BFF;
+  --sky: #9CC2FF;
+  --ice-divider: rgba(18, 84, 238, 0.18);
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #2a2f3a; }
+body {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  color: var(--ink-body);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+img { display: block; }
+
+.page {
+  width: 210mm; height: 297mm;
+  position: relative; overflow: hidden;
+  break-after: page; page-break-after: always;
+}
+.page:last-child { break-after: auto; page-break-after: auto; }
+
+/* ------------------------------------------------------------ cover */
+.cover { background: #F7F9FC; }
+.cover .cv-bg { position: absolute; inset: 0; width: 210mm; height: 297mm; object-fit: cover; }
+.cover .cv-sketch {
+  position: absolute; width: 178mm; right: -15mm; bottom: -12mm;
+  mix-blend-mode: multiply;
+}
+.grad {
+  background: linear-gradient(135deg, #0D35A8 0%, #165DFF 55%, #2E8BFF 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cv-title { position: absolute; top: 16mm; left: 14mm; overflow: visible; }
+.cv-word { font-weight: 900; font-size: 128pt; line-height: 0.84; letter-spacing: -0.035em; padding-right: 2mm; }
+.cv-sub { font-weight: 800; font-size: 21pt; line-height: 1.06; letter-spacing: 0.03em; margin-top: 6mm; }
+.cv-num { font-weight: 900; font-size: 48pt; letter-spacing: -0.02em; line-height: 1; margin-top: 3.5mm; }
+.cv-meta { position: absolute; top: 17mm; right: 14mm; text-align: right; }
+.cv-logos { display: flex; justify-content: flex-end; align-items: center; gap: 4mm; margin-bottom: 4mm; }
+.cv-logos img { height: 15mm; }
+.cv-meta .ln { font-weight: 700; font-size: 8.4pt; line-height: 1.55; color: #1B2A52; letter-spacing: 0.08em; }
+.cv-meta .ln.big { font-weight: 800; font-size: 10pt; color: #0D35A8; letter-spacing: 0.06em; }
+.cv-rule { width: 22mm; height: 1.3mm; background: linear-gradient(90deg, #0D35A8, #2E8BFF); margin: 3mm 0 3mm auto; border-radius: 1mm; }
+.cv-motto { position: absolute; left: 14mm; bottom: 16mm; width: 60mm; font-weight: 700; font-size: 9.2pt; line-height: 1.5; color: #1B2A52; border-left: 1.2mm solid #1652F0; padding-left: 3mm; }
+.cv-motto b { color: #1152EE; font-weight: 800; }
+
+/* ------------------------------------------------------------ interior shell */
+.interior {
+  background-color: var(--cosmic-navy);
+  background-image:
+    linear-gradient(180deg, rgba(6, 15, 42, 0.62) 0%, rgba(13, 42, 108, 0.34) 48%, rgba(7, 20, 56, 0.66) 100%),
+    url("../assets/design/space_orbit_bg.jpg");
+  background-size: cover; background-repeat: no-repeat;
+}
+.page-even { background-position: 0 0, 32% 100%; }
+.page-odd  { background-position: 0 0, 68% 100%; }
+.page-flip { background-position: 0 0, 50% 0%; }
+
+.wm {
+  position: absolute; top: 2mm; left: -3mm;
+  font-weight: 900; font-size: 112pt; line-height: 1; letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.075); white-space: nowrap; pointer-events: none;
+  text-transform: uppercase;
+}
+.hdr { position: absolute; top: 10.5mm; left: 12mm; right: 12mm; }
+.kicker { font-weight: 700; font-size: 7pt; letter-spacing: 0.24em; color: var(--sky); text-transform: uppercase; display: flex; align-items: center; gap: 2.5mm; }
+.kicker::before { content: ""; width: 9mm; height: 0.9mm; border-radius: 0.5mm; background: linear-gradient(90deg, #2E8BFF, #9CC2FF); }
+.ttl {
+  font-weight: 900; font-size: 27pt; line-height: 1.02; color: #fff; text-transform: uppercase;
+  letter-spacing: 0.01em; margin-top: 1.6mm; text-shadow: 0 2pt 12pt rgba(4, 12, 38, 0.45);
+}
+.deck { font-weight: 600; font-size: 9.2pt; line-height: 1.35; color: rgba(232, 240, 255, 0.92); margin-top: 1.6mm; max-width: 172mm; }
+
+.foot { position: absolute; bottom: 7mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; align-items: flex-end; color: #fff; }
+.foot .pn { display: flex; align-items: flex-end; gap: 2.4mm; }
+.foot .pn img { height: 9.5mm; }
+.foot .pn span { font-weight: 900; font-size: 29pt; line-height: 0.8; }
+.foot .tn { font-weight: 800; font-size: 16pt; line-height: 0.9; color: rgba(255, 255, 255, 0.88); text-align: right; }
+.foot .tn small { display: block; font-weight: 700; font-size: 6pt; letter-spacing: 0.26em; color: rgba(190, 212, 255, 0.85); margin-bottom: 1mm; }
+.foot.rev { flex-direction: row-reverse; }
+.foot.rev .tn { text-align: left; }
+
+.cz { position: absolute; top: 37mm; left: 12mm; right: 12mm; bottom: 21mm; }
+
+/* ------------------------------------------------------------ panels */
+.glass {
+  background: rgba(243, 247, 255, 0.925);
+  border: 1pt solid rgba(255, 255, 255, 0.85);
+  border-radius: 5pt;
+  box-shadow: 0 8pt 24pt rgba(3, 10, 30, 0.28);
+}
+.card {
+  background: rgba(247, 250, 255, 0.94);
+  border: 1pt solid rgba(255, 255, 255, 0.9);
+  border-radius: 4pt;
+  box-shadow: 0 5pt 16pt rgba(4, 12, 36, 0.22);
+}
+.pad { padding: 4.5mm 5mm; }
+
+h3 { font-weight: 800; font-size: 12pt; color: var(--ink-dark); line-height: 1.15; margin-bottom: 0.8mm; }
+h4 { font-weight: 800; font-size: 9.4pt; color: var(--ink-dark); line-height: 1.2; margin-bottom: 0.6mm; }
+.lab { font-weight: 700; font-size: 6.4pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pulsar-blue); margin-bottom: 1mm; }
+p, li { font-weight: 500; font-size: 9.5pt; line-height: 1.38; color: var(--ink-body); }
+b, .ac { font-weight: 700; color: var(--pulsar-blue); }
+strong { font-weight: 700; color: var(--ink-dark); }
+.sm p, .sm li, p.sm { font-size: 8.6pt; line-height: 1.32; }
+.xs p, .xs li, p.xs { font-size: 8.4pt; line-height: 1.3; }
+.cap { font-weight: 600; font-size: 8.4pt; line-height: 1.3; color: var(--ink-soft); }
+.cap-w { font-weight: 600; font-size: 8.4pt; line-height: 1.3; color: rgba(225, 235, 255, 0.9); }
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 4mm; margin-top: 1mm; }
+ul.dots li::before { content: ""; position: absolute; left: 0.6mm; top: 1.55mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--pulsar-blue); }
+.hr { height: 0; border-top: 1pt solid var(--ice-divider); }
+.fx { display: flex; }
+.photo { border-radius: 4pt; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.rlogo { border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 2pt 6pt rgba(4, 12, 36, 0.25); }
+.rlogo img { width: 100%; height: 100%; object-fit: cover; }
+.math { font-weight: 600; font-size: 8.4pt; color: var(--ink-dark); background: rgba(17, 82, 238, 0.07); border-radius: 3pt; padding: 1.6mm 2.6mm; line-height: 1.5; }
+.math b { font-weight: 800; }
+.glow { background: radial-gradient(closest-side, rgba(56, 139, 255, 0.16), rgba(56, 139, 255, 0) 100%); }
+
+/* ------------------------------------------------------------ story archetype (pp. 4–8) */
+.story { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 5mm 5.5mm 4.5mm; }
+.story-top { display: grid; grid-template-columns: 37% 63%; flex: 1 1 auto; min-height: 0; }
+.stack { display: flex; flex-direction: column; justify-content: space-between; padding-right: 4mm; border-right: 1pt solid var(--ice-divider); }
+.stack figure { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; padding: 1mm 0; }
+.stack figure .im { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.stack figure img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.stack figcaption { margin-top: 1mm; text-align: center; }
+.flow { padding-left: 5mm; display: flex; flex-direction: column; justify-content: space-between; }
+.flow .blk { margin-bottom: 1.2mm; }
+.flow.md p { font-size: 9pt; line-height: 1.37; }
+.flow .pair { border-left: 2pt solid rgba(17, 82, 238, 0.22); padding-left: 3mm; margin: 0.6mm 0 1.4mm; }
+.story-bot { border-top: 1pt solid var(--ice-divider); margin-top: 3mm; padding-top: 3mm; flex: none; }
+.polish { display: grid; grid-template-columns: 52% 48%; gap: 4mm; align-items: center; }
+.special { margin-top: 3mm; }
+.special .lead { font-weight: 700; font-size: 9pt; color: var(--ink-dark); margin-bottom: 0.6mm; }
+
+/* ------------------------------------------------------------ anatomy (p. 3) */
+.stage { position: absolute; border-radius: 8pt; background: rgba(226, 238, 255, 0.78); border: 1pt solid rgba(255, 255, 255, 0.8); box-shadow: 0 10pt 30pt rgba(3, 10, 30, 0.3); }
+.sat { position: absolute; padding: 2.4mm 2.8mm 2.6mm; }
+.sat .im { height: 18mm; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2mm; }
+.sat .im img { max-height: 100%; max-width: 100%; }
+.sat h4 { font-size: 8.8pt; }
+.sat p { font-size: 8.4pt; line-height: 1.32; }
+.arrows { position: absolute; inset: 0; width: 210mm; height: 297mm; pointer-events: none; }
+
+/* ------------------------------------------------------------ tables (max 3 in the book) */
+table.tb { width: 100%; border-collapse: collapse; }
+table.tb th { font-weight: 700; font-size: 6.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pulsar-blue); text-align: left; padding: 1mm 1.4mm; border-bottom: 1pt solid rgba(17, 82, 238, 0.35); }
+table.tb td { font-weight: 500; font-size: 8.4pt; color: var(--ink-body); padding: 1.05mm 1.4mm; border-bottom: 0.6pt solid rgba(17, 82, 238, 0.12); }
+table.tb td.n, table.tb th.n { text-align: right; white-space: nowrap; }
+table.tb tr.tot td { font-weight: 800; color: var(--ink-dark); border-bottom: none; border-top: 1pt solid rgba(17, 82, 238, 0.35); }
+
+/* ------------------------------------------------------------ misc components */
+.state { display: inline-block; font-weight: 700; font-size: 6.4pt; color: #fff; background: var(--pulsar-blue); border-radius: 2.5pt; padding: 0.7mm 1.6mm; letter-spacing: 0.04em; }
+.state.o { background: rgba(17, 82, 238, 0.12); color: var(--pulsar-blue); }
+.bignum { font-weight: 900; font-size: 26pt; line-height: 0.95; color: var(--pulsar-blue); letter-spacing: -0.02em; }
+.bignum small { font-size: 11pt; font-weight: 800; }
+.bnl { font-weight: 600; font-size: 8.4pt; line-height: 1.3; color: var(--ink-soft); margin-top: 0.8mm; }
+
+.p13 p, .p13 li { font-size: 9.3pt; line-height: 1.4; }
+.p13 h3 { font-size: 12.6pt; margin-top: 1.4mm; }
+.p13 .card p, .p13 p.xs { font-size: 8.4pt; }
