@@ -1,11 +1,12 @@
 FeatureScript 3149;
 import(path : "onshape/std/common.fs", version : "3149.0");
 
-// Pulsar FTC #38924 - belt-drive mecanum drivetrain V0.4 (new robot, Dec 2026)
+// Pulsar FTC #38924 - belt-drive mecanum drivetrain, V4 BIOBUZZ chassis (30.12.2026, from V0.6)
+// V4: 320 mm belts, 312 rpm motors, 2 goBILDA 4-bar odometry pods + Pinpoint, turret axis moved to Y 90.
 // Frame: X lateral (+X = right), Y fore-aft (+Y = FRONT), Z up, floor Z = 0. Millimetres.
 // Two pods (2 x 6 mm birch plates + printed spacers), one 104 mm mecanum wheel at each pod end,
-// 4 goBILDA 5203 435 RPM motors: they sit INSIDE two goBILDA 1120 U-channels (264 mm, web up, open down),
-// two motors back to back per channel, gearbox face bolted straight to the inner plate (M4 heads sit in the 5 mm gap before the pulley); each motor drives its wheel by a 1:1 HTD 5 mm belt (16T -> 16T, 265 mm).
+// 4 goBILDA 5203 312 RPM motors: they sit INSIDE two goBILDA 1120 U-channels (264 mm, web up, open down),
+// two motors back to back per channel, gearbox face bolted straight to the inner plate (M4 heads sit in the 5 mm gap before the pulley); each motor drives its wheel by a 1:1 HTD 5 mm belt (16T -> 16T, 320 mm).
 // Pod plates (V0.4): near-solid 6 mm birch with Kazakh ornament 'koshkar muiz' cut strokes (webs >= 8 mm, FEA-checked);
 // the outlines come from cad/tools/belt_dt_ornament_plates.py (data block below is generated - do not edit by hand).
 // Electronics deck (6 mm birch) on top of the channels carries the REV Control Hub + Expansion Hub.
@@ -16,31 +17,41 @@ import(path : "onshape/std/common.fs", version : "3149.0");
 const MM = millimeter;
 
 // ---- layout ----
-const PL_Y = 195;          // plate half length (plate Y -195..195 -> 390 mm; V0.6 compact, was 444)
+const PL_Y = 222.5;        // plate half length (445 mm; V0.6 was 390)
 const PL_Z0 = 16;          // plate bottom (ground clearance)
 const PL_Z1 = 104;         // plate top
 const T = 6;               // plywood thickness
 const X_IN = 132;          // inner face of inner plate (= U-channel half length)
 const GAP = 74;            // clear gap between pod plates: 5 mm for motor screw heads + pulley 14 + real 104 mm wheel 51 + clearances
 const AXLE_Z = 52;         // wheel axle / motor axis height (104 mm wheel)
-const WY = 132.5;          // wheel axle |Y| (wheelbase 265; V0.6, was 160 / 320)
-const BELT_L = 265;        // goBILDA 3412-0009-0265, 53 T (stocked on stemshop.kz; V0.6, was 320)
+const WY = 160;            // wheel axle |Y| (wheelbase 320; V0.6 was 132.5)
+const BELT_L = 320;        // goBILDA 3412-0009-0320, 64 T
 const PULLEY_T = 16;       // goBILDA 3417-4008-0016 (16T both ends -> 1:1)
 const PITCH = 5;
-const C = (BELT_L - PULLEY_T * PITCH) / 2;   // 92.5 centre distance for 1:1
+const C = (BELT_L - PULLEY_T * PITCH) / 2;   // 120 centre distance for 1:1
 const MY = WY - C;         // motor axis |Y| = 40 = U-channel centre line (channels 32 mm apart)
 const CH_Z0 = 28;          // U-channel bottom (open side), web on top 73.5..76
 const CH_Z1 = 76;
 const BRACKET_Z = 92;      // channel bracket M4 holes on the inner plate: (+-MY +- 16, 92)
 const BRACKET_DY = 16;
 const DECK_X = 110;        // electronics deck X -110..110, Y -110..DECK_YF, Z 76..82
-const DECK_Y = 110;
+const DECK_Y = 125;        // rear edge (V3 was 110)
 // ---- V3 robot (2026-12-17): taller inner plates in front carry the turret base plate; deck cut back for the intake bay ----
 const TOWER = true;
-const TOWER_Y0 = 50;       // inner plate is tall from Y 50 to the front end
+const TOWER_Y0 = 10;       // inner plate is tall from Y 10 to the front end (V3 was 50)
 const TOWER_Z = 182;       // top edge = underside of the turret base plate
 const DECK_YF = 50;        // deck front edge (was 110)
-const HUB_DY = -30;        // hubs moved back by 30 mm
+const HUB_DY = -38;        // hubs moved back; strap slots keep >= 8 mm of plywood to both deck edges
+// ---- V4: turret axis, odometry ----
+const HUB_PAD = 3;         // PETG pad under each REV hub, so the hub does not sit on the deck screw heads (2.2 mm)
+const TURRET_Y = 90;       // turret axis (0, 90); turret parts stay inside r 142 -> front reach Y 232 (limit 234.7)
+const TOWER_HOLES = [40, 190];   // M4 at Z 173 for the turret base-plate brackets
+const POD_Y = -105;        // centre of the 32 mm hole square on both inner plates (pod R direct, pod L through a bracket)
+const POD_TOP = 72;        // top of the 43 mm pod block; pod height range 57..86.9 -> about 15 mm travel each way
+const POD_Z = 50.5;        // = POD_TOP - 21.5, centre of the hole square
+const PODL_X = -101;       // pod L (rolls along Y) block centre
+const PODL_YF = -78;       // pod L mounting face
+const PIN_Y = -148;        // Pinpoint centre on the deck tail (X 0)
 function deckHoleY(sy is number) returns number
 {
     return sy > 0 ? MY - BRACKET_DY : -(MY + BRACKET_DY);   // front pair moved to Y 24 (deck no longer reaches Y 56)
@@ -53,7 +64,9 @@ const XO0 = X_IN + T + GAP;       // 212
 const XO1 = XO0 + T;              // 218
 
 // spacer positions (Y, Z) in the plate plane
-const SPACERS = [[0, 32], [0, 88], [88, 97], [-88, 97], [185, 22], [-185, 22], [185, 96], [-185, 96]];
+const SPACERS = [[0, 32], [0, 88], [100, 97], [-100, 97], [212.5, 22], [-212.5, 22], [212.5, 96], [-212.5, 96]];
+
+const POD_SQ = [[16, 16], [16, -16], [-16, 16], [-16, -16]];
 
 // BEGIN IMPLICIT DATA
 // ornament cut-outs removed (V0.5): plain solid birch plates, only bearing/motor/bracket holes
@@ -159,7 +172,7 @@ function plate(context is Context, id is Id, b is box, x0 is number, inner is bo
     const xb = x0 + T + 1;
     var tools = [];
     if (inner && TOWER)
-        for (var yy in [80, 170])       // M4 for the turret base-plate brackets (V3)
+        for (var yy in TOWER_HOLES)       // M4 for the turret base-plate brackets
             tools = append(tools, cylX(context, nid(id, b), xa, xb, yy, 173, 2.15));
     for (var f in [-1, 1])
         tools = append(tools, cylX(context, nid(id, b), xa, xb, f * WY, AXLE_Z, 7.0));      // 1611 bearing Ø14
@@ -177,6 +190,9 @@ function plate(context is Context, id is Id, b is box, x0 is number, inner is bo
             for (var d in [-BRACKET_DY, BRACKET_DY])
                 tools = append(tools, cylX(context, nid(id, b), xa, xb, f * MY + d, BRACKET_Z, 2.15));
         }
+        // odometry: same 4x M4 square on both inner plates, so the two plates stay identical
+        for (var h in POD_SQ)
+            tools = append(tools, cylX(context, nid(id, b), xa, xb, POD_Y + h[0], POD_Z + h[1], 2.15));
     }
     cut(context, nid(id, b), body, tools);
     return body;
@@ -255,8 +271,11 @@ function bracket(context is Context, id is Id, b is box, s is number, f is numbe
 
 function deck(context is Context, id is Id, b is box) returns Query
 {
-    const q = blk(context, nid(id, b), vector(-DECK_X, -DECK_Y, CH_Z1), vector(DECK_X, DECK_YF, CH_Z1 + T));
+    const q = unite(context, nid(id, b), [blk(context, nid(id, b), vector(-DECK_X, -DECK_Y, CH_Z1), vector(DECK_X, DECK_YF, CH_Z1 + T)),
+                blk(context, nid(id, b), vector(-26, PIN_Y - 26, CH_Z1), vector(26, -DECK_Y + 1, CH_Z1 + T))]);     // tail for the Pinpoint
     var tools = [];
+    for (var h in POD_SQ)
+        tools = append(tools, cylZ(context, nid(id, b), h[0], PIN_Y + h[1], CH_Z1 - 1, CH_Z1 + T + 1, 2.15));
     for (var sx in [1, -1])
         for (var sy in [1, -1])
             for (var x in [20, 92])
@@ -270,6 +289,44 @@ function deck(context is Context, id is Id, b is box) returns Query
     tools = append(tools, cylZ(context, nid(id, b), 0, -30, CH_Z1 - 1, CH_Z1 + T + 1, 12));
     tools = append(tools, cylZ(context, nid(id, b), 0, 30, CH_Z1 - 1, CH_Z1 + T + 1, 12));
     tools = append(tools, blk(context, nid(id, b), vector(-12, -30, CH_Z1 - 1), vector(12, 30, CH_Z1 + T + 1)));
+    cut(context, nid(id, b), q, tools);
+    return q;
+}
+
+// printed PETG bracket for odometry pod L: base on the left inner plate (4x M4, nuts in hex pockets), face normal to Y carries the pod
+function podBracket(context is Context, id is Id, b is box) returns Query
+{
+    const q = unite(context, nid(id, b), [
+                blk(context, nid(id, b), vector(-X_IN, POD_Y - 24, 28), vector(-X_IN + 8, PODL_YF + 6, 74)),
+                blk(context, nid(id, b), vector(-X_IN, PODL_YF, 28), vector(PODL_X + 22.5, PODL_YF + 6, 74))]);
+    var tools = [];
+    for (var h in POD_SQ)
+    {
+        tools = append(tools, cylX(context, nid(id, b), -X_IN - 1, -X_IN + 9, POD_Y + h[0], POD_Z + h[1], 2.15));
+        // nut pocket, M4 nylock 7 mm AF, 5 mm deep
+        const c = vector(-X_IN + 3, POD_Y + h[0], POD_Z + h[1]) * MM;
+        const skId = nid(id, b);
+        const sk = newSketchOnPlane(context, skId, { "sketchPlane" : plane(c, vector(1, 0, 0), vector(0, 1, 0)) });
+        skRegularPolygon(sk, "hex", { "center" : vector(0, 0) * MM, "firstVertex" : vector(4.15, 0) * MM, "sides" : 6 });
+        skSolve(sk);
+        const ex = nid(id, b);
+        opExtrude(context, ex, { "entities" : qSketchRegion(skId, true), "direction" : vector(1, 0, 0), "endBound" : BoundingType.BLIND, "endDepth" : 6 * MM });
+        opDeleteBodies(context, nid(id, b), { "entities" : qCreatedBy(skId) });
+        tools = append(tools, qCreatedBy(ex, EntityType.BODY));
+        tools = append(tools, cyl(context, nid(id, b), vector(PODL_X + h[0], PODL_YF - 1, POD_Z + h[1]), vector(PODL_X + h[0], PODL_YF + 7, POD_Z + h[1]), 2.15));
+    }
+    cut(context, nid(id, b), q, tools);
+    return q;
+}
+
+// PETG pad between the deck and a REV hub, pockets around the deck screw heads
+function hubPad(context is Context, id is Id, b is box, hx is number) returns Query
+{
+    const q = blk(context, nid(id, b), vector(hx - 50, HUB_DY - 70, CH_Z1 + T), vector(hx + 50, HUB_DY + 70, CH_Z1 + T + HUB_PAD));
+    var tools = [];
+    for (var sy in [1, -1])
+        for (var x in [20, 92])
+            tools = append(tools, cylZ(context, nid(id, b), (hx > 0 ? x : -x), deckHoleY(sy), CH_Z1 + T - 1, CH_Z1 + T + HUB_PAD + 1, 5));
     cut(context, nid(id, b), q, tools);
     return q;
 }
@@ -340,6 +397,15 @@ function fasteners(context is Context, id is Id, b is box)
             tag(context, screw(context, id, b, vector(s * XO1, sp[0], sp[1]), X * -s, 16, 1.4, 2.75, 3), "Screw M3x16 socket, spacer outer " ~ side, black);
         }
     }
+    // odometry pods: the 43 mm block has its own M4 threads
+    const XV = vector(1, 0, 0);
+    for (var h in POD_SQ)
+    {
+        tag(context, screw(context, id, b, vector(XI1, POD_Y + h[0], POD_Z + h[1]), -XV, 12, 2, 3.8, 2.2), "Screw M4x12 button, odometry pod R", black);
+        tag(context, screw(context, id, b, vector(-XI1, POD_Y + h[0], POD_Z + h[1]), XV, 14, 2, 3.8, 2.2), "Screw M4x14 button, pod L bracket", black);
+        tag(context, nut(context, id, b, vector(-X_IN + 3, POD_Y + h[0], POD_Z + h[1]), XV, 5, 3.5, 2), "Nut M4 nylock, pod L bracket", zinc);
+        tag(context, screw(context, id, b, vector(PODL_X + h[0], PODL_YF + 6, POD_Z + h[1]), vector(0, -1, 0), 12, 2, 3.8, 2.2), "Screw M4x12 button, odometry pod L", black);
+    }
     // electronics deck: M4x14 into the channel webs, nuts under the webs
     for (var sx in [1, -1])
         for (var sy in [1, -1])
@@ -380,8 +446,8 @@ export const pulsarBeltDrivetrain = defineFeature(function(context is Context, i
         {
             const side = s > 0 ? "R" : "L";
             const lo = function(a, c) { return s > 0 ? a : -c; };   // lower X face of a right-side range a..c
-            tag(context, plate(context, id, b, lo(XI0, XI1), true), "Pod inner plate " ~ side ~ " (6 mm birch, ornament)", ply);
-            tag(context, plate(context, id, b, lo(XO0, XO1), false), "Pod outer plate " ~ side ~ " (6 mm birch, ornament)", ply);
+            tag(context, plate(context, id, b, lo(XI0, XI1), true), "Pod inner plate " ~ side ~ " (6 mm birch)", ply);
+            tag(context, plate(context, id, b, lo(XO0, XO1), false), "Pod outer plate " ~ side ~ " (6 mm birch)", ply);
             for (var sp in SPACERS)
             {
                 const q = cylX(context, nid(id, b), s * XI1, s * XO0, sp[0], sp[1], 5);
@@ -410,14 +476,30 @@ export const pulsarBeltDrivetrain = defineFeature(function(context is Context, i
                     tag(context, wheel(context, id, b, s, f), "Mecanum wheel " ~ w ~ " 104 mm (envelope)", wheelCol);
                     tag(context, unite(context, nid(id, b), [cylX(context, nid(id, b), s * 15.4, s * 132, my, AXLE_Z, 18),
                                     cylX(context, nid(id, b), s * 132, s * 156, my, AXLE_Z, 4)]),
-                        "Motor " ~ w ~ " goBILDA 5203-2402-0014 435RPM (envelope)", yellow);
+                        "Motor " ~ w ~ " goBILDA 5203-2402-0019 312RPM (envelope)", yellow);
                 }
             }
         }
 
         tag(context, deck(context, id, b), "Electronics deck (6 mm birch)", ply);
+        for (var hx in [-56.5, 56.5])
+            tag(context, hubPad(context, id, b, hx), "REV hub pad 3 mm (PETG)", blue);
+        tag(context, podBracket(context, id, b), "Odometry pod L bracket (PETG)", blue);
         if (definition.fasteners)
             fasteners(context, id, b);
+        if (definition.envelopes)
+        {
+            // odometry pods at ride height (wheel touches the floor, Z 0) and Pinpoint
+            tag(context, unite(context, nid(id, b), [blk(context, nid(id, b), vector(X_IN - 11, POD_Y - 21.5, POD_TOP - 43), vector(X_IN, POD_Y + 21.5, POD_TOP)),
+                            blk(context, nid(id, b), vector(X_IN - 41.5, POD_Y - 18, 14), vector(X_IN - 11, POD_Y + 18, POD_TOP)),
+                            cyl(context, nid(id, b), vector(X_IN - 25.5, POD_Y - 7, 16), vector(X_IN - 25.5, POD_Y + 7, 16), 16)]), "Odometry pod R, rolls along X (envelope)", dark);
+            tag(context, unite(context, nid(id, b), [blk(context, nid(id, b), vector(PODL_X - 21.5, PODL_YF - 11, POD_TOP - 43), vector(PODL_X + 21.5, PODL_YF, POD_TOP)),
+                            blk(context, nid(id, b), vector(PODL_X - 18, PODL_YF - 41.5, 14), vector(PODL_X + 18, PODL_YF - 11, POD_TOP)),
+                            cyl(context, nid(id, b), vector(PODL_X - 7, PODL_YF - 25.5, 16), vector(PODL_X + 7, PODL_YF - 25.5, 16), 16)]), "Odometry pod L, rolls along Y (envelope)", dark);
+            tag(context, blk(context, nid(id, b), vector(-20, PIN_Y - 21.25, CH_Z1 + T), vector(20, PIN_Y + 21.25, CH_Z1 + T + 15.6)), "Pinpoint 3110-0002-0001 (envelope)", dark);
+            for (var hx in [-56.5, 56.5])
+                tag(context, blk(context, nid(id, b), vector(hx - 51.5, HUB_DY - 71.5, CH_Z1 + T + HUB_PAD), vector(hx + 51.5, HUB_DY + 71.5, CH_Z1 + T + HUB_PAD + 30)), "REV hub (envelope)", dark);
+        }
 
         // two goBILDA 1120 U-channels 264 mm, web up, open side down, motors inside
         if (definition.envelopes)
@@ -440,8 +522,10 @@ export const pulsarBeltDrivetrain = defineFeature(function(context is Context, i
                     const w = (f > 0 ? "F" : "B") ~ (s > 0 ? "R" : "L");
                     const yStart = f * (s > 0 ? 28 : 36);    // where the cable leaves the channel (crossing z = 28)
                     const yLane = f * (s > 0 ? 4 : 12);      // own lane in the gap (8 mm pitch, gap is Y +-16)
-                    const pts = [vector(s * 15.4, f * MY, AXLE_Z), vector(s * 8, f * MY, 40), vector(s * 4, yStart, 22),
-                                vector(1.5, yLane, 22), vector(1.5, yLane, 92)];
+                    // right cables swing around the left ones (they crossed before V4)
+                    const pts = s > 0 ?
+                        [vector(15.4, f * MY, AXLE_Z), vector(8, f * MY, 40), vector(8, yStart, 22), vector(8, f * 10, 22), vector(2.4, yLane, 22), vector(2.4, yLane, 92)] :
+                        [vector(-15.4, f * MY, AXLE_Z), vector(-8, f * MY, 40), vector(-4, yStart, 22), vector(-1.1, yLane, 22), vector(-1.1, yLane, 92)];
                     tag(context, cable(context, id, b, pts, 2.5), "Motor cable " ~ w, color(0.08, 0.08, 0.09));
                 }
         }
